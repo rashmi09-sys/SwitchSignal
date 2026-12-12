@@ -184,6 +184,11 @@ export interface CreditEvent {
   actualCredits: number | null
   estimatedCredits: number | null
   estimateBasis: string
+  /**
+   * Whether this attempt can have been billed. 'not_charged' for definite refusals (4xx, 429, GET failures),
+   * 'ambiguous' when a chargeable request may have run (no response, 5xx on POST). Ambiguous counts at its estimate.
+   */
+  outcome: 'charged' | 'not_charged' | 'ambiguous' | 'not_sent'
   retryCount: number
   cache: 'hit' | 'miss' | 'bypass'
   errorClass: string | null
@@ -196,6 +201,8 @@ export interface CreditSummary {
   estimatedUnreported: number
   /** Calls with neither an actual nor an estimated cost. */
   unknownCalls: number
+  /** Calls that may or may not have been billed. Counted at their estimate. */
+  ambiguousCalls: number
   calls: number
   cacheHits: number
   /** True only when every billable call reported an actual cost. */

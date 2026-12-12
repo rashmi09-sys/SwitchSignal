@@ -48,16 +48,28 @@ export function budgetFromEnv(env: NodeJS.ProcessEnv = process.env): BudgetConfi
   }
 }
 
+export interface Reservation {
+  id: number
+  credits: number
+  prospectId: string | null
+}
+
 /**
  * Tracks every Olostep call as a financial operation.
- * For budget enforcement an unreported cost counts at its estimate, and an unknown cost
- * blocks further spending in that scope until a person raises the limit.
+ *
+ * Spending is reserve -> execute -> settle. reserve() checks the budget and records the hold in one
+ * synchronous step, so concurrent requests cannot both pass a check that only one fits under.
+ * Held reservations count against the budget until settled. On settlement the recorded event replaces
+ * the hold: charged calls count at their actual cost (or estimate), ambiguous calls at their estimate,
+ * and definite refusals count nothing.
  */
 export class CreditLedger {
   readonly events: CreditEvent[] = []
   halted: string | null = null
   readonly budget: BudgetConfig
   private readonly sink: ((e: CreditEvent) => void) | null
+  private readonly held = new Map<number, Reservation>()
+  private nextId = 1
 
   constructor(budget: BudgetConfig, sink: ((e: CreditEvent) => void) | null = null) {
     this.budget = budget
@@ -73,21 +85,28 @@ export class CreditLedger {
     this.halted = reason
   }
 
-  /** Credits committed for budget purposes: actual when known, otherwise the estimate. */
+  get pendingReservations(): number {
+    return this.held.size
+  }
+
+  /** Credits committed for budget purposes: settled events plus open reservations. */
   committed(prospectId?: string | null): { credits: number; hasUnknown: boolean } {
     let credits = 0
     let hasUnknown = false
     for (const e of this.events) {
       if (prospectId !== undefined && e.prospectId !== prospectId) continue
-      if (!billable(e)) continue
-      if (e.actualCredits !== null) credits += e.actualCredits
-      else if (e.estimatedCredits !== null) credits += e.estimatedCredits
-      else hasUnknown = true
+      const c = budgetCost(e)
+      if (c === null) hasUnknown = true
+      else credits += c
+    }
+    for (const r of this.held.values()) {
+      if (prospectId !== undefined && r.prospectId !== prospectId) continue
+      credits += r.credits
     }
     return { credits, hasUnknown }
   }
 
-  /** Returns a refusal reason, or null when the call may proceed. */
+  /** Returns a refusal reason, or null when the call may proceed. Does not hold anything. */
   canSpend(estimate: number | null, prospectId: string | null): string | null {
     if (this.halted) return `Spending halted: ${this.halted}`
     if (estimate === 0) return null
@@ -104,35 +123,57 @@ export class CreditLedger {
     return null
   }
 
+  /** Atomically check the budget and hold the estimate. Must not be separated from the check by an await. */
+  reserve(estimate: number | null, prospectId: string | null): { ok: true; reservation: Reservation } | { ok: false; reason: string } {
+    const reason = this.canSpend(estimate, prospectId)
+    if (reason) return { ok: false, reason }
+    const reservation = { id: this.nextId++, credits: estimate ?? 0, prospectId }
+    this.held.set(reservation.id, reservation)
+    return { ok: true, reservation }
+  }
+
+  /** Release the hold. Call after recording the event(s) that describe what actually happened. */
+  settle(reservation: Reservation): void {
+    this.held.delete(reservation.id)
+  }
+
   summary(filter?: (e: CreditEvent) => boolean): CreditSummary {
     return summarize(filter ? this.events.filter(filter) : this.events)
   }
 }
 
-function billable(e: CreditEvent): boolean {
-  // A request that never reached Olostep, or was served from cache, cannot have cost anything.
-  return e.status !== 'refused_by_budget' && e.status !== 'cache_hit'
+/** What an event costs for budget purposes. null means unknown, which blocks further spending. */
+function budgetCost(e: CreditEvent): number | null {
+  if (e.outcome === 'not_charged' || e.outcome === 'not_sent') return 0
+  if (e.actualCredits !== null) return e.actualCredits
+  return e.estimatedCredits
 }
 
 export function summarize(events: CreditEvent[]): CreditSummary {
   let actual = 0
   let estimatedUnreported = 0
   let unknownCalls = 0
+  let ambiguousCalls = 0
   let calls = 0
   let cacheHits = 0
+  let complete = true
   for (const e of events) {
     if (e.status === 'cache_hit') {
       cacheHits++
       continue
     }
-    if (!billable(e)) continue
+    if (e.outcome === 'not_sent') continue
     calls++
+    if (e.outcome === 'not_charged') continue
+    if (e.outcome === 'ambiguous') ambiguousCalls++
     if (e.actualCredits !== null) actual += e.actualCredits
-    else if (e.estimatedCredits !== null && e.estimatedCredits > 0) estimatedUnreported += e.estimatedCredits
-    else if (e.estimatedCredits === null) unknownCalls++
+    else if (e.estimatedCredits === null) {
+      unknownCalls++
+      complete = false
+    } else if (e.estimatedCredits > 0) {
+      estimatedUnreported += e.estimatedCredits
+      complete = false
+    }
   }
-  const unreportedBillable = events.some(
-    (e) => billable(e) && e.actualCredits === null && e.estimatedCredits !== 0,
-  )
-  return { actual, estimatedUnreported, unknownCalls, calls, cacheHits, complete: !unreportedBillable }
+  return { actual, estimatedUnreported, unknownCalls, ambiguousCalls, calls, cacheHits, complete }
 }

@@ -74,7 +74,7 @@ function printOpportunity(o: Opportunity) {
 }
 
 function printCredits(events: ReturnType<CreditLedger['summary']>, replay = false) {
-  console.log(`\n  Credits${replay ? ' (REPLAY: numbers come from saved fixtures, nothing was spent)' : ''}: ${events.actual} reported by ${replay ? 'the replayed responses' : 'Olostep'}, ${events.estimatedUnreported} estimated (not reported), ${events.unknownCalls} calls with unknown cost, ${events.cacheHits} cache hits. Complete: ${events.complete}`)
+  console.log(`\n  Credits${replay ? ' (REPLAY: numbers come from saved fixtures, nothing was spent)' : ''}: ${events.actual} reported by ${replay ? 'the replayed responses' : 'Olostep'}, ${events.estimatedUnreported} estimated (not reported), ${events.unknownCalls} calls with unknown cost, ${events.ambiguousCalls} possibly billed (ambiguous), ${events.cacheHits} cache hits. Complete: ${events.complete}`)
 }
 
 async function main(argv: string[]) {

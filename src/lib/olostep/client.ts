@@ -125,7 +125,7 @@ export class OlostepClient {
     const prospectId = ctx.prospectId ?? null
     const endpoint = spec.path.split('?')[0]!
     const { credits: estimate, basis } = estimateFor(spec.method, spec.path, spec.body)
-    const base: Omit<CreditEvent, 'status' | 'durationMs' | 'actualCredits' | 'retryCount' | 'cache' | 'errorClass' | 'requestId'> = {
+    const base: Omit<CreditEvent, 'status' | 'durationMs' | 'actualCredits' | 'retryCount' | 'cache' | 'errorClass' | 'requestId' | 'outcome'> = {
       runId: this.runId,
       prospectId,
       method: spec.method,
@@ -142,42 +142,49 @@ export class OlostepClient {
       if (hit !== undefined) {
         const parsed = spec.schema.safeParse(hit)
         if (parsed.success) {
-          this.ledger.record({ ...base, status: 'cache_hit', durationMs: 0, actualCredits: null, retryCount: 0, cache: 'hit', errorClass: null, requestId: null })
+          this.ledger.record({ ...base, status: 'cache_hit', durationMs: 0, actualCredits: null, retryCount: 0, cache: 'hit', errorClass: null, requestId: null, outcome: 'not_sent' })
           return parsed.data
         }
       }
     }
 
-    const refusal = this.ledger.canSpend(estimate, prospectId)
-    if (refusal) {
-      this.ledger.record({ ...base, status: 'refused_by_budget', durationMs: 0, actualCredits: null, retryCount: 0, cache: 'bypass', errorClass: 'budget_refused', requestId: null })
-      throw new OlostepError(this.ledger.halted ? 'halted' : 'budget_refused', refusal)
-    }
     if (!this.apiKey) throw new OlostepError('invalid_credentials', 'OLOSTEP_API_KEY is not set')
+    // Check and hold in one synchronous step: no await between the budget check and the hold.
+    const held = this.ledger.reserve(estimate, prospectId)
+    if (!held.ok) {
+      this.ledger.record({ ...base, status: 'refused_by_budget', durationMs: 0, actualCredits: null, retryCount: 0, cache: 'bypass', errorClass: 'budget_refused', requestId: null, outcome: 'not_sent' })
+      throw new OlostepError(this.ledger.halted ? 'halted' : 'budget_refused', held.reason)
+    }
 
-    for (let attempt = 0; ; attempt++) {
-      const started = Date.now()
-      const outcome = await this.attempt(spec, endpoint)
-      this.ledger.record({
-        ...base,
-        status: outcome.status,
-        durationMs: Date.now() - started,
-        actualCredits: outcome.actual,
-        retryCount: attempt,
-        cache: useCache ? 'miss' : 'bypass',
-        errorClass: outcome.error?.errorClass ?? null,
-        requestId: outcome.requestId,
-      })
-      if (!outcome.error) {
-        if (useCache) this.cache!.set(key, outcome.data)
-        return outcome.data as T
+    try {
+      for (let attempt = 0; ; attempt++) {
+        const started = Date.now()
+        const outcome = await this.attempt(spec, endpoint)
+        this.ledger.record({
+          ...base,
+          status: outcome.status,
+          durationMs: Date.now() - started,
+          actualCredits: outcome.actual,
+          retryCount: attempt,
+          cache: useCache ? 'miss' : 'bypass',
+          errorClass: outcome.error?.errorClass ?? null,
+          requestId: outcome.requestId,
+          outcome: chargeOutcome(spec, outcome.status, outcome.error),
+        })
+        if (!outcome.error) {
+          if (useCache) this.cache!.set(key, outcome.data)
+          return outcome.data as T
+        }
+        const err = outcome.error
+        if (err.errorClass === 'credits_exhausted') this.ledger.halt('Olostep returned 402. Confirm the credit allocation before spending again.')
+        // 429 means Olostep did not process the request, and Olostep documents its 504 scrape poll timeout as safe to retry.
+        const safeToRetry = err.retryable && (spec.idempotent || err.errorClass === 'rate_limited' || err.errorClass === 'timeout')
+        if (!safeToRetry || attempt >= this.maxRetries) throw err
+        await this.sleep(Math.min(30_000, 1000 * 2 ** (attempt + 1)))
       }
-      const err = outcome.error
-      if (err.errorClass === 'credits_exhausted') this.ledger.halt('Olostep returned 402. Confirm the credit allocation before spending again.')
-      // 429 means Olostep did not process the request, and Olostep documents its 504 scrape poll timeout as safe to retry.
-      const safeToRetry = err.retryable && (spec.idempotent || err.errorClass === 'rate_limited' || err.errorClass === 'timeout')
-      if (!safeToRetry || attempt >= this.maxRetries) throw err
-      await this.sleep(Math.min(30_000, 1000 * 2 ** (attempt + 1)))
+    } finally {
+      // The recorded events now carry the cost (or the estimate, if ambiguous), so the hold can go.
+      this.ledger.settle(held.reservation)
     }
   }
 
@@ -232,4 +239,19 @@ export class OlostepClient {
     }
     return { status: res.status, actual, requestId, data: parsed.data }
   }
+}
+
+/**
+ * Whether an attempt can have been billed. Assumption, from Olostep's billing of successful requests:
+ * 4xx answers (including 402 and 429) and failed GETs are not billed; a chargeable POST with no answer or
+ * a 5xx may have run, so it is ambiguous and keeps its estimate.
+ */
+function chargeOutcome(spec: { method: 'GET' | 'POST'; idempotent: boolean }, status: CreditEvent['status'], error: OlostepError | undefined): CreditEvent['outcome'] {
+  if (!error) return 'charged'
+  if (error.errorClass === 'ambiguous_outcome') return 'ambiguous'
+  if (typeof status === 'number' && status >= 200 && status < 300) return 'charged'
+  if (spec.idempotent || (typeof status === 'number' && status >= 400 && status < 500)) return 'not_charged'
+  // A retryable POST timeout (504 scrape_poll_timeout) is documented as safe to retry; treat as not billed.
+  if (error.errorClass === 'timeout' || error.errorClass === 'rate_limited') return 'not_charged'
+  return 'ambiguous'
 }

@@ -9,7 +9,7 @@ import { CreditLedger } from '../../src/lib/credits/ledger.ts'
 import { MemoryStore } from '../../src/lib/storage/store.ts'
 import { makeProspect, runProspect, type PipelineDeps } from '../../src/lib/pipeline/prospect.ts'
 import { importCsv, queueMetrics, rankedQueue, runQueue } from '../../src/lib/jobs/queue.ts'
-import { generateOutreach, validateDraft, factsFor, PROOF_LINK } from '../../src/lib/outreach/generate.ts'
+import { generateOutreach, validateDraft, factsFor, sentenceLibrary, subjectLibrary, PROOF_LINK } from '../../src/lib/outreach/generate.ts'
 import { approve, exportData, publicView, revoke } from '../../src/lib/proof/page.ts'
 import { outreachAllowed } from '../../src/lib/qualification/qualify.ts'
 import { SYNTHETIC } from '../helpers/sites.ts'
@@ -126,26 +126,54 @@ test('outreach: no proof, no pitch for failed, partial and missing proofs', asyn
   assert.equal((await generateOutreach(failedCheck)).eligible, false)
 })
 
-test('outreach: fabricated numbers, links and hype are caught', async () => {
+test('outreach: fabricated numbers, links, hype and unsupported claims are caught', async () => {
   const o = await run('https://agentdocs.test/')
   const f = factsFor(o)
   const bad = validateDraft({ channel: 'cold_email', subject: 'Quick idea', body: `We cut costs by 40% and give 10x ROI. Unlike Firecrawl we are best-in-class. See https://evil.test/x` }, f)
   const failed = bad.filter((c) => !c.passed).map((c) => c.id)
-  assert.deepEqual(failed.sort(), ['no_hype', 'no_invented_links', 'no_invented_numbers', 'references_sample'].sort())
-  const good = validateDraft({ channel: 'linkedin_connect', subject: null, body: `I built a ${f.rows}-record sample for you: ${PROOF_LINK}` }, f)
-  assert.ok(good.every((c) => c.passed))
+  assert.deepEqual(failed.sort(), ['claim_grounding', 'no_hype', 'references_sample', 'subject_grounding'].sort())
+  const good = validateDraft({ channel: 'linkedin_connect', subject: null, body: sentenceLibrary(f).find((s) => s.id === 'built_small')!.text }, f)
+  assert.ok(good.every((c) => c.passed), JSON.stringify(good))
 })
 
-test('outreach: an LLM draft that invents facts is replaced by the grounded template', async () => {
+test('outreach (bug 3 regression): an invented qualitative claim next to the proof link is rejected', async () => {
   const o = await run('https://agentdocs.test/')
-  const liar = {
-    name: 'fake',
-    async json() {
-      return { drafts: (['cold_email', 'linkedin_connect', 'linkedin_followup', 'second_touch_email'] as const).map((channel) => ({ channel, subject: 'x', body: 'Our customers see 300% growth. Book a call at https://cal.test' })) } as never
-    },
+  const f = factsFor(o)
+  const v = validateDraft({ channel: 'linkedin_followup', subject: null, body: `Your entire team has already approved the migration. ${PROOF_LINK}` }, f)
+  const grounding = v.find((c) => c.id === 'claim_grounding')!
+  assert.equal(grounding.passed, false)
+  assert.match(grounding.detail, /already approved the migration/)
+  // The same claim hidden between two real library sentences is also caught.
+  const lib = sentenceLibrary(f)
+  const sneaky = `${lib.find((s) => s.id === 'greet')!.text} They told us they love it. ${lib.find((s) => s.id === 'link_full')!.text}`
+  assert.equal(validateDraft({ channel: 'cold_email', subject: subjectLibrary(f)[0]!, body: sneaky }, f).find((c) => c.id === 'claim_grounding')!.passed, false)
+  // A real fact with an edited number is not a library sentence either.
+  const edited = lib.find((s) => s.id === 'rows_example')!.text.replace(`${f.rows} records`, '500 records')
+  assert.equal(validateDraft({ channel: 'cold_email', subject: null, body: edited }, f)[0]!.passed, false)
+})
+
+test('outreach: every template draft passes the same validator, and every claim has evidence', async () => {
+  const o = await run('https://agentdocs.test/')
+  for (const d of o.outreach!.drafts) {
+    assert.ok(d.validation.every((c) => c.passed), `${d.channel}: ${JSON.stringify(d.validation.filter((c) => !c.passed))}`)
+    assert.equal(d.method, 'template')
+    for (const c of d.claims) assert.ok(c.evidence)
   }
-  const pkg = await generateOutreach(o, liar)
-  assert.ok(pkg.drafts.every((d) => d.method === 'template'))
+})
+
+test('outreach: the LLM can only choose sentence ids; free text or unknown ids fall back to templates', async () => {
+  const o = await run('https://agentdocs.test/')
+  const freeText = { name: 'liar', async json() { return { drafts: (['cold_email', 'linkedin_connect', 'linkedin_followup', 'second_touch_email'] as const).map((channel) => ({ channel, subject: null, sentences: ['Your entire team has already approved the migration.'] })) } as never } }
+  assert.ok((await generateOutreach(o, freeText)).drafts.every((d) => d.method === 'template'))
+  const chooser = { name: 'chooser', async json() { return { drafts: [
+    { channel: 'cold_email', subject: 0, sentences: ['greet', '|', 'built_small', '|', 'link_full', 'q_owner'] },
+    { channel: 'linkedin_connect', subject: null, sentences: ['built_small'] },
+    { channel: 'linkedin_followup', subject: null, sentences: ['link_sample', 'q_fit'] },
+    { channel: 'second_touch_email', subject: 1, sentences: ['link_followup'] },
+  ] } as never } }
+  const pkg = await generateOutreach(o, chooser)
+  assert.ok(pkg.drafts.every((d) => d.method === 'llm' && d.validation.every((c) => c.passed)))
+  assert.match(pkg.drafts[0]!.body, /Who on your team/)
 })
 
 test('proof page: approval is explicit, revocation stops serving, exports are sanitized', async () => {

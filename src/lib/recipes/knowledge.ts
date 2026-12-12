@@ -113,6 +113,9 @@ export function verifyKnowledge(candidates: KnowledgeRow[], captures: SourceCapt
     if (!r.title?.trim()) return fail('missing_field', 'Title is empty')
     if (!r.excerpt?.trim() || r.excerpt.trim().length < MIN_EXCERPT) return fail('short_excerpt', `Excerpt shorter than ${MIN_EXCERPT} characters`)
     if (!c.markdown.includes(r.excerpt)) return fail('fabricated_excerpt', 'Excerpt is not a verbatim passage of its source page')
+    if (r.title !== titleOf(c.markdown, c.url)) return fail('fabricated_field', `Title "${r.title}" is not this page's heading`)
+    if (r.category !== categoryOf(c.url)) return fail('fabricated_field', `Category "${r.category}" does not follow from the page URL`)
+    if (r.content && !r.content.split('\n\n').every((p) => !p.trim() || c.markdown!.includes(p.trim().slice(0, 200)))) return fail('fabricated_field', 'Content includes text that is not on the source page')
     const canon = canonicalUrl(r.sourceUrl) ?? r.sourceUrl
     if (seenUrl.has(canon)) return fail('duplicate', 'Duplicate page')
     const norm = r.excerpt.replace(/\s+/g, ' ').trim().toLowerCase()

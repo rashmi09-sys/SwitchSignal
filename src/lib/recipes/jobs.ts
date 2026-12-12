@@ -75,8 +75,12 @@ function rowFromBlock($: cheerio.CheerioAPI, el: Element, provider: BoardProvide
     href = a.attr('href')
     if (b.is('tr')) {
       const ps = a.find('p')
-      title = t(ps.first().text())
+      // Live board (2026-12-12): titles can carry a "New" badge inside the title paragraph. Drop it.
+      const titleEl = ps.first().clone()
+      titleEl.find('.tag-container, .tag-text').remove()
+      title = t(titleEl.text())
       location = t(b.find('.body--metadata').first().text() || ps.eq(1).text())
+      team = t(b.closest('.job-posts--table--department').find('h3').first().text())
     } else {
       title = t(a.text())
       location = t(b.find('.location').first().text())
@@ -147,6 +151,13 @@ export function verifyJobs(candidates: JobRow[], captures: SourceCapture[]) {
     if (!text.includes(r.title)) return fail('association', `Title "${r.title}" is not in the listing it links to`)
     if (!text.includes(r.location)) return fail('association', `Location "${r.location}" is not in the listing for "${r.title}"`)
     if (r.salary && !text.includes(r.salary)) return fail('fabricated_field', `Salary "${r.salary}" is not shown in the listing`)
+    if (r.employmentType && !text.includes(r.employmentType)) return fail('fabricated_field', `Employment type "${r.employmentType}" is not shown in the listing`)
+    if (r.department) {
+      // Department may sit in the listing itself (Lever) or in the section heading above it (Greenhouse).
+      const section = t($(blocks[0]!).closest('.job-posts--table--department').find('h3').first().text())
+      if (!text.includes(r.department) && section !== r.department) return fail('fabricated_field', `Department "${r.department}" is not shown for this listing`)
+    }
+    if (r.company !== boardCompany(c.url)) return fail('fabricated_field', `Company "${r.company}" does not match the board`)
     if (r.remote && !new RegExp(r.remote === 'onsite' ? 'on-?site|in office' : r.remote, 'i').test(text)) return fail('inferred_field', `Remote status "${r.remote}" is not stated in the listing`)
     if (CLOSED.test(text)) return fail('closed', `"${r.title}" appears closed`)
     kept.push(r)

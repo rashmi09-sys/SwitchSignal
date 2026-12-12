@@ -26,7 +26,7 @@ Extraction and verification are plain code, not an LLM. Olostep fetches the page
 |---|---|---|---|
 | **Knowledge** | AI agents, assistants, AI search, docs products | Source-linked records from their public docs | Excerpts copied word for word, no boilerplate repeated across pages, no duplicates |
 | **Jobs** | Recruiting platforms, job boards | Open roles from Greenhouse or Lever boards | Title and location sit inside the listing their link points to; remote status and salary only when stated |
-| **Pricing** | E-commerce and price intelligence | A dated price snapshot | Each price is found again in exactly one product card; ranges and conflicting prices rejected |
+| **Pricing** | E-commerce and price intelligence | A dated price snapshot | Each product is found again in exactly one card, and its price, link and availability must all match that card; ranges and conflicting prices rejected |
 
 At least 3 verified rows → `VERIFIED`. 1–2 → `PARTIAL` (no outreach). A reachable page with nothing usable → `INSUFFICIENT_EVIDENCE`. Rows that fail are dropped and listed with the reason.
 
@@ -36,7 +36,7 @@ Needs Node 22.18 or later (TypeScript runs natively, no build step).
 
 ```sh
 npm install
-npm test                 # 70 tests: 49 new + the starter's 21
+npm test                 # 83 tests: 62 new + the starter's 21
 npm run typecheck
 
 # Offline demo on synthetic .test sites. Spends nothing.
@@ -61,7 +61,8 @@ node src/cli.ts proof export <token> --format csv --out sample.csv
 
 ## Spending guards
 
-- Every call has a cost estimate before it runs (`src/lib/credits/ledger.ts`). Calls with no estimate are refused.
+- Every call reserves its estimated cost before it is sent and settles it after (`src/lib/credits/ledger.ts`). The check and the hold happen in one step, so simultaneous calls cannot overspend. Calls with no estimate are refused.
+- Each attempt is recorded as charged, not charged (4xx, 429, failed GETs) or ambiguous (a chargeable POST with no answer or a 5xx). Ambiguous calls stay counted at their estimate.
 - Per-run and per-prospect limits: `SWITCHSIGNAL_MAX_CREDITS_PER_RUN` (default 60) and `SWITCHSIGNAL_MAX_CREDITS_PER_PROSPECT` (default 25).
 - An HTTP 402 halts all further spending.
 - A chargeable POST that times out or returns 5xx is **never retried**, because it may already have run. GETs, 429s and Olostep's documented `scrape_poll_timeout` are retried with backoff, at most twice.
@@ -75,7 +76,7 @@ Worst case per prospect is about 7 credits: 1 homepage scrape, plus 1 map and 5 
 - API keys stay server-side; the reproducible code on proof pages uses `$OLOSTEP_API_KEY`.
 - Only public http(s) domains are accepted: no IPs, localhost, internal hosts, credentials in URLs, or unusual ports.
 - Scraped text is treated as untrusted. LLM prompts wrap it in delimiters it cannot close, and every model output is schema-validated.
-- Outreach drafts are checked for numbers, links and claims that aren't in the proof, and for hype phrases. Nothing is ever sent automatically.
+- Outreach is assembled only from a fixed library of sentences built from verified facts, plus neutral questions and courtesy lines. An LLM can only choose and order sentence ids. Any text outside the library fails validation, so a draft cannot claim something the proof doesn't show. Nothing is ever sent automatically.
 - Proof pages have 192-bit random tokens, start as drafts, need a named approver to be served, and can be revoked. Emails and phone numbers are redacted from exports.
 - CSV exports neutralize spreadsheet formulas.
 - Parser test storefronts (Books to Scrape, Web Scraper) can be run with `--allow-fixture` but are always rejected as prospects.
@@ -109,4 +110,4 @@ docs/                     Status, API contract, original starter README
 
 ## Status
 
-See [docs/STATUS.md](docs/STATUS.md) for what is live-verified, what is offline-tested and what is still to build. In short: **the engine is offline-tested end to end, but no full live run has happened yet.**
+See [docs/STATUS.md](docs/STATUS.md) for what is live-verified, what is offline-tested and what is still to build. In short: the jobs and pricing parsers are now confirmed on live pages captured through Olostep, but **no full live end-to-end run has happened yet**, and the YC directory can't be used as a source without JavaScript rendering.

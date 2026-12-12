@@ -52,24 +52,34 @@ function resolve(href: string | null, base: string): string | null {
   }
 }
 
+const AVAILABILITY = /\b(in stock|out of stock|sold out|available|unavailable|pre-?order)\b/i
+
+/** Every field a row may carry, derived from one card. Extraction and verification both use this. */
+export function cardFields($: $T, el: Element, base: string) {
+  const { title, href } = cardTitle($, el)
+  const text = ownText($, el)
+  const prices = priceTokens(text)
+  const avail = AVAILABILITY.exec(text)
+  return { product: title, prices, productUrl: resolve(href, base), availability: avail ? avail[1]! : null }
+}
+
 export function extractPricing(captures: SourceCapture[]): PriceRow[] {
   const rows: PriceRow[] = []
   for (const c of captures) {
     if (!validCapture(c) || !c.html) continue
     const $ = cheerio.load(c.html)
     for (const el of findCards($)) {
-      const { title, href } = cardTitle($, el)
-      const raw = priceTokens(ownText($, el))[0]!
+      const f = cardFields($, el, c.url)
+      const raw = f.prices[0]!
       const parsed = parsePrice(raw)
-      if (!title || !parsed) continue
-      const avail = /\b(in stock|out of stock|sold out|available|unavailable|pre-?order)\b/i.exec(ownText($, el))
+      if (!f.product || !parsed) continue
       rows.push({
-        product: title,
+        product: f.product,
         displayedPrice: raw,
         amount: parsed.amount,
         currency: parsed.currency,
-        availability: avail ? avail[1]! : null,
-        productUrl: resolve(href, c.url),
+        availability: f.availability,
+        productUrl: f.productUrl,
         sourceUrl: c.url,
         extractedAt: c.capturedAt,
       })
@@ -103,8 +113,12 @@ export function verifyPricing(candidates: PriceRow[], captures: SourceCapture[])
     const matches = findCards($).filter((el) => cardTitle($, el).title === r.product)
     if (matches.length === 0) return fail('card_missing', `No card on the page carries the product "${r.product}"`)
     if (matches.length > 1) return fail('card_ambiguous', `${matches.length} cards carry the product "${r.product}"`)
-    const shown = priceTokens(ownText($, matches[0]!))
-    if (shown.length !== 1 || shown[0] !== r.displayedPrice) return fail('price_association', `The card for "${r.product}" shows ${shown.join(', ') || 'no price'}, not ${r.displayedPrice}`)
+    // Every populated field must match what this product's own card shows.
+    const card = cardFields($, matches[0]!, c.url)
+    if (card.prices.length !== 1 || card.prices[0] !== r.displayedPrice) return fail('price_association', `The card for "${r.product}" shows ${card.prices.join(', ') || 'no price'}, not ${r.displayedPrice}`)
+    if ((r.productUrl ?? null) !== card.productUrl) return fail('url_association', `The card for "${r.product}" links to ${card.productUrl ?? 'nothing'}, not ${r.productUrl ?? 'nothing'}`)
+    if ((r.availability ?? null) !== card.availability) return fail('availability_association', `The card for "${r.product}" shows availability "${card.availability ?? 'none'}", not "${r.availability ?? 'none'}"`)
+    if (r.sourceUrl !== c.url) return fail('source', 'Source URL does not match the captured page')
     kept.push(r)
   })
   const final = kept.slice(0, MAX_ROWS)
@@ -113,6 +127,7 @@ export function verifyPricing(candidates: PriceRow[], captures: SourceCapture[])
   const checks = [
     ...commonChecks(captures, final.length, candidates.length),
     { id: 'price_association', passed: !dropped.some((d) => d.check.startsWith('price') || d.check.startsWith('card')), detail: 'Each price re-located in exactly one product card on the source page' },
+    { id: 'all_fields_match_card', passed: !dropped.some((d) => d.check.endsWith('_association') && d.check !== 'price_association'), detail: 'Product link and availability match the same card as the price' },
     { id: 'snapshot_only', passed: true, detail: 'Single capture. This shows prices at one moment and says nothing about changes over time.' },
   ]
   const summary =

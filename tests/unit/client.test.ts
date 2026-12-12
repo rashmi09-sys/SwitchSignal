@@ -161,14 +161,85 @@ test('client: batch items page through the integer cursor and retrieve passes fo
 test('credits: unknown costs block further spending and summaries keep certainty apart', () => {
   const base = { runId: 'r', prospectId: null, method: 'POST' as const, endpoint: 'v1/x', requestedAt: '', durationMs: 0, estimateBasis: '', retryCount: 0, cache: 'miss' as const, errorClass: null, requestId: null }
   const s = summarize([
-    { ...base, status: 200, actualCredits: 2, estimatedCredits: 1 },
-    { ...base, status: 200, actualCredits: null, estimatedCredits: 5 },
-    { ...base, status: 200, actualCredits: null, estimatedCredits: null },
-    { ...base, status: 'cache_hit', actualCredits: null, estimatedCredits: 1 },
-    { ...base, status: 'refused_by_budget', actualCredits: null, estimatedCredits: 1 },
+    { ...base, status: 200, actualCredits: 2, estimatedCredits: 1, outcome: 'charged' },
+    { ...base, status: 200, actualCredits: null, estimatedCredits: 5, outcome: 'charged' },
+    { ...base, status: 200, actualCredits: null, estimatedCredits: null, outcome: 'charged' },
+    { ...base, status: 'network_error', actualCredits: null, estimatedCredits: 1, outcome: 'ambiguous' },
+    { ...base, status: 404, actualCredits: null, estimatedCredits: 1, outcome: 'not_charged' },
+    { ...base, status: 'cache_hit', actualCredits: null, estimatedCredits: 1, outcome: 'not_sent' },
+    { ...base, status: 'refused_by_budget', actualCredits: null, estimatedCredits: 1, outcome: 'not_sent' },
   ])
-  assert.deepEqual(s, { actual: 2, estimatedUnreported: 5, unknownCalls: 1, calls: 3, cacheHits: 1, complete: false })
+  assert.deepEqual(s, { actual: 2, estimatedUnreported: 6, unknownCalls: 1, ambiguousCalls: 1, calls: 5, cacheHits: 1, complete: false })
   const ledger = new CreditLedger({ maxPerRun: 100, maxPerProspect: 100 })
-  ledger.record({ ...base, status: 200, actualCredits: null, estimatedCredits: null })
+  ledger.record({ ...base, status: 200, actualCredits: null, estimatedCredits: null, outcome: 'charged' })
   assert.match(ledger.canSpend(1, null)!, /unknown cost/)
+})
+
+// ---------- Bug 1 regression: concurrent overspending ----------
+
+function gate() {
+  let open!: () => void
+  const opened = new Promise<void>((r) => (open = r))
+  return { opened, open }
+}
+
+test('concurrency: with maxPerRun 1, only one of two simultaneous 1-credit scrapes is sent', async () => {
+  const g = gate()
+  const { client, calls, ledger } = make(async () => {
+    await g.opened
+    return json(200, okScrape(1))
+  }, { maxPerRun: 1 })
+  const a = client.scrape(scrapeBody)
+  const b = client.scrape({ ...scrapeBody, url_to_scrape: 'https://b.test/' })
+  g.open()
+  const [ra, rb] = await Promise.allSettled([a, b])
+  assert.equal(ra.status, 'fulfilled')
+  assert.equal(rb.status, 'rejected')
+  assert.match(String((rb as PromiseRejectedResult).reason), /Run budget/)
+  assert.equal(calls.length, 1, 'the second request never reached the network')
+  assert.equal(ledger.pendingReservations, 0, 'every hold was settled')
+  assert.equal(ledger.committed().credits, 1)
+})
+
+test('concurrency: ten simultaneous scrapes against a budget of 3 send exactly 3', async () => {
+  const g = gate()
+  const { client, calls } = make(async () => {
+    await g.opened
+    return json(200, okScrape(1))
+  }, { maxPerRun: 3, maxPerProspect: 3 })
+  const all = Array.from({ length: 10 }, (_, i) => client.scrape({ ...scrapeBody, url_to_scrape: `https://s${i}.test/` }, { prospectId: 'p1' }))
+  g.open()
+  const results = await Promise.allSettled(all)
+  assert.equal(results.filter((r) => r.status === 'fulfilled').length, 3)
+  assert.equal(calls.length, 3)
+})
+
+test('concurrency: a definite refusal releases its hold, so the next call can use the budget', async () => {
+  let n = 0
+  const { client, calls, ledger } = make(async () => (++n === 1 ? json(404, {}) : json(200, okScrape(1))), { maxPerRun: 1 })
+  await assert.rejects(client.scrape(scrapeBody))
+  assert.equal(ledger.committed().credits, 0, '404 is not billed')
+  await client.scrape({ ...scrapeBody, url_to_scrape: 'https://b.test/' })
+  assert.equal(calls.length, 2)
+})
+
+test('concurrency: an ambiguous outcome keeps its estimate committed and blocks overspend', async () => {
+  let n = 0
+  const { client, calls, ledger } = make(async () => {
+    if (++n === 1) throw new TypeError('socket hang up')
+    return json(200, okScrape(1))
+  }, { maxPerRun: 1 })
+  await assert.rejects(client.scrape(scrapeBody), (e: OlostepError) => e.errorClass === 'ambiguous_outcome')
+  assert.equal(ledger.events[0]!.outcome, 'ambiguous')
+  assert.equal(ledger.committed().credits, 1, 'treated as possibly spent')
+  await assert.rejects(client.scrape({ ...scrapeBody, url_to_scrape: 'https://b.test/' }), /Run budget/)
+  assert.equal(calls.length, 1)
+  assert.equal(ledger.summary().ambiguousCalls, 1)
+})
+
+test('concurrency: reported actual cost replaces the estimate when settling', async () => {
+  const { client, ledger } = make(async () => json(200, okScrape(3)), { maxPerRun: 5 })
+  await client.scrape(scrapeBody)
+  assert.equal(ledger.committed().credits, 3)
+  assert.equal(ledger.pendingReservations, 0)
 })

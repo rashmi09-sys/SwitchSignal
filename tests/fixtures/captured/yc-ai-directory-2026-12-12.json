@@ -1,0 +1,18 @@
+{
+  "label": "captured",
+  "endpoint": "scrapes",
+  "url": "https://www.ycombinator.com/companies/industry/artificial-intelligence",
+  "provenance": "Captured live 2026-12-12 13:41 IST via the Olostep MCP scrape_website tool (markdown, no wait, 1 credit per the dashboard). Finding: the list renders client-side; the static capture says 'Browse 0 of the top artificial intelligence startups' and contains no company links. Sanitized to the relevant lines.",
+  "response": {
+    "id": null,
+    "url_to_scrape": "https://www.ycombinator.com/companies/industry/artificial-intelligence",
+    "result": {
+      "html_content": null,
+      "markdown_content": "# artificial intelligence Startups funded by Y Combinator (YC) 2026\n\nDecember 2026\n\nBrowse 0 of the top artificial intelligence startups funded by Y Combinator.\n\nWe also have a Startup Directory where you can [search through over 5,000 companies](/companies).\n",
+      "page_metadata": {
+        "status_code": 200
+      }
+    },
+    "credits_consumed": null
+  }
+}

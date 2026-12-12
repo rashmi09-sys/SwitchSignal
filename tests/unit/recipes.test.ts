@@ -177,3 +177,76 @@ test('all recipes: an unreachable source is a failure, not insufficient evidence
   assert.equal(verifyJobs([], [dead]).status, 'FAILED')
   assert.equal(verifyKnowledge([], [dead]).status, 'FAILED')
 })
+
+// ---------- Bug 2 regression: every populated pricing field must match its own card ----------
+
+test('pricing (bug 2 regression): another product\'s URL or a changed availability is rejected', () => {
+  const c = cap(CATALOG, page(card('Brass Lamp', '£10.00', '<p>In stock</p>'), card('Oak Chair', '£20.00', '<p>In stock</p>'), card('Wool Rug', '£30.00', '<p>In stock</p>')))
+  const rows = extractPricing([c])
+  assert.equal(verifyPricing(rows, [c]).status, 'VERIFIED')
+  const wrongUrl = { ...rows[0]!, productUrl: rows[1]!.productUrl }
+  const wrongAvail = { ...rows[1]!, availability: 'Sold out' }
+  const invented = { ...rows[2]!, productUrl: 'https://shop.test/p/elsewhere' }
+  const v = verifyPricing([wrongUrl, wrongAvail, invented], [c])
+  assert.deepEqual(v.dropped.map((d) => d.check), ['url_association', 'availability_association', 'url_association'])
+  assert.notEqual(v.status, 'VERIFIED')
+  assert.equal(v.checks.find((x) => x.id === 'all_fields_match_card')!.passed, false)
+})
+
+test('pricing: adding availability where the card shows none is rejected', () => {
+  const c = cap(CATALOG, page(card('A', '£1.00'), card('B', '£2.00'), card('C', '£3.00')))
+  const rows = extractPricing([c])
+  assert.equal(verifyPricing([{ ...rows[0]!, availability: 'In stock' }], [c]).dropped[0]!.check, 'availability_association')
+})
+
+test('jobs and knowledge: invented department, employment type, company, title and category are rejected', () => {
+  const gc = cap(BOARD, ghPage(gh(1, 'Backend Engineer', 'Bengaluru'), gh(2, 'Designer', 'Delhi'), gh(3, 'Recruiter', 'Pune')))
+  const jr = extractJobs([gc])
+  const jv = verifyJobs([{ ...jr[0]!, department: 'Finance' }, { ...jr[1]!, employmentType: 'Contract' }, { ...jr[2]!, company: 'Other Co' }], [gc])
+  assert.deepEqual(jv.dropped.map((d) => d.check), ['fabricated_field', 'fabricated_field', 'fabricated_field'])
+  const kc = [1, 2].map((n) => cap(`${DOCS}/sec/p${n}`, null, docPage(`p${n}`, `Page ${n}`, para(n))))
+  const kr = extractKnowledge(kc)
+  const kv = verifyKnowledge([{ ...kr[0]!, title: 'Made-up title' }, { ...kr[1]!, category: 'billing' }], kc)
+  assert.deepEqual(kv.dropped.map((d) => d.check), ['fabricated_field', 'fabricated_field'])
+})
+
+// ---------- Captured live responses (Olostep, 2026-12-12) ----------
+
+const captured = (name: string) => {
+  const f = JSON.parse(readFileSync(`tests/fixtures/captured/${name}`, 'utf8'))
+  return cap(f.url, f.response.result.html_content, f.response.result.markdown_content)
+}
+
+test('live capture: Greenhouse (Anthropic) rows parse with department, badge stripped and stated remote only', () => {
+  const c = captured('greenhouse-anthropic-2026-12-12.json')
+  const rows = extractJobs([c])
+  assert.equal(rows.length, 7)
+  assert.ok(rows.every((r) => r.department === 'AI Research & Engineering' && r.company === 'Anthropic'))
+  assert.equal(rows[0]!.title, 'Anthropic Fellows Program, AI Safety & Security', 'HTML entities decoded')
+  assert.equal(rows[3]!.title, '[Expression of Interest] Research Manager, Interpretability', 'leading space trimmed')
+  assert.equal(rows[6]!.title, 'Product Engineer, Finetuning', 'the New badge is not part of the title')
+  assert.equal(rows[2]!.remote, 'remote', '"Remote-Friendly" is stated on the listing')
+  assert.equal(rows[1]!.remote, null)
+  const v = verifyJobs(rows, [c])
+  assert.equal(v.status, 'VERIFIED')
+  assert.equal(v.rows.length, 7, 'same title in two cities is two listings, not a duplicate')
+})
+
+test('live capture: Books to Scrape cards parse with full titles, garbling-safe prices and availability', () => {
+  const c = captured('books-toscrape-2026-12-12.json')
+  const rows = extractPricing([c])
+  assert.equal(rows.length, 20)
+  assert.equal(rows[0]!.product, 'A Light in the Attic', 'full title from the title attribute, not the truncated link text')
+  assert.equal(rows[0]!.currency, '£')
+  assert.ok(rows.every((r) => r.amount > 0 && r.availability === 'In stock'))
+  assert.ok(rows.every((r) => r.productUrl?.startsWith('https://books.toscrape.com/catalogue/')))
+  const v = verifyPricing(rows, [c])
+  assert.equal(v.status, 'VERIFIED')
+  assert.equal(v.dropped.length, 0)
+})
+
+test('live capture: the YC AI directory renders no companies without JavaScript', () => {
+  const c = captured('yc-ai-directory-2026-12-12.json')
+  assert.match(c.markdown!, /Browse 0 of the top/)
+  assert.equal((c.markdown!.match(/\/companies\/[a-z0-9-]+\)/g) ?? []).filter((l) => !/industry|location/.test(l)).length, 0)
+})

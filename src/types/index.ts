@@ -206,6 +206,20 @@ export interface ProofRecord<R extends RecipeRow = RecipeRow> {
   finishedAt: string
   credits: CreditSummary
   summary: string
+  /**
+   * Set when the sample was built from a third-party business chosen only as an example of the prospect's
+   * customers (Phase 2C). There is no relationship with that business, and it has not been contacted.
+   */
+  illustrative?: IllustrativeSample | null
+  /** Calling-agent demonstration answered only from the verified rows. */
+  agentDemo?: import('../lib/agent/answer.ts').AgentDemo | null
+}
+
+export interface IllustrativeSample {
+  business: string
+  website: string
+  vertical: string
+  notice: string
 }
 
 // ---------- Credits ----------
@@ -369,6 +383,9 @@ export interface ProofPage {
     downloads: { json: string; csv: string }
     reproducibleCode: { curl: string; node: string }
     cta: { label: string; url: string }
+    /** Present for illustrative customer-site samples; must be shown prominently. */
+    illustrativeNotice?: string
+    agentDemo?: import('../lib/agent/answer.ts').AgentDemo | null
   }
 }
 

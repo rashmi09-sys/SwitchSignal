@@ -49,8 +49,7 @@ if (existsSync(yc)) {
   write(REAL, 'queue.json', realMeta('Ranked Monday-morning queue with metrics. Credit figures here are replay estimates; see credits.json for the dashboard-confirmed spend.'), toQueueView(queueMetrics(store), ranked))
   const ready = ranked.find((o) => o.proofPageToken)
   // Since Phase 2C no real prospect reaches a proof page (Rezora waits for a customer site), so remove any stale one.
-  if (!ready && existsSync(`${REAL}/proof-page-draft.json`)) rmSync(`${REAL}/proof-page-draft.json`)
-  if (ready) write(REAL, 'proof-page-draft.json', realMeta(`Proof page for ${ready.prospect.name} as the team sees it before approval. The public route returns 404 until a named person approves it. The token is regenerated on every build.`), toProofDraftView(store.getProofPage(ready.proofPageToken!)))
+  if (ready) write(REAL, 'proof-page-draft-queue.json', realMeta(`Proof page for ${ready.prospect.name} as the team sees it before approval. The public route returns 404 until a named person approves it. The token is regenerated on every build.`), toProofDraftView(store.getProofPage(ready.proofPageToken!)))
 
   // The same real Rezora capture with the weak own-docs proof forced: technically VERIFIED, commercially weak, no outreach.
   {
@@ -61,6 +60,25 @@ if (existsSync(yc)) {
     if (p && !('error' in p)) {
       const o = await runProspect(p, { client: client2, store: store2, llm: null, selection: { sampleJobBoards: [], sampleCatalogs: [] }, now: NOW, allowWeakProof: true })
       write(REAL, 'opportunity-weak-proof.json', realMeta('Rezora IO run with --allow-weak-proof: the own-docs proof verifies technically, business relevance is weak, so no outreach. Shows the three assessment answers disagreeing.'), toOpportunityView(o))
+    }
+  }
+
+  // Phase 2D: Rezora proven on an illustrative customer website (real estate), as approved on 2026-12-12.
+  {
+    const store3 = new MemoryStore()
+    const client3 = new OlostepClient({ apiKey: 'replay', ledger: new CreditLedger({ maxPerRun: 500, maxPerProspect: 50 }), runId: 'examples-cs', fetcher: replayFetcher([...loadFixtures('tests/fixtures/captured/modeB'), ...loadFixtures('tests/fixtures/captured/customerSite')]), sleep: async () => {} })
+    const p = makeProspect('https://rezora.io', 'yc-oss tag "ai-assistant"', 4, 'Rezora IO', NOW())
+    if (!('error' in p)) {
+      const o = await runProspect(p, {
+        client: client3, store: store3, llm: null, selection: { sampleJobBoards: [], sampleCatalogs: [] }, now: NOW,
+        customerSites: { 'real estate': ['https://www.thegoodhartgroup.com/', 'https://www.thegoodhartgroup.com/selling-your-home/', 'https://www.thegoodhartgroup.com/buying-a-house-in-dc-alexandria/'] },
+      })
+      const cs = (what: string) => realMeta(what, { illustrative: o.proof?.illustrative?.notice, olostepCredits: 'Capture cost 8 credits per the dashboard (4,875 -> 4,867): 1 map + 5 scrapes. See credits.json.' })
+      write(REAL, 'rezora-customer-site-opportunity.json', cs('Rezora IO proven on an illustrative real-estate website: full opportunity with the three separate assessments'), toOpportunityView(o))
+      write(REAL, 'rezora-customer-site-dataset.json', cs('Verified agent-knowledge dataset (every section, with source URL and topic) and the sections left out with reasons'), { rows: o.proof!.rows, dropped: o.proof!.droppedRows, sources: o.proof!.sources })
+      write(REAL, 'rezora-customer-site-agent-demo.json', cs('Five caller questions answered only from the verified sections, with citations, and one unsupported question declined'), o.proof!.agentDemo)
+      write(REAL, 'rezora-customer-site-outreach.json', cs('Outreach drafts to Rezora IO. Drafts only: nothing has been sent. {{PROOF_URL}} is filled in only after a named person approves the proof page.'), o.outreach)
+      write(REAL, 'proof-page-draft.json', cs('Shareable proof page data for Rezora IO as the team sees it before approval. The public route returns 404 until a named person approves it. The token is regenerated on every build.'), toProofDraftView(store3.getProofPage(o.proofPageToken!)!))
     }
   }
 

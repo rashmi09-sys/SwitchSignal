@@ -93,6 +93,55 @@
     "phase2c": {
       "creditsSpent": 0,
       "note": "No Olostep calls were made in Phase 2C. Batch status and reconciliation used the dashboard only."
+    },
+    "phase2d": {
+      "approved": 8,
+      "dashboard": {
+        "before": 4875,
+        "after": 4867,
+        "source": "Olostep dashboard balance, checked immediately before and after; Developer > Logs lists exactly the 6 requests below"
+      },
+      "requests": [
+        {
+          "id": "map_2tqw6v3mc9",
+          "what": "create_map https://www.thegoodhartgroup.com/ (no top_n: 2,439 URLs returned)",
+          "estimated": 1
+        },
+        {
+          "id": "scrape_ghv933uylbyr",
+          "what": "scrape /selling-your-home/ (chosen by Rashmi)",
+          "estimated": 1
+        },
+        {
+          "id": "scrape_nc8jw25ed86j",
+          "what": "scrape /buying-a-house-in-dc-alexandria/ (chosen by Rashmi)",
+          "estimated": 1
+        },
+        {
+          "id": "scrape_pvo5cvo1m0mf",
+          "what": "scrape /contact-us/ (chosen by the customer-site selector)",
+          "estimated": 1
+        },
+        {
+          "id": "scrape_53b6t88qkg6w",
+          "what": "scrape /faq-about-working-with-the-goodhart-group/ (selector)",
+          "estimated": 1
+        },
+        {
+          "id": "scrape_qh81uenl48wl",
+          "what": "scrape /faq-our-move-to-compass-real-estate/ (selector)",
+          "estimated": 1
+        }
+      ],
+      "totals": {
+        "requests": 6,
+        "estimated": 6,
+        "actual": 8,
+        "unexplainedPerRequest": 2,
+        "duplicates": 0,
+        "explanation": "8 credits per the dashboard for 6 requests. The logs do not show cost per request. The likely cause is the map returning 2,439 URLs (earlier maps returned under 100 and cost 1); not confirmed. The pipeline now asks for top_n 500 on customer sites; its cost is unmeasured."
+      },
+      "rezoraHomepage": "Not re-fetched: replayed from the Phase 2B capture (0 credits)."
     }
   }
 }

@@ -1,0 +1,200 @@
+{
+  "_meta": {
+    "source": "real-captures",
+    "what": "Outreach drafts to Rezora IO. Drafts only: nothing has been sent. {{PROOF_URL}} is filled in only after a named person approves the proof page.",
+    "captured": "2026-12-12 through the Olostep connected tool (MCP), replayed through this codebase. Not a live REST run.",
+    "illustrative": "Illustrative example only. thegoodhartgroup.com is a public real estate website, chosen as an example of the kind of business Rezora IO serves. No relationship between that business and Rezora IO, or with us, is known or implied, and the business has not been contacted.",
+    "olostepCredits": "Capture cost 8 credits per the dashboard (4,875 -> 4,867): 1 map + 5 scrapes. See credits.json."
+  },
+  "data": {
+    "eligible": true,
+    "reason": "Proof verified with 49 rows. Drafts require human approval before anything is sent.",
+    "drafts": [
+      {
+        "channel": "cold_email",
+        "subject": "Sample: agent knowledge from a real estate website",
+        "body": "Hi,\n\nYour site describes an AI Voice Agent for real estate businesses, so I tested one of their websites, not your docs. I picked thegoodhartgroup.com only as an example; they have not been contacted, and this implies nothing about their use of your product or ours.\n\nOlostep captured 5 of its pages; 49 sections verified as cited knowledge (services, programs, process, areas, offices). Asked \"What areas do you serve?\", my test agent, using only this data, answers with a quote and its source page. Asked \"What commission rate do you charge sellers?\", which the site never states, it declines instead of guessing.\n\nThe data, sources and the exact Olostep requests to reproduce it are here: {{PROOF_URL}}\n\nIs getting each new customer's website into your agent part of onboarding today?",
+        "claims": [
+          {
+            "text": "Your site describes an AI Voice Agent for real estate businesses, so I tested one of their websites, not your docs.",
+            "evidence": "prospect homepage: \"AI Voice Agent\"; verticals named on the same page"
+          },
+          {
+            "text": "I picked thegoodhartgroup.com only as an example; they have not been contacted, and this implies nothing about their use of your product or ours.",
+            "evidence": "illustrative sample record"
+          },
+          {
+            "text": "Olostep captured 5 of its pages; 49 sections verified as cited knowledge (services, programs, process, areas, offices).",
+            "evidence": "5 pages captured; proof has 49 verified sections"
+          },
+          {
+            "text": "Asked \"What areas do you serve?\", my test agent, using only this data, answers with a quote and its source page.",
+            "evidence": "agent demo answer cited to https://www.thegoodhartgroup.com/faq-about-working-with-the-goodhart-group"
+          },
+          {
+            "text": "Asked \"What commission rate do you charge sellers?\", which the site never states, it declines instead of guessing.",
+            "evidence": "agent demo: unsupported question declined"
+          },
+          {
+            "text": "The data, sources and the exact Olostep requests to reproduce it are here: {{PROOF_URL}}",
+            "evidence": "proof page"
+          }
+        ],
+        "method": "template",
+        "validation": [
+          {
+            "id": "claim_grounding",
+            "passed": true,
+            "detail": "Every sentence comes from the verified-fact library"
+          },
+          {
+            "id": "subject_grounding",
+            "passed": true,
+            "detail": "Subject from the approved set"
+          },
+          {
+            "id": "no_hype",
+            "passed": true,
+            "detail": "No banned phrasing"
+          },
+          {
+            "id": "references_sample",
+            "passed": true,
+            "detail": "Cites at least one verified fact or the proof page"
+          },
+          {
+            "id": "length",
+            "passed": true,
+            "detail": "129 words (limit 130)"
+          }
+        ]
+      },
+      {
+        "channel": "linkedin_connect",
+        "subject": null,
+        "body": "I built a sample for Rezora IO: a real estate website turned into 49 cited knowledge sections a calling agent can answer from. Happy to share it if useful.",
+        "claims": [
+          {
+            "text": "I built a sample for Rezora IO: a real estate website turned into 49 cited knowledge sections a calling agent can answer from.",
+            "evidence": "proof has 49 verified sections; illustrative business thegoodhartgroup.com"
+          }
+        ],
+        "method": "template",
+        "validation": [
+          {
+            "id": "claim_grounding",
+            "passed": true,
+            "detail": "Every sentence comes from the verified-fact library"
+          },
+          {
+            "id": "subject_grounding",
+            "passed": true,
+            "detail": "Subject from the approved set"
+          },
+          {
+            "id": "no_hype",
+            "passed": true,
+            "detail": "No banned phrasing"
+          },
+          {
+            "id": "references_sample",
+            "passed": true,
+            "detail": "Cites at least one verified fact or the proof page"
+          },
+          {
+            "id": "length",
+            "passed": true,
+            "detail": "29 words (limit 55)"
+          }
+        ]
+      },
+      {
+        "channel": "linkedin_followup",
+        "subject": null,
+        "body": "Thanks for connecting. Here is the sample I mentioned: {{PROOF_URL}}\n\nI picked thegoodhartgroup.com only as an example; they have not been contacted, and this implies nothing about their use of your product or ours. Asked \"What commission rate do you charge sellers?\", which the site never states, it declines instead of guessing. Is getting each new customer's website into your agent part of onboarding today?",
+        "claims": [
+          {
+            "text": "Here is the sample I mentioned: {{PROOF_URL}}",
+            "evidence": "proof page"
+          },
+          {
+            "text": "I picked thegoodhartgroup.com only as an example; they have not been contacted, and this implies nothing about their use of your product or ours.",
+            "evidence": "illustrative sample record"
+          },
+          {
+            "text": "Asked \"What commission rate do you charge sellers?\", which the site never states, it declines instead of guessing.",
+            "evidence": "agent demo: unsupported question declined"
+          }
+        ],
+        "method": "template",
+        "validation": [
+          {
+            "id": "claim_grounding",
+            "passed": true,
+            "detail": "Every sentence comes from the verified-fact library"
+          },
+          {
+            "id": "subject_grounding",
+            "passed": true,
+            "detail": "Subject from the approved set"
+          },
+          {
+            "id": "no_hype",
+            "passed": true,
+            "detail": "No banned phrasing"
+          },
+          {
+            "id": "references_sample",
+            "passed": true,
+            "detail": "Cites at least one verified fact or the proof page"
+          },
+          {
+            "id": "length",
+            "passed": true,
+            "detail": "65 words (limit 80)"
+          }
+        ]
+      },
+      {
+        "channel": "second_touch_email",
+        "subject": "Re: Sample: agent knowledge from a real estate website",
+        "body": "Hi, a quick follow-up on the sample: {{PROOF_URL}}\n\nIf it is not relevant, a one-word reply is fine and I will not follow up again.",
+        "claims": [
+          {
+            "text": "Hi, a quick follow-up on the sample: {{PROOF_URL}}",
+            "evidence": "proof page"
+          }
+        ],
+        "method": "template",
+        "validation": [
+          {
+            "id": "claim_grounding",
+            "passed": true,
+            "detail": "Every sentence comes from the verified-fact library"
+          },
+          {
+            "id": "subject_grounding",
+            "passed": true,
+            "detail": "Subject from the approved set"
+          },
+          {
+            "id": "no_hype",
+            "passed": true,
+            "detail": "No banned phrasing"
+          },
+          {
+            "id": "references_sample",
+            "passed": true,
+            "detail": "Cites at least one verified fact or the proof page"
+          },
+          {
+            "id": "length",
+            "passed": true,
+            "detail": "25 words (limit 70)"
+          }
+        ]
+      }
+    ],
+    "requiresHumanApproval": true
+  }
+}

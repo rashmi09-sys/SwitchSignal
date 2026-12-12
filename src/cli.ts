@@ -21,7 +21,7 @@ const HELP = `SwitchSignal CLI. Prove it before you pitch it.
 
   credits                             Show remaining Olostep credits (live, free)
   estimate                            Worst-case credits per prospect, before running
-  prospect <url> [--replay <dir>] [--allow-fixture] [--customer-site "<vertical>=<url>"] [--allow-weak-proof]
+  prospect <url> [--replay <dir>] [--allow-fixture] [--customer-site "<vertical>=<root>|<page>..."] [--allow-weak-proof]
                                       Research one prospect, judge business relevance, run the most
                                       relevant proof, verify, draft outreach. Stops before spending when
                                       the relevant proof needs a customer site you have not supplied.
@@ -67,9 +67,12 @@ function setup(args: string[]) {
   const customerSites = relevanceConfigFromEnv().customerSites
   const cs = flag(args, '--customer-site')
   if (cs) {
-    const [v, u] = cs.split('=')
-    if (!v || !u) throw new Error('--customer-site needs "<vertical>=<url>", e.g. "real estate=https://example-brokerage.com"')
-    customerSites[v.trim().toLowerCase()] = [...(customerSites[v.trim().toLowerCase()] ?? []), u.trim()]
+    const i = cs.indexOf('=')
+    const v = i > 0 ? cs.slice(0, i).trim().toLowerCase() : ''
+    const urls = i > 0 ? cs.slice(i + 1).split('|').map((x) => x.trim()).filter(Boolean) : []
+    if (!v || !urls.length) throw new Error('--customer-site needs "<vertical>=<root url>[|<page url>...]", e.g. "real estate=https://example-brokerage.com/"')
+    // A site given on the command line replaces any configured for that vertical.
+    customerSites[v] = urls
   }
   const batches = new FileBatchRegistry(join(dataDir, 'batches.json'))
   return { dataDir, store, client, ledger, batches, deps: { client, store, llm: llmFromEnv(), selection: selectionConfigFromEnv(), allowTestFixtures: args.includes('--allow-fixture'), customerSites, allowWeakProof: args.includes('--allow-weak-proof') } }

@@ -1,0 +1,579 @@
+{
+  "_meta": {
+    "source": "real-captures",
+    "what": "Rezora IO proven on an illustrative real-estate website: full opportunity with the three separate assessments",
+    "captured": "2026-12-12 through the Olostep connected tool (MCP), replayed through this codebase. Not a live REST run.",
+    "illustrative": "Illustrative example only. thegoodhartgroup.com is a public real estate website, chosen as an example of the kind of business Rezora IO serves. No relationship between that business and Rezora IO, or with us, is known or implied, and the business has not been contacted.",
+    "olostepCredits": "Capture cost 8 credits per the dashboard (4,875 -> 4,867): 1 map + 5 scrapes. See credits.json."
+  },
+  "data": {
+    "id": "o_c4f2bbd7f3ce410b9237",
+    "company": {
+      "name": "Rezora IO",
+      "domain": "rezora.io",
+      "website": "https://rezora.io/",
+      "source": "yc-oss tag \"ai-assistant\"",
+      "rank": 4
+    },
+    "state": "READY_FOR_REVIEW",
+    "timeline": [
+      {
+        "state": "DISCOVERED",
+        "at": "2026-12-12T15:00:00.000Z",
+        "note": "From yc-oss tag \"ai-assistant\""
+      },
+      {
+        "state": "RESEARCHING",
+        "at": "2026-12-12T15:00:00.000Z",
+        "note": "Reading the homepage through Olostep"
+      },
+      {
+        "state": "RECIPE_SELECTED",
+        "at": "2026-12-12T15:00:00.000Z",
+        "note": "Knowledge built from a real estate business's public site, the kind of customer this company onboards. (strong relevance: It sells an AI agent (\"AI Voice Agent\") to real estate and home services businesses. Its agents need each customer's own facts (services, areas, hours, FAQs), so a customer's public website turned into source-linked knowledge is the sample that would matter.)"
+      },
+      {
+        "state": "PROOF_RUNNING",
+        "at": "2026-12-12T15:00:00.000Z",
+        "note": "Running Structured website knowledge on https://www.thegoodhartgroup.com/, https://www.thegoodhartgroup.com/selling-your-home/, https://www.thegoodhartgroup.com/buying-a-house-in-dc-alexandria/"
+      },
+      {
+        "state": "VERIFIED",
+        "at": "2026-12-12T15:00:00.000Z",
+        "note": "49 source-linked knowledge sections from 4 pages of a customer-type website"
+      },
+      {
+        "state": "READY_FOR_REVIEW",
+        "at": "2026-12-12T15:00:00.000Z",
+        "note": "Proof page drafted and outreach written. Waiting for human review. Nothing has been sent."
+      }
+    ],
+    "useCase": {
+      "recipe": "knowledge",
+      "rationale": "Knowledge built from a real estate business's public site, the kind of customer this company onboards. (strong relevance: It sells an AI agent (\"AI Voice Agent\") to real estate and home services businesses. Its agents need each customer's own facts (services, areas, hours, FAQs), so a customer's public website turned into source-linked knowledge is the sample that would matter.)",
+      "evidence": [
+        "Rezora IO | AI Voice Agent for Real Estate & Home Services",
+        "Rezora IO is an AI voice agent for real estate and home services, backed by Y Combinator. It answers calls, follows up, qualifies leads and books appointments.",
+        "AI phone agents that answer your calls and call your leads",
+        "One agent for incoming calls, one for new leads",
+        "Live in threeeasy steps",
+        "Why hire when Rezora picks up?",
+        "Books straight intothe calendar you use",
+        "Don't take our word for it",
+        "Simple pricing,month to month",
+        "Frequentlyasked questions"
+      ]
+    },
+    "proof": {
+      "status": "VERIFIED",
+      "summary": "49 source-linked knowledge sections from 4 pages of a customer-type website",
+      "rowCount": 49,
+      "preview": [
+        {
+          "title": "We’vebeensellinghomesinthe DC Metroarea,including Northern Virginia,Washington DC,Maryland,aswellas Alexandriaforover 30 years",
+          "category": "client_situations",
+          "sourceUrl": "https://www.thegoodhartgroup.com/selling-your-home",
+          "content": "If there’s one thing we’ve learned, it’s that there’s always a lot to learn. Whether you’re moving from your starter home to upsize, or selling your long time family home to downsize, we’re with you every step of the way.",
+          "excerpt": "If there’s one thing we’ve learned, it’s that there’s always a lot to learn. Whether you’re moving from your starter home to upsize, or selling your long time family home to downsize, we’re with you every step of the way.",
+          "extractedAt": "2026-12-12T15:00:00.000Z"
+        },
+        {
+          "title": "We Do Things Differently",
+          "category": "about",
+          "sourceUrl": "https://www.thegoodhartgroup.com/selling-your-home",
+          "content": "We make this process as easy as possible, so you can smoothly transition into life’s next stage. Our dedicated team members and unique marketing has allowed us to sell over 3,000+ homes through our local expertise in the DC Metro area, including Northern Virginia, Washington DC, Maryland, as well as Alexandria.",
+          "excerpt": "We make this process as easy as possible, so you can smoothly transition into life’s next stage. Our dedicated team members and unique marketing has allowed us to sell over 3,000+ homes through our local expertise in the DC Metro area, including Northern Virginia, Washington DC, Maryland, as well as Alexandria.",
+          "extractedAt": "2026-12-12T15:00:00.000Z"
+        },
+        {
+          "title": "Proven Home-Selling Tips & Strategy",
+          "category": "about",
+          "sourceUrl": "https://www.thegoodhartgroup.com/selling-your-home",
+          "content": "Selling real estate in Alexandria, VA, DC, and MD requires an experienced helping hand to sell quickly and successfully.\nHere’s how the process works and how we help:",
+          "excerpt": "Selling real estate in Alexandria, VA, DC, and MD requires an experienced helping hand to sell quickly and successfully.",
+          "extractedAt": "2026-12-12T15:00:00.000Z"
+        },
+        {
+          "title": "Meet, Review, Strategize",
+          "category": "process",
+          "sourceUrl": "https://www.thegoodhartgroup.com/selling-your-home",
+          "content": "It starts with a meeting. We’ll discuss your current situation, selling motivation, timeframe, and property information. We’ll go over the entire home selling process with you and walk you through our unique real estate marketing strategies so there’ll be no surprises along the way.\nOur approach means that we include our clients in every single detail throughout the home selling process. Together, we’ll discuss custom home selling tips, talk about your goals, and set a timeline that puts the best plan in motion.",
+          "excerpt": "It starts with a meeting. We’ll discuss your current situation, selling motivation, timeframe, and property information. We’ll go over the entire home selling process with you and walk you through our unique real estate marketing strategies so there’ll be no surprises along the way.",
+          "extractedAt": "2026-12-12T15:00:00.000Z"
+        },
+        {
+          "title": "Preparing Your Home & Innovative Marketing",
+          "category": "process",
+          "sourceUrl": "https://www.thegoodhartgroup.com/selling-your-home",
+          "content": "Once your house is looking its best, we execute innovative marketing proven to get the job done. We envision the ideal buyer that would best suit the home, and target our marketing specifically to them, wherever they are.\nYou’ll meet with our professional stager for a complimentary consultation. They’ll determine a list of staging recommendations based on your home and budget; depending on your needs, this can range from cleaning and decluttering to repainting and bringing in new furniture. If renovations or repairs are needed, that’s where Compass Concierge comes in.\nOur targeted marketing plans focus on the specific buyer profile we put together for each property. By advertising to the right demographic, we’ll find more interested buyers in less time. Our strategy is a combination of traditional and new media to showcase your home; using direct mail and paper advertising, as well as social media and email marketing, digital ads, and a prominent feature on our highly-trafficked website.\nYour listing will be published in local publications and magazines that showcase high-end listings, and the community newsletter that reaches approximately 12,000 people in the Alexandria area.",
+          "excerpt": "Once your house is looking its best, we execute innovative marketing proven to get the job done. We envision the ideal buyer that would best suit the home, and target our marketing specifically to them, wherever they are.",
+          "extractedAt": "2026-12-12T15:00:00.000Z"
+        }
+      ],
+      "checks": [
+        {
+          "id": "sources_captured",
+          "passed": true,
+          "detail": "5 of 5 source pages captured with a timestamp"
+        },
+        {
+          "id": "min_rows",
+          "passed": true,
+          "detail": "49 verified rows of 56 extracted (minimum 3)"
+        },
+        {
+          "id": "verbatim_excerpts",
+          "passed": true,
+          "detail": "Every line copied word for word from its source page"
+        },
+        {
+          "id": "no_boilerplate",
+          "passed": true,
+          "detail": "Text repeated on every page is not counted as a fact"
+        },
+        {
+          "id": "no_personal_contacts",
+          "passed": true,
+          "detail": "Sections with individual agents' email addresses are left out"
+        },
+        {
+          "id": "stale_pages_excluded",
+          "passed": true,
+          "detail": "7 sections from pages posted more than 3 years before capture were left out (they are not errors)"
+        },
+        {
+          "id": "agent_demo",
+          "passed": true,
+          "detail": "5 caller questions answered from verified sections with citations; an unsupported question was declined"
+        }
+      ],
+      "dropped": [
+        {
+          "row": 49,
+          "check": "stale",
+          "detail": "Page posted 2018-07-31, more than 3 years before capture; not used for answers"
+        },
+        {
+          "row": 50,
+          "check": "stale",
+          "detail": "Page posted 2018-07-31, more than 3 years before capture; not used for answers"
+        },
+        {
+          "row": 51,
+          "check": "stale",
+          "detail": "Page posted 2018-07-31, more than 3 years before capture; not used for answers"
+        },
+        {
+          "row": 52,
+          "check": "stale",
+          "detail": "Page posted 2018-07-31, more than 3 years before capture; not used for answers"
+        },
+        {
+          "row": 53,
+          "check": "stale",
+          "detail": "Page posted 2018-07-31, more than 3 years before capture; not used for answers"
+        },
+        {
+          "row": 54,
+          "check": "stale",
+          "detail": "Page posted 2018-07-31, more than 3 years before capture; not used for answers"
+        },
+        {
+          "row": 55,
+          "check": "stale",
+          "detail": "Page posted 2018-07-31, more than 3 years before capture; not used for answers"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.thegoodhartgroup.com/selling-your-home",
+          "capturedAt": "2026-12-12T15:00:00.000Z"
+        },
+        {
+          "url": "https://www.thegoodhartgroup.com/buying-a-house-in-dc-alexandria",
+          "capturedAt": "2026-12-12T15:00:00.000Z"
+        },
+        {
+          "url": "https://www.thegoodhartgroup.com/contact-us",
+          "capturedAt": "2026-12-12T15:00:00.000Z"
+        },
+        {
+          "url": "https://www.thegoodhartgroup.com/faq-about-working-with-the-goodhart-group",
+          "capturedAt": "2026-12-12T15:00:00.000Z"
+        },
+        {
+          "url": "https://www.thegoodhartgroup.com/faq-our-move-to-compass-real-estate",
+          "capturedAt": "2026-12-12T15:00:00.000Z"
+        }
+      ],
+      "credits": {
+        "actual": 0,
+        "estimatedUnreported": 6,
+        "unknownCalls": 0,
+        "ambiguousCalls": 0,
+        "calls": 6,
+        "cacheHits": 0,
+        "complete": false
+      },
+      "illustrative": {
+        "business": "thegoodhartgroup.com",
+        "website": "https://www.thegoodhartgroup.com/",
+        "vertical": "real estate",
+        "notice": "Illustrative example only. thegoodhartgroup.com is a public real estate website, chosen as an example of the kind of business Rezora IO serves. No relationship between that business and Rezora IO, or with us, is known or implied, and the business has not been contacted."
+      },
+      "agentDemo": {
+        "vertical": "real estate",
+        "answers": [
+          {
+            "question": "What areas do you serve?",
+            "answered": true,
+            "answer": "While our office is proudly located in the heart of Old Town Alexandria, our reach extends far beyond our immediate neighborhood! We are deeply rooted in the entire DMV region (DC, Maryland, and Virginia).",
+            "citations": [
+              {
+                "sourceUrl": "https://www.thegoodhartgroup.com/faq-about-working-with-the-goodhart-group",
+                "section": "What areas does The Goodhart Group serve?",
+                "quote": "While our office is proudly located in the heart of Old Town Alexandria, our reach extends far beyond our immediate neighborhood! We are deeply rooted in the entire DMV region (DC, Maryland, and Virginia)."
+              }
+            ],
+            "coverage": 1,
+            "reason": "Answered from \"What areas does The Goodhart Group serve?\" (2 of 2 key terms)"
+          },
+          {
+            "question": "My house needs repairs before I sell. Can you help cover the cost?",
+            "answered": true,
+            "answer": "From painting to ﬂooring and everything in between, Compass Concierge helps you easily prepare your home for the market by advancing the funds (up to five percent of the list price or 25,000) for home improvement services. … Once your home sells, simply pay back the funds that the program provided at a low percentage note—and nothing more.",
+            "citations": [
+              {
+                "sourceUrl": "https://www.thegoodhartgroup.com/selling-your-home",
+                "section": "Compass Concierge",
+                "quote": "From painting to ﬂooring and everything in between, Compass Concierge helps you easily prepare your home for the market by advancing the funds (up to five percent of the list price or 25,000) for home improvement services. … Once your home sells, simply pay back the funds that the program provided at a low percentage note—and nothing more."
+              }
+            ],
+            "coverage": 1,
+            "reason": "Answered from \"Compass Concierge\" (5 of 5 key terms)"
+          },
+          {
+            "question": "Do you work with military families moving on PCS orders?",
+            "answered": true,
+            "answer": "Living in the DMV means we have the honor of working with many military and foreign service families. We understand that a Permanent Change of Station (PCS) move comes with strict timelines, unique stressors, and specific financing needs (such as VA loans and addressing concerns).",
+            "citations": [
+              {
+                "sourceUrl": "https://www.thegoodhartgroup.com/faq-about-working-with-the-goodhart-group",
+                "section": "Does The Goodhart Group have agents with military experience?",
+                "quote": "Living in the DMV means we have the honor of working with many military and foreign service families. We understand that a Permanent Change of Station (PCS) move comes with strict timelines, unique stressors, and specific financing needs (such as VA loans and addressing concerns)."
+              }
+            ],
+            "coverage": 0.690634347706133,
+            "reason": "Answered from \"Does The Goodhart Group have agents with military experience?\" (4 of 5 key terms)"
+          },
+          {
+            "question": "Where is your main office?",
+            "answered": true,
+            "answer": "Compass Office, 1004 King Street, Alexandria, VA 22314",
+            "citations": [
+              {
+                "sourceUrl": "https://www.thegoodhartgroup.com/contact-us",
+                "section": "Our Home Base",
+                "quote": "Compass Office\n1004 King Street, Alexandria, VA 22314"
+              }
+            ],
+            "coverage": 1,
+            "reason": "Answered from \"Our Home Base\" (2 of 2 key terms)"
+          },
+          {
+            "question": "Are you available on weekends?",
+            "answered": true,
+            "answer": "From top listing agents to trusted professionals in the community, The Goodhart Group is available seven days a week.",
+            "citations": [
+              {
+                "sourceUrl": "https://www.thegoodhartgroup.com/selling-your-home",
+                "section": "Tested Expertise",
+                "quote": "From top listing agents to trusted professionals in the community, The Goodhart Group is available seven days a week."
+              }
+            ],
+            "coverage": 1,
+            "reason": "Answered from \"Tested Expertise\" (2 of 2 key terms)"
+          }
+        ],
+        "unsupported": {
+          "question": "What commission rate do you charge sellers?",
+          "answered": false,
+          "answer": "I don't have that information from the business's website, so I won't guess. I can take a message and have someone from the team follow up.",
+          "citations": [],
+          "coverage": 0.36217175329796825,
+          "reason": "No verified section covers the question (best match 36%; not found on the site: commission, charge)"
+        },
+        "passed": true
+      }
+    },
+    "rejection": null,
+    "outreach": {
+      "eligible": true,
+      "reason": "Proof verified with 49 rows. Drafts require human approval before anything is sent.",
+      "drafts": [
+        {
+          "channel": "cold_email",
+          "subject": "Sample: agent knowledge from a real estate website",
+          "body": "Hi,\n\nYour site describes an AI Voice Agent for real estate businesses, so I tested one of their websites, not your docs. I picked thegoodhartgroup.com only as an example; they have not been contacted, and this implies nothing about their use of your product or ours.\n\nOlostep captured 5 of its pages; 49 sections verified as cited knowledge (services, programs, process, areas, offices). Asked \"What areas do you serve?\", my test agent, using only this data, answers with a quote and its source page. Asked \"What commission rate do you charge sellers?\", which the site never states, it declines instead of guessing.\n\nThe data, sources and the exact Olostep requests to reproduce it are here: {{PROOF_URL}}\n\nIs getting each new customer's website into your agent part of onboarding today?",
+          "checks": [
+            {
+              "id": "claim_grounding",
+              "passed": true,
+              "detail": "Every sentence comes from the verified-fact library"
+            },
+            {
+              "id": "subject_grounding",
+              "passed": true,
+              "detail": "Subject from the approved set"
+            },
+            {
+              "id": "no_hype",
+              "passed": true,
+              "detail": "No banned phrasing"
+            },
+            {
+              "id": "references_sample",
+              "passed": true,
+              "detail": "Cites at least one verified fact or the proof page"
+            },
+            {
+              "id": "length",
+              "passed": true,
+              "detail": "129 words (limit 130)"
+            }
+          ]
+        },
+        {
+          "channel": "linkedin_connect",
+          "subject": null,
+          "body": "I built a sample for Rezora IO: a real estate website turned into 49 cited knowledge sections a calling agent can answer from. Happy to share it if useful.",
+          "checks": [
+            {
+              "id": "claim_grounding",
+              "passed": true,
+              "detail": "Every sentence comes from the verified-fact library"
+            },
+            {
+              "id": "subject_grounding",
+              "passed": true,
+              "detail": "Subject from the approved set"
+            },
+            {
+              "id": "no_hype",
+              "passed": true,
+              "detail": "No banned phrasing"
+            },
+            {
+              "id": "references_sample",
+              "passed": true,
+              "detail": "Cites at least one verified fact or the proof page"
+            },
+            {
+              "id": "length",
+              "passed": true,
+              "detail": "29 words (limit 55)"
+            }
+          ]
+        },
+        {
+          "channel": "linkedin_followup",
+          "subject": null,
+          "body": "Thanks for connecting. Here is the sample I mentioned: {{PROOF_URL}}\n\nI picked thegoodhartgroup.com only as an example; they have not been contacted, and this implies nothing about their use of your product or ours. Asked \"What commission rate do you charge sellers?\", which the site never states, it declines instead of guessing. Is getting each new customer's website into your agent part of onboarding today?",
+          "checks": [
+            {
+              "id": "claim_grounding",
+              "passed": true,
+              "detail": "Every sentence comes from the verified-fact library"
+            },
+            {
+              "id": "subject_grounding",
+              "passed": true,
+              "detail": "Subject from the approved set"
+            },
+            {
+              "id": "no_hype",
+              "passed": true,
+              "detail": "No banned phrasing"
+            },
+            {
+              "id": "references_sample",
+              "passed": true,
+              "detail": "Cites at least one verified fact or the proof page"
+            },
+            {
+              "id": "length",
+              "passed": true,
+              "detail": "65 words (limit 80)"
+            }
+          ]
+        },
+        {
+          "channel": "second_touch_email",
+          "subject": "Re: Sample: agent knowledge from a real estate website",
+          "body": "Hi, a quick follow-up on the sample: {{PROOF_URL}}\n\nIf it is not relevant, a one-word reply is fine and I will not follow up again.",
+          "checks": [
+            {
+              "id": "claim_grounding",
+              "passed": true,
+              "detail": "Every sentence comes from the verified-fact library"
+            },
+            {
+              "id": "subject_grounding",
+              "passed": true,
+              "detail": "Subject from the approved set"
+            },
+            {
+              "id": "no_hype",
+              "passed": true,
+              "detail": "No banned phrasing"
+            },
+            {
+              "id": "references_sample",
+              "passed": true,
+              "detail": "Cites at least one verified fact or the proof page"
+            },
+            {
+              "id": "length",
+              "passed": true,
+              "detail": "25 words (limit 70)"
+            }
+          ]
+        }
+      ]
+    },
+    "score": {
+      "total": 9,
+      "eligible": true,
+      "dimensions": [
+        {
+          "id": "icp_relevance",
+          "max": 3,
+          "score": 1,
+          "why": "Knowledge built from a real estate business's public site, the kind of customer this company onboards. (strong relevance: It sells an AI agent (\"AI Voice Agent\") to real estate and home services businesses. Its agents need each customer's own facts (services, areas, hours, FAQs), so a customer's public website turned into source-linked knowledge is the sample that would matter.)"
+        },
+        {
+          "id": "evidence_strength",
+          "max": 3,
+          "score": 3,
+          "why": "10 phrases copied from the company's own site"
+        },
+        {
+          "id": "signal_recency",
+          "max": 2,
+          "score": 0,
+          "why": "No dated signal"
+        },
+        {
+          "id": "explicit_intent",
+          "max": 3,
+          "score": 0,
+          "why": "No buying signal. This is product fit only."
+        },
+        {
+          "id": "proof_quality",
+          "max": 3,
+          "score": 3,
+          "why": "VERIFIED: 49 source-linked knowledge sections from 4 pages of a customer-type website"
+        },
+        {
+          "id": "company_association",
+          "max": 2,
+          "score": 2,
+          "why": "Company supplied by yc-oss tag \"ai-assistant\""
+        }
+      ]
+    },
+    "explanation": {
+      "whyThisCompany": "Rezora IO is an AI voice agent for real estate and home services, backed by Y Combinator. It answers calls, follows up, qualifies leads and books appointments.",
+      "whyThisProblem": "Knowledge built from a real estate business's public site, the kind of customer this company onboards. (strong relevance: It sells an AI agent (\"AI Voice Agent\") to real estate and home services businesses. Its agents need each customer's own facts (services, areas, hours, FAQs), so a customer's public website turned into source-linked knowledge is the sample that would matter.)",
+      "whyNow": "No time-sensitive signal. This is a product-fit opportunity, not evidence of buying intent.",
+      "whatWeProved": "49 source-linked knowledge sections from 4 pages of a customer-type website. Example: {\"title\":\"We’vebeensellinghomesinthe DC Metroarea,including Northern Virginia,Washington DC,Maryland,aswellas Alexandriaforover 30 years\",\"category\":\"client_situations\",\"sourceUrl\":\"https://www.thegoodhartgroup.com/selling-your-home\"}",
+      "whatIsUncertain": "Business relevance: strong. Buying intent: none (No public signal of demand. This is a product-fit opportunity only.) Who owns the decision and whether they already have a provider are unknown.",
+      "nextStep": "Review the proof page and drafts, then decide whether to send."
+    },
+    "proofPageToken": "u0Zyra8zFKbDlyFdeHbpinYL0jtb2qxj",
+    "executions": [
+      {
+        "method": "POST",
+        "endpoint": "/v1/maps",
+        "target": "https://www.thegoodhartgroup.com/"
+      },
+      {
+        "method": "POST",
+        "endpoint": "/v1/scrapes",
+        "target": "https://www.thegoodhartgroup.com/selling-your-home"
+      },
+      {
+        "method": "POST",
+        "endpoint": "/v1/scrapes",
+        "target": "https://www.thegoodhartgroup.com/buying-a-house-in-dc-alexandria"
+      },
+      {
+        "method": "POST",
+        "endpoint": "/v1/scrapes",
+        "target": "https://www.thegoodhartgroup.com/contact-us"
+      },
+      {
+        "method": "POST",
+        "endpoint": "/v1/scrapes",
+        "target": "https://www.thegoodhartgroup.com/faq-about-working-with-the-goodhart-group"
+      },
+      {
+        "method": "POST",
+        "endpoint": "/v1/scrapes",
+        "target": "https://www.thegoodhartgroup.com/faq-our-move-to-compass-real-estate"
+      }
+    ],
+    "assessment": {
+      "technicalProof": {
+        "status": "VERIFIED",
+        "summary": "49 source-linked knowledge sections from 4 pages of a customer-type website"
+      },
+      "businessRelevance": {
+        "level": "strong",
+        "segment": "vertical_ai_agent",
+        "servesVerticals": [
+          "real estate",
+          "home services"
+        ],
+        "why": "It sells an AI agent (\"AI Voice Agent\") to real estate and home services businesses. Its agents need each customer's own facts (services, areas, hours, FAQs), so a customer's public website turned into source-linked knowledge is the sample that would matter.",
+        "evidence": [
+          "AI Voice Agent",
+          "AI voice agent",
+          "answers calls",
+          "real estate",
+          "home services"
+        ],
+        "chosen": {
+          "recipe": "knowledge",
+          "target": "customer_site",
+          "targets": [
+            "https://www.thegoodhartgroup.com/",
+            "https://www.thegoodhartgroup.com/selling-your-home/",
+            "https://www.thegoodhartgroup.com/buying-a-house-in-dc-alexandria/"
+          ],
+          "relevance": "strong",
+          "rationale": "Knowledge built from a real estate business's public site, the kind of customer this company onboards.",
+          "needs": null
+        },
+        "alternatives": [
+          {
+            "recipe": "knowledge",
+            "target": "own_site",
+            "targets": [
+              "https://rezora.io/"
+            ],
+            "relevance": "weak",
+            "rationale": "Its own docs or site restructured. Shows extraction works, but it is not something this company would pay for.",
+            "needs": null
+          }
+        ]
+      },
+      "buyingIntent": {
+        "level": "none",
+        "evidence": [],
+        "note": "No public signal of demand. This is a product-fit opportunity only."
+      }
+    }
+  }
+}

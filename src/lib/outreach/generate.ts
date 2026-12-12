@@ -29,6 +29,8 @@ interface Facts {
   rows: number
   example: string
   exampleEvidence: string
+  /** Present for illustrative customer-site samples. */
+  customerSite?: { business: string; vertical: string; pages: number; question: string; answerSource: string; declined: string | null; agentPhrase: string }
 }
 
 const BANNED = [
@@ -62,7 +64,23 @@ export function factsFor(o: Opportunity): Facts {
     example = `"${r.title}"`
     exampleEvidence = r.sourceUrl
   }
-  return { company, recipeLabel: recipe.label, sampleWork: recipe.sampleWork, rows: proof.rows.length, example, exampleEvidence }
+  const base: Facts = { company, recipeLabel: recipe.label, sampleWork: recipe.sampleWork, rows: proof.rows.length, example, exampleEvidence }
+  const ill = proof.illustrative
+  const demo = proof.agentDemo
+  const first = demo?.answers.find((a) => a.answered)
+  if (ill && demo?.passed && first) {
+    const agentPhrase = o.assessment?.businessRelevance.evidence[0] ?? 'AI agent'
+    base.customerSite = {
+      business: ill.business,
+      vertical: ill.vertical,
+      pages: new Set(proof.sources.map((x) => x.url)).size,
+      question: first.question,
+      answerSource: first.citations[0]!.sourceUrl,
+      declined: demo.unsupported.answered ? null : demo.unsupported.question,
+      agentPhrase,
+    }
+  }
+  return base
 }
 
 /** The complete set of sentences any draft for this opportunity may use. */
@@ -85,10 +103,27 @@ export function sentenceLibrary(f: Facts): Sentence[] {
     { id: 'q_owner', kind: 'question', text: 'Who on your team would be the right person to look at this?', evidence: null },
     { id: 'offer_share', kind: 'courtesy', text: 'Happy to share it if useful.', evidence: null },
     { id: 'opt_out', kind: 'courtesy', text: 'If it is not relevant, a one-word reply is fine and I will not follow up again.', evidence: null },
+    ...customerSiteSentences(f),
+  ]
+}
+
+/** Sentences for illustrative customer-site samples. Each states only what the proof and the demo show. */
+function customerSiteSentences(f: Facts): Sentence[] {
+  const c = f.customerSite
+  if (!c) return []
+  return [
+    { id: 'cs_why', kind: 'fact', text: `Your site describes an ${c.agentPhrase} for ${c.vertical} businesses, so I tested one of their websites, not your docs.`, evidence: `prospect homepage: "${c.agentPhrase}"; verticals named on the same page` },
+    { id: 'cs_example', kind: 'fact', text: `I picked ${c.business} only as an example; they have not been contacted, and this implies nothing about their use of your product or ours.`, evidence: 'illustrative sample record' },
+    { id: 'cs_rows', kind: 'fact', text: `Olostep captured ${c.pages} of its pages; ${f.rows} sections verified as cited knowledge (services, programs, process, areas, offices).`, evidence: `${c.pages} pages captured; proof has ${f.rows} verified sections` },
+    { id: 'cs_answer', kind: 'fact', text: `Asked "${c.question}", my test agent, using only this data, answers with a quote and its source page.`, evidence: `agent demo answer cited to ${c.answerSource}` },
+    ...(c.declined ? [{ id: 'cs_decline', kind: 'fact' as const, text: `Asked "${c.declined}", which the site never states, it declines instead of guessing.`, evidence: 'agent demo: unsupported question declined' }] : []),
+    { id: 'cs_short', kind: 'fact', text: `I built a sample for ${f.company}: a ${c.vertical} website turned into ${f.rows} cited knowledge sections a calling agent can answer from.`, evidence: `proof has ${f.rows} verified sections; illustrative business ${c.business}` },
+    { id: 'q_onboarding', kind: 'question', text: "Is getting each new customer's website into your agent part of onboarding today?", evidence: null },
   ]
 }
 
 export function subjectLibrary(f: Facts): string[] {
+  if (f.customerSite) return [`Sample: agent knowledge from a ${f.customerSite.vertical} website`, `Re: Sample: agent knowledge from a ${f.customerSite.vertical} website`]
   const label = f.recipeLabel.toLowerCase()
   return [`Sample: ${label} for ${f.company}`, `Re: Sample: ${label} for ${f.company}`]
 }
@@ -101,6 +136,20 @@ const PLANS: Record<Channel, { subject: number | null; ids: string[] }> = {
   linkedin_connect: { subject: null, ids: ['built_small', 'offer_share'] },
   linkedin_followup: { subject: null, ids: ['thanks_connect', 'link_sample', '|', 'includes_example', 'download', 'q_fit'] },
   second_touch_email: { subject: 1, ids: ['link_followup', '|', 'opt_out'] },
+}
+
+const CUSTOMER_SITE_PLANS: Record<Channel, { subject: number | null; ids: string[] }> = {
+  cold_email: { subject: 0, ids: ['greet', '|', 'cs_why', 'cs_example', '|', 'cs_rows', 'cs_answer', 'cs_decline', '|', 'link_full', '|', 'q_onboarding'] },
+  linkedin_connect: { subject: null, ids: ['cs_short', 'offer_share'] },
+  linkedin_followup: { subject: null, ids: ['thanks_connect', 'link_sample', '|', 'cs_example', 'cs_decline', 'q_onboarding'] },
+  second_touch_email: { subject: 1, ids: ['link_followup', '|', 'opt_out'] },
+}
+
+export function plansFor(f: Facts): Record<Channel, { subject: number | null; ids: string[] }> {
+  if (!f.customerSite) return PLANS
+  // Without a declined question in the demo, the decline sentence does not exist, so plans skip it.
+  const drop = (ids: string[]) => (f.customerSite!.declined ? ids : ids.filter((i) => i !== 'cs_decline'))
+  return Object.fromEntries(Object.entries(CUSTOMER_SITE_PLANS).map(([k, v]) => [k, { ...v, ids: drop(v.ids) }])) as typeof PLANS
 }
 
 const LIMITS: Record<Channel, number> = { cold_email: 130, second_touch_email: 70, linkedin_connect: 55, linkedin_followup: 80 }
@@ -191,7 +240,8 @@ export async function generateOutreach(o: Opportunity, llm: LLM | null = null): 
   const gate = outreachAllowed(o)
   if (!gate.allowed) return { eligible: false, reason: gate.reason, drafts: [], requiresHumanApproval: true }
   const f = factsFor(o)
-  const base = (Object.keys(PLANS) as Channel[]).map((c) => draftFrom(c, PLANS[c].subject, PLANS[c].ids, f, 'template'))
+  const plans = plansFor(f)
+  const base = (Object.keys(plans) as Channel[]).map((c) => draftFrom(c, plans[c].subject, plans[c].ids, f, 'template'))
   if (!llm) return { eligible: true, reason: gate.reason, drafts: base, requiresHumanApproval: true }
   const lib = sentenceLibrary(f)
   const out = await llm.json({

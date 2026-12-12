@@ -1,3 +1,4 @@
+import { sameSite } from '../security/url.ts'
 import type { CompanyResearch, OpportunityAssessment, ProofPlan, RelevanceLevel, Segment, Signal } from '../../types/index.ts'
 
 /**
@@ -40,7 +41,8 @@ export interface RelevanceConfig {
 
 export function relevanceConfigFromEnv(env: NodeJS.ProcessEnv = process.env): RelevanceConfig {
   const list = (v: string | undefined) => (v ?? '').split(',').map((s) => s.trim()).filter(Boolean)
-  // SWITCHSIGNAL_CUSTOMER_SITES="real estate=https://a.com|https://b.com;home services=https://c.com"
+  // SWITCHSIGNAL_CUSTOMER_SITES="real estate=https://a.com/|https://a.com/selling/;home services=https://c.com/"
+  // The first URL per vertical is the site root; further URLs on the same site are pages to capture first.
   const customerSites: Record<string, string[]> = {}
   for (const part of (env.SWITCHSIGNAL_CUSTOMER_SITES ?? '').split(';')) {
     const [k, v] = part.split('=')
@@ -75,11 +77,14 @@ export function assessRelevance(r: CompanyResearch, cfg: RelevanceConfig): Oppor
     segment = 'vertical_ai_agent'
     evidence = [...service, ...verticals]
     why = `It sells an AI agent ("${service[0]}") to ${verticals.join(' and ')} businesses. Its agents need each customer's own facts (services, areas, hours, FAQs), so a customer's public website turned into source-linked knowledge is the sample that would matter.`
-    const sites = verticals.flatMap((v) => cfg.customerSites[v] ?? [])
+    // One site: its root first, then any pages a person chose on that same site.
+    const urls = verticals.flatMap((v) => cfg.customerSites[v] ?? [])
+    const root = urls[0]
+    const sites = root ? [root, ...urls.slice(1).filter((u) => sameSite(u, root))] : []
     plans.push({
       recipe: 'knowledge',
       target: 'customer_site',
-      targets: sites.slice(0, 1),
+      targets: sites,
       relevance: 'strong',
       rationale: `Knowledge built from a ${verticals[0]} business's public site, the kind of customer this company onboards.`,
       needs: sites.length ? null : `A public website of a ${verticals[0]} business. Provide one in SWITCHSIGNAL_CUSTOMER_SITES or approve finding one with an Olostep search.`,

@@ -1,5 +1,6 @@
 import type { KnowledgeRow, RowIssue, SourceCapture } from '../../types/index.ts'
 import { sameSite } from '../security/url.ts'
+import { MAX_SECTION_ROWS, extractSections, verifySections } from './sections.ts'
 import { scrapeCapture, isFatal } from './capture.ts'
 import { MAX_ROWS, commonChecks, statusFor, validCapture, type Recipe } from './types.ts'
 
@@ -26,17 +27,31 @@ export function canonicalUrl(u: string): string | null {
 }
 
 /** Pick up to five distinct same-site article pages, preferring deeper paths under the docs root. */
-/** Pages a customer-facing agent answers from: what is offered, where, when, and common questions. */
-export const BUSINESS_FACTS_PATH = /\/(services?|what-we-do|faqs?|frequently-asked|about(-us)?|contact(-us)?|service-areas?|areas?-we-serve|locations?|hours|pricing|rates|listings|buy|sell|rent|financing|how-it-works)(\/|$)/i
+/**
+ * Pages a customer-facing agent answers from: what is offered, how it works, common questions, how to reach them.
+ * Matches a path segment that starts with one of these words, so /faq-about-working-with-us/ counts (live finding).
+ * Individual listings are excluded: they change daily and are inventory, not the business's own facts.
+ */
+export const BUSINESS_FACTS_PATH = /\/(services?|our-services|what-we-do|faqs?|frequently-asked|about|contact|service-areas?|areas?-we-serve|locations?|hours|rates|how-it-works|why-choose|why-us|meet-our|our-team|selling-your-home|buying-a-|sell-your-|buy-your-|financing|process)(?:[-/]|$)/i
+/** Never knowledge pages on a business site: inventory, archives and indexes (live finding on a brokerage site). */
+const CUSTOMER_SKIP_PATH = /\/(listings?|properties|property|homes-for-sale|category|tag|author|page|feed|our-sold-listings|our-featured-listings)(\/|$)/i
 
-export function selectArticleUrls(root: string, urls: string[], limit = MAX_PAGES): string[] {
+export function selectArticleUrls(root: string, urls: string[], limit = MAX_PAGES, purpose: 'docs' | 'customer_site' = 'docs'): string[] {
   const rootCanon = canonicalUrl(root)
   const out: string[] = []
   const seen = new Set<string>(rootCanon ? [rootCanon] : [])
   const scored = urls
     .map((u) => canonicalUrl(u))
     .filter((u): u is string => !!u && sameSite(u, root) && !SKIP_PATH.test(new URL(u).pathname) && !LOCALE_PATH.test(new URL(u).pathname))
-    .map((u) => ({ u, depth: new URL(u).pathname.split('/').filter(Boolean).length, underRoot: rootCanon ? u.startsWith(rootCanon) : false, docs: isDocs(u), facts: BUSINESS_FACTS_PATH.test(new URL(u).pathname) }))
+    .filter((u) => purpose !== 'customer_site' || !CUSTOMER_SKIP_PATH.test(new URL(u).pathname))
+    .map((u) => ({
+      u,
+      depth: new URL(u).pathname.split('/').filter(Boolean).length,
+      underRoot: rootCanon ? u.startsWith(rootCanon) : false,
+      // On a business site, /guide/ and /help/ are marketing articles, not product documentation.
+      docs: purpose === 'docs' && isDocs(u),
+      facts: BUSINESS_FACTS_PATH.test(new URL(u).pathname),
+    }))
     .filter((x) => x.depth >= 1 || (x.docs && x.u !== rootCanon))
     // Documentation first (a docs subdomain the homepage never linked to still counts), then business-facts pages
     // (services, FAQ, service areas; what a customer's calling agent needs), then pages under the root.
@@ -98,7 +113,8 @@ function categoryOf(url: string): string {
   return (segs.find((s, i) => i < segs.length - 1 && !skip.has(s)) ?? segs[0] ?? 'general').replace(/[-_]+/g, ' ')
 }
 
-export function extractKnowledge(captures: SourceCapture[]): KnowledgeRow[] {
+export function extractKnowledge(captures: SourceCapture[], purpose: 'docs' | 'customer_site' = 'docs'): KnowledgeRow[] {
+  if (purpose === 'customer_site') return extractSections(captures)
   const rows: KnowledgeRow[] = []
   const valid = captures.filter((c) => validCapture(c) && !!c.markdown)
   // Paragraphs that appear on more than one captured page are site chrome (live docs, 2026-12-12), not content.
@@ -120,7 +136,8 @@ export function extractKnowledge(captures: SourceCapture[]): KnowledgeRow[] {
   return rows
 }
 
-export function verifyKnowledge(candidates: KnowledgeRow[], captures: SourceCapture[]) {
+export function verifyKnowledge(candidates: KnowledgeRow[], captures: SourceCapture[], purpose: 'docs' | 'customer_site' = 'docs') {
+  if (purpose === 'customer_site') return verifyCustomerSite(candidates, captures)
   const kept: KnowledgeRow[] = []
   const dropped: RowIssue[] = []
   const seenUrl = new Set<string>()
@@ -163,22 +180,28 @@ export const knowledgeRecipe: Recipe<KnowledgeRow> = {
   audience: 'AI agents, assistants, knowledge platforms, documentation products and AI search',
   sampleWork: 'a source-linked knowledge dataset built from public documentation pages',
   columns: ['title', 'category', 'sourceUrl', 'excerpt', 'content', 'extractedAt'],
-  async collect({ client, prospectId, targets, now }) {
+  async collect({ client, prospectId, targets, now, purpose = 'docs' }) {
     const requests: Array<{ method: 'GET' | 'POST'; path: string; body?: unknown }> = []
     const captures: SourceCapture[] = []
     const notes: string[] = []
     const root = targets[0]
     if (!root) return { captures, requests, notes: ['No documentation URL to start from'] }
+    // Pages a person chose come first and are never replaced by the selector.
+    const pinned = purpose === 'customer_site' ? [...new Set(targets.slice(1).map((u) => canonicalUrl(u)).filter((u): u is string => !!u && sameSite(u, root)))].slice(0, MAX_PAGES) : []
     let urls: string[] = []
-    try {
-      const body = { url: root, top_n: 40 }
-      requests.push({ method: 'POST', path: '/v1/maps', body })
-      urls = (await client.map(body, { prospectId })).urls
-    } catch (e) {
-      if (isFatal(e)) throw e
-      notes.push(`Map failed for ${root}: ${(e as Error).message}`)
+    if (pinned.length < MAX_PAGES) {
+      try {
+        // Business sites are mostly blog posts; ask for more URLs so the few fact pages are in the list.
+        const body = { url: root, top_n: purpose === 'customer_site' ? 500 : 40 }
+        requests.push({ method: 'POST', path: '/v1/maps', body })
+        urls = (await client.map(body, { prospectId })).urls
+      } catch (e) {
+        if (isFatal(e)) throw e
+        notes.push(`Map failed for ${root}: ${(e as Error).message}`)
+      }
     }
-    let pages = selectArticleUrls(root, urls)
+    const chosen = selectArticleUrls(root, urls, MAX_PAGES, purpose).filter((u) => !pinned.includes(u))
+    let pages = [...pinned, ...chosen].slice(0, MAX_PAGES)
     if (pages.length === 0) pages = [root]
     for (const url of pages) {
       try {
@@ -192,4 +215,20 @@ export const knowledgeRecipe: Recipe<KnowledgeRow> = {
   },
   extract: extractKnowledge,
   verify: verifyKnowledge,
+}
+
+/** Customer-site mode: one verified record per section a caller could ask about. */
+function verifyCustomerSite(candidates: KnowledgeRow[], captures: SourceCapture[]) {
+  const { kept, dropped } = verifySections(candidates, captures)
+  const final = kept.slice(0, MAX_SECTION_ROWS)
+  const status = statusFor(final.length, candidates.length, captures.some(validCapture))
+  const checks = [
+    ...commonChecks(captures, final.length, candidates.length),
+    { id: 'verbatim_excerpts', passed: !dropped.some((d) => d.check === 'fabricated_excerpt' || d.check === 'fabricated_field'), detail: 'Every line copied word for word from its source page' },
+    { id: 'no_boilerplate', passed: !dropped.some((d) => d.check === 'boilerplate'), detail: 'Text repeated on every page is not counted as a fact' },
+    { id: 'no_personal_contacts', passed: !final.some((r) => /@/.test(r.content)), detail: "Sections with individual agents' email addresses are left out" },
+    { id: 'stale_pages_excluded', passed: true, detail: `${dropped.filter((d) => d.check === 'stale').length} sections from pages posted more than 3 years before capture were left out (they are not errors)` },
+  ]
+  const summary = status === 'INSUFFICIENT_EVIDENCE' ? 'No business facts found on the captured pages' : `${final.length} source-linked knowledge sections from ${new Set(final.map((r) => r.sourceUrl)).size} pages of a customer-type website`
+  return { status, rows: final, dropped, checks, summary }
 }

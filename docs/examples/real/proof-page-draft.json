@@ -1,0 +1,206 @@
+{
+  "_meta": {
+    "source": "real-captures",
+    "what": "Shareable proof page data for Rezora IO as the team sees it before approval. The public route returns 404 until a named person approves it. The token is regenerated on every build.",
+    "captured": "2026-12-12 through the Olostep connected tool (MCP), replayed through this codebase. Not a live REST run.",
+    "illustrative": "Illustrative example only. thegoodhartgroup.com is a public real estate website, chosen as an example of the kind of business Rezora IO serves. No relationship between that business and Rezora IO, or with us, is known or implied, and the business has not been contacted.",
+    "olostepCredits": "Capture cost 8 credits per the dashboard (4,875 -> 4,867): 1 map + 5 scrapes. See credits.json."
+  },
+  "data": {
+    "company": "Rezora IO",
+    "useCase": "Agent knowledge from a real estate website, for Rezora IO's calling agents",
+    "evidence": [
+      "Rezora IO | AI Voice Agent for Real Estate & Home Services",
+      "Rezora IO is an AI voice agent for real estate and home services, backed by Y Combinator. It answers calls, follows up, qualifies leads and books appointments.",
+      "AI phone agents that answer your calls and call your leads",
+      "One agent for incoming calls, one for new leads"
+    ],
+    "sampleWork": "Source-linked answers built from the public website of thegoodhartgroup.com (illustrative). 49 source-linked knowledge sections from 4 pages of a customer-type website.",
+    "preview": [
+      {
+        "title": "Tested Expertise",
+        "category": "availability",
+        "sourceUrl": "https://www.thegoodhartgroup.com/selling-your-home",
+        "excerpt": "From top listing agents to trusted professionals in the community, The Goodhart Group is available seven days a week. Featuring decades of industry experience and community insight, you’ll always receive solid advice you can trust.",
+        "content": "From top listing agents to trusted professionals in the community, The Goodhart Group is available seven days a week. Featuring decades of industry experience and community insight, you’ll always receive solid advice you can trust.\nWe are true listing agents who take our job seriously. We understand your home is your most precious asset, and that’s why we create custom plans for your unique listing. Whether your priority is a quick sale as-is or upgrading your home to get the highest price, we’ll help you do it with dedication and expertise you won’t find elsewhere—and that’s why we sell more homes than other teams in our marketplace.",
+        "extractedAt": "2026-12-12T15:00:00.000Z"
+      },
+      {
+        "title": "Compass Concierge",
+        "category": "programs",
+        "sourceUrl": "https://www.thegoodhartgroup.com/selling-your-home",
+        "excerpt": "Maximize the value of your home with Compass Concierge, the hassle-free way to increase the value of your property. If you want to take advantage of this offer, here’s what you can expect:",
+        "content": "Maximize the value of your home with Compass Concierge, the hassle-free way to increase the value of your property. If you want to take advantage of this offer, here’s what you can expect:\nFrom painting to ﬂooring and everything in between, Compass Concierge helps you easily prepare your home for the market by advancing the funds (up to five percent of the list price or 25,000) for home improvement services.\nWe’ll work together to determine which services can increase your home’s value the most and set an estimated budget for the work. We’ll be by your side throughout the Concierge process so that you can make the most out of your sale.\nWe’ll work with you to select the best vendors for the job, and you’ll contract directly with vendors without paying out-of-pocket costs. Once your home sells, simply pay back the funds that the program provided at a low percentage note—and nothing more.",
+        "extractedAt": "2026-12-12T15:00:00.000Z"
+      },
+      {
+        "title": "Our Home Base",
+        "category": "offices",
+        "sourceUrl": "https://www.thegoodhartgroup.com/contact-us",
+        "excerpt": "Compass Office\n1004 King Street, Alexandria, VA 22314",
+        "content": "Compass Office\n1004 King Street, Alexandria, VA 22314",
+        "extractedAt": "2026-12-12T15:00:00.000Z"
+      },
+      {
+        "title": "What areas does The Goodhart Group serve?",
+        "category": "service_area",
+        "sourceUrl": "https://www.thegoodhartgroup.com/faq-about-working-with-the-goodhart-group",
+        "excerpt": "While our office is proudly located in the heart of Old Town Alexandria, our reach extends far beyond our immediate neighborhood! We are deeply rooted in the entire DMV region (DC, Maryland, and Virginia). Whether you are looking for a historic rowhome in Capitol Hill, a condo in Arlington, a sprawling estate in Fairfax Station, or a quiet retreat in Bethesda, our team has the local expertise to guide you. We have agents licensed in all three jurisdictions who know these micro-neighborhoods inside and out.",
+        "content": "While our office is proudly located in the heart of Old Town Alexandria, our reach extends far beyond our immediate neighborhood! We are deeply rooted in the entire DMV region (DC, Maryland, and Virginia). Whether you are looking for a historic rowhome in Capitol Hill, a condo in Arlington, a sprawling estate in Fairfax Station, or a quiet retreat in Bethesda, our team has the local expertise to guide you. We have agents licensed in all three jurisdictions who know these micro-neighborhoods inside and out.\nExplore the DC Metro Area with our extensive neighorhood guides.",
+        "extractedAt": "2026-12-12T15:00:00.000Z"
+      },
+      {
+        "title": "Does The Goodhart Group have agents with military experience?",
+        "category": "client_situations",
+        "sourceUrl": "https://www.thegoodhartgroup.com/faq-about-working-with-the-goodhart-group",
+        "excerpt": "Yes. Living in the DMV means we have the honor of working with many military and foreign service families. We understand that a Permanent Change of Station (PCS) move comes with strict timelines, unique stressors, and specific financing needs (such as VA loans and addressing concerns). Our team includes agents with deep personal military ties—including several military spouses with almost 30 years of service who have navigated nearly a dozen PCS moves themselves. We speak the language, know the basics, and can execute a flawless remote transaction if you haven’t arrived in town yet. We love representing our military clients and are grateful for everything these families do for our country.",
+        "content": "Yes. Living in the DMV means we have the honor of working with many military and foreign service families. We understand that a Permanent Change of Station (PCS) move comes with strict timelines, unique stressors, and specific financing needs (such as VA loans and addressing concerns). Our team includes agents with deep personal military ties—including several military spouses with almost 30 years of service who have navigated nearly a dozen PCS moves themselves. We speak the language, know the basics, and can execute a flawless remote transaction if you haven’t arrived in town yet. We love representing our military clients and are grateful for everything these families do for our country.\nHave you recently received a PCS? Read our post: How to Find an Alexandria, VA Real Estate Agent for Military Relocation",
+        "extractedAt": "2026-12-12T15:00:00.000Z"
+      }
+    ],
+    "validation": [
+      {
+        "id": "sources_captured",
+        "passed": true,
+        "detail": "5 of 5 source pages captured with a timestamp"
+      },
+      {
+        "id": "min_rows",
+        "passed": true,
+        "detail": "49 verified rows of 56 extracted (minimum 3)"
+      },
+      {
+        "id": "verbatim_excerpts",
+        "passed": true,
+        "detail": "Every line copied word for word from its source page"
+      },
+      {
+        "id": "no_boilerplate",
+        "passed": true,
+        "detail": "Text repeated on every page is not counted as a fact"
+      },
+      {
+        "id": "no_personal_contacts",
+        "passed": true,
+        "detail": "Sections with individual agents' email addresses are left out"
+      },
+      {
+        "id": "stale_pages_excluded",
+        "passed": true,
+        "detail": "7 sections from pages posted more than 3 years before capture were left out (they are not errors)"
+      },
+      {
+        "id": "agent_demo",
+        "passed": true,
+        "detail": "5 caller questions answered from verified sections with citations; an unsupported question was declined"
+      }
+    ],
+    "sourceUrls": [
+      "https://www.thegoodhartgroup.com/selling-your-home",
+      "https://www.thegoodhartgroup.com/buying-a-house-in-dc-alexandria",
+      "https://www.thegoodhartgroup.com/contact-us",
+      "https://www.thegoodhartgroup.com/faq-about-working-with-the-goodhart-group",
+      "https://www.thegoodhartgroup.com/faq-our-move-to-compass-real-estate"
+    ],
+    "executedAt": "2026-12-12T15:00:00.000Z",
+    "downloads": {
+      "json": "/proof/u0Zyra8zFKbDlyFdeHbpinYL0jtb2qxj/data.json",
+      "csv": "/proof/u0Zyra8zFKbDlyFdeHbpinYL0jtb2qxj/data.csv"
+    },
+    "reproducibleCode": {
+      "curl": "curl -s -X POST https://api.olostep.com/v1/maps \\\n  -H \"Authorization: Bearer $OLOSTEP_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\":\"https://www.thegoodhartgroup.com/\",\"top_n\":500}'\n\ncurl -s -X POST https://api.olostep.com/v1/scrapes \\\n  -H \"Authorization: Bearer $OLOSTEP_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url_to_scrape\":\"https://www.thegoodhartgroup.com/selling-your-home\",\"formats\":[\"markdown\"]}'\n\ncurl -s -X POST https://api.olostep.com/v1/scrapes \\\n  -H \"Authorization: Bearer $OLOSTEP_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url_to_scrape\":\"https://www.thegoodhartgroup.com/buying-a-house-in-dc-alexandria\",\"formats\":[\"markdown\"]}'\n\ncurl -s -X POST https://api.olostep.com/v1/scrapes \\\n  -H \"Authorization: Bearer $OLOSTEP_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url_to_scrape\":\"https://www.thegoodhartgroup.com/contact-us\",\"formats\":[\"markdown\"]}'\n\ncurl -s -X POST https://api.olostep.com/v1/scrapes \\\n  -H \"Authorization: Bearer $OLOSTEP_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url_to_scrape\":\"https://www.thegoodhartgroup.com/faq-about-working-with-the-goodhart-group\",\"formats\":[\"markdown\"]}'\n\ncurl -s -X POST https://api.olostep.com/v1/scrapes \\\n  -H \"Authorization: Bearer $OLOSTEP_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url_to_scrape\":\"https://www.thegoodhartgroup.com/faq-our-move-to-compass-real-estate\",\"formats\":[\"markdown\"]}'",
+      "node": "// Node 18+. Set OLOSTEP_API_KEY in your environment first.\nconst requests = [\n  {\n    \"method\": \"POST\",\n    \"path\": \"/v1/maps\",\n    \"body\": {\n      \"url\": \"https://www.thegoodhartgroup.com/\",\n      \"top_n\": 500\n    }\n  },\n  {\n    \"method\": \"POST\",\n    \"path\": \"/v1/scrapes\",\n    \"body\": {\n      \"url_to_scrape\": \"https://www.thegoodhartgroup.com/selling-your-home\",\n      \"formats\": [\n        \"markdown\"\n      ]\n    }\n  },\n  {\n    \"method\": \"POST\",\n    \"path\": \"/v1/scrapes\",\n    \"body\": {\n      \"url_to_scrape\": \"https://www.thegoodhartgroup.com/buying-a-house-in-dc-alexandria\",\n      \"formats\": [\n        \"markdown\"\n      ]\n    }\n  },\n  {\n    \"method\": \"POST\",\n    \"path\": \"/v1/scrapes\",\n    \"body\": {\n      \"url_to_scrape\": \"https://www.thegoodhartgroup.com/contact-us\",\n      \"formats\": [\n        \"markdown\"\n      ]\n    }\n  },\n  {\n    \"method\": \"POST\",\n    \"path\": \"/v1/scrapes\",\n    \"body\": {\n      \"url_to_scrape\": \"https://www.thegoodhartgroup.com/faq-about-working-with-the-goodhart-group\",\n      \"formats\": [\n        \"markdown\"\n      ]\n    }\n  },\n  {\n    \"method\": \"POST\",\n    \"path\": \"/v1/scrapes\",\n    \"body\": {\n      \"url_to_scrape\": \"https://www.thegoodhartgroup.com/faq-our-move-to-compass-real-estate\",\n      \"formats\": [\n        \"markdown\"\n      ]\n    }\n  }\n]\nfor (const r of requests) {\n  const res = await fetch('https://api.olostep.com' + r.path, {\n    method: r.method,\n    headers: { Authorization: 'Bearer ' + process.env.OLOSTEP_API_KEY, 'Content-Type': 'application/json' },\n    body: r.body ? JSON.stringify(r.body) : undefined,\n  })\n  console.log(r.path, res.status, (await res.json()).credits_consumed)\n}\n"
+    },
+    "cta": {
+      "label": "Run this yourself with Olostep",
+      "url": "https://www.olostep.com"
+    },
+    "illustrativeNotice": "Illustrative example only. thegoodhartgroup.com is a public real estate website, chosen as an example of the kind of business Rezora IO serves. No relationship between that business and Rezora IO, or with us, is known or implied, and the business has not been contacted.",
+    "agentDemo": {
+      "vertical": "real estate",
+      "answers": [
+        {
+          "question": "What areas do you serve?",
+          "answered": true,
+          "answer": "While our office is proudly located in the heart of Old Town Alexandria, our reach extends far beyond our immediate neighborhood! We are deeply rooted in the entire DMV region (DC, Maryland, and Virginia).",
+          "citations": [
+            {
+              "sourceUrl": "https://www.thegoodhartgroup.com/faq-about-working-with-the-goodhart-group",
+              "section": "What areas does The Goodhart Group serve?",
+              "quote": "While our office is proudly located in the heart of Old Town Alexandria, our reach extends far beyond our immediate neighborhood! We are deeply rooted in the entire DMV region (DC, Maryland, and Virginia)."
+            }
+          ],
+          "coverage": 1,
+          "reason": "Answered from \"What areas does The Goodhart Group serve?\" (2 of 2 key terms)"
+        },
+        {
+          "question": "My house needs repairs before I sell. Can you help cover the cost?",
+          "answered": true,
+          "answer": "From painting to ﬂooring and everything in between, Compass Concierge helps you easily prepare your home for the market by advancing the funds (up to five percent of the list price or 25,000) for home improvement services. … Once your home sells, simply pay back the funds that the program provided at a low percentage note—and nothing more.",
+          "citations": [
+            {
+              "sourceUrl": "https://www.thegoodhartgroup.com/selling-your-home",
+              "section": "Compass Concierge",
+              "quote": "From painting to ﬂooring and everything in between, Compass Concierge helps you easily prepare your home for the market by advancing the funds (up to five percent of the list price or 25,000) for home improvement services. … Once your home sells, simply pay back the funds that the program provided at a low percentage note—and nothing more."
+            }
+          ],
+          "coverage": 1,
+          "reason": "Answered from \"Compass Concierge\" (5 of 5 key terms)"
+        },
+        {
+          "question": "Do you work with military families moving on PCS orders?",
+          "answered": true,
+          "answer": "Living in the DMV means we have the honor of working with many military and foreign service families. We understand that a Permanent Change of Station (PCS) move comes with strict timelines, unique stressors, and specific financing needs (such as VA loans and addressing concerns).",
+          "citations": [
+            {
+              "sourceUrl": "https://www.thegoodhartgroup.com/faq-about-working-with-the-goodhart-group",
+              "section": "Does The Goodhart Group have agents with military experience?",
+              "quote": "Living in the DMV means we have the honor of working with many military and foreign service families. We understand that a Permanent Change of Station (PCS) move comes with strict timelines, unique stressors, and specific financing needs (such as VA loans and addressing concerns)."
+            }
+          ],
+          "coverage": 0.690634347706133,
+          "reason": "Answered from \"Does The Goodhart Group have agents with military experience?\" (4 of 5 key terms)"
+        },
+        {
+          "question": "Where is your main office?",
+          "answered": true,
+          "answer": "Compass Office, 1004 King Street, Alexandria, VA 22314",
+          "citations": [
+            {
+              "sourceUrl": "https://www.thegoodhartgroup.com/contact-us",
+              "section": "Our Home Base",
+              "quote": "Compass Office\n1004 King Street, Alexandria, VA 22314"
+            }
+          ],
+          "coverage": 1,
+          "reason": "Answered from \"Our Home Base\" (2 of 2 key terms)"
+        },
+        {
+          "question": "Are you available on weekends?",
+          "answered": true,
+          "answer": "From top listing agents to trusted professionals in the community, The Goodhart Group is available seven days a week.",
+          "citations": [
+            {
+              "sourceUrl": "https://www.thegoodhartgroup.com/selling-your-home",
+              "section": "Tested Expertise",
+              "quote": "From top listing agents to trusted professionals in the community, The Goodhart Group is available seven days a week."
+            }
+          ],
+          "coverage": 1,
+          "reason": "Answered from \"Tested Expertise\" (2 of 2 key terms)"
+        }
+      ],
+      "unsupported": {
+        "question": "What commission rate do you charge sellers?",
+        "answered": false,
+        "answer": "I don't have that information from the business's website, so I won't guess. I can take a message and have someone from the team follow up.",
+        "citations": [],
+        "coverage": 0.36217175329796825,
+        "reason": "No verified section covers the question (best match 36%; not found on the site: commission, charge)"
+      },
+      "passed": true
+    },
+    "token": "u0Zyra8zFKbDlyFdeHbpinYL0jtb2qxj",
+    "status": "draft"
+  }
+}

@@ -6,6 +6,12 @@ export interface CollectContext {
   prospectId: string
   targets: string[]
   now: () => Date
+  /**
+   * 'customer_site': a business website (not documentation). targets[0] is the site root; any further targets are
+   * pages a person chose, captured first. Remaining slots are filled from the site map, preferring pages that hold
+   * the business's own facts (services, FAQ, how it works, contact).
+   */
+  purpose?: 'docs' | 'customer_site'
 }
 
 export interface Collected {
@@ -33,9 +39,9 @@ export interface Recipe<R extends RecipeRow> {
   /** Calls Olostep. The only impure step. */
   collect(ctx: CollectContext): Promise<Collected>
   /** Pure: captures in, candidate rows out. */
-  extract(captures: SourceCapture[]): R[]
+  extract(captures: SourceCapture[], purpose?: CollectContext['purpose']): R[]
   /** Pure and independent of extract's internals: re-checks every row against its source. */
-  verify(candidates: R[], captures: SourceCapture[]): Verified<R>
+  verify(candidates: R[], captures: SourceCapture[], purpose?: CollectContext['purpose']): Verified<R>
   columns: string[]
 }
 

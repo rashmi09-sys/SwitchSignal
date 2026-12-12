@@ -6,7 +6,7 @@
   },
   "data": [
     {
-      "id": "o_73478e521a534541a078",
+      "id": "o_4db1474a4a4c49ba842b",
       "company": {
         "name": null,
         "domain": "hirewire.test",
@@ -147,7 +147,9 @@
           "calls": 1,
           "cacheHits": 0,
           "complete": true
-        }
+        },
+        "illustrative": null,
+        "agentDemo": null
       },
       "rejection": null,
       "outreach": {
@@ -334,7 +336,7 @@
         "whatIsUncertain": "Business relevance: strong. Buying intent: none (No public signal of demand. This is a product-fit opportunity only.) Who owns the decision and whether they already have a provider are unknown.",
         "nextStep": "Review the proof page and drafts, then decide whether to send."
       },
-      "proofPageToken": "jGyIVV9LxgUoWUzil6NgN2we6bMPmdjm",
+      "proofPageToken": "JE8DzON1W4zOIJp30atft-jdvazvFO2N",
       "executions": [
         {
           "method": "POST",
@@ -376,7 +378,7 @@
       }
     },
     {
-      "id": "o_220d468991384642a77a",
+      "id": "o_2ae9c31eb8da46caa4f8",
       "company": {
         "name": null,
         "domain": "pricepulse.test",
@@ -504,7 +506,9 @@
           "calls": 1,
           "cacheHits": 0,
           "complete": true
-        }
+        },
+        "illustrative": null,
+        "agentDemo": null
       },
       "rejection": null,
       "outreach": {
@@ -691,7 +695,7 @@
         "whatIsUncertain": "Business relevance: strong. Buying intent: none (No public signal of demand. This is a product-fit opportunity only.) Who owns the decision and whether they already have a provider are unknown.",
         "nextStep": "Review the proof page and drafts, then decide whether to send."
       },
-      "proofPageToken": "b1wVJZDcHih-hxQ6J20KiTK4L60j7KZ8",
+      "proofPageToken": "FtGhEIupZDTJHWY8thfPpai-0SiREHAP",
       "executions": [
         {
           "method": "POST",
@@ -734,7 +738,7 @@
       }
     },
     {
-      "id": "o_abefca829bab4b39adf1",
+      "id": "o_c7b7661675c44942858f",
       "company": {
         "name": null,
         "domain": "agentdocs.test",
@@ -883,7 +887,9 @@
           "calls": 6,
           "cacheHits": 0,
           "complete": true
-        }
+        },
+        "illustrative": null,
+        "agentDemo": null
       },
       "rejection": null,
       "outreach": {
@@ -1070,7 +1076,7 @@
         "whatIsUncertain": "Business relevance: moderate. Buying intent: none (No public signal of demand. This is a product-fit opportunity only.) Who owns the decision and whether they already have a provider are unknown.",
         "nextStep": "Review the proof page and drafts, then decide whether to send."
       },
-      "proofPageToken": "JVyOKttrPP13pvbk85-gO9bYhnItHe7p",
+      "proofPageToken": "64p_cQkuKwdNM8tMUDKQEps7i-W64y9x",
       "executions": [
         {
           "method": "POST",
@@ -1138,7 +1144,7 @@
       }
     },
     {
-      "id": "o_6a1779cc829340fd90c7",
+      "id": "o_c7a2431c80d7487bba8b",
       "company": {
         "name": null,
         "domain": "sunrisebakery.test",

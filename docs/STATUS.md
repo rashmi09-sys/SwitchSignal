@@ -1,4 +1,4 @@
-# Status (updated 2026-12-12, Phase 2C)
+# Status (updated 2026-12-12, Phase 2D: backend scope frozen for frontend work)
 
 Labels: **Live-captured** (real page fetched through the Olostep connected tool, saved, parsed by our code) · **Offline tested** · **Implemented, unverified** · **Partial** · **Blocked** · **Not started**
 
@@ -19,9 +19,35 @@ Important distinction: every live result below came through the **Olostep MCP co
 | Outreach (constrained generation) | Offline tested | |
 | LLM providers | Implemented, unverified | No model credentials |
 | Batch orchestration and duplicate guard | Offline tested | `src/lib/olostep/batches.ts`: every submission recorded before the POST; same URL set reuses the batch; URLs in an unfinished or unknown batch cannot be resubmitted. Both live incidents are regression tests. Not yet used by a live run |
+| Customer-site proof (agent knowledge) | **Live-captured** | Rezora IO on thegoodhartgroup.com (illustrative): 49 verified sections, 5 caller questions answered with citations, 1 declined |
 | Business relevance assessment | Offline tested on real captures | `src/lib/research/relevance.ts`; runs before recipe selection, costs nothing |
 | Supabase | Partial | Schema only |
 | Frontend | Not started | |
+
+## Phase 2D: Rezora customer-site proof (8 credits, approved 8)
+
+**Illustrative example only.** thegoodhartgroup.com is a public real-estate website chosen as an example of the kind of business Rezora IO serves. No relationship between that business and Rezora IO, or with us, is known or implied, and it has not been contacted.
+
+Captured through the Olostep connected tool and replayed through this code. Rezora's homepage was replayed from Phase 2B (no new spend). The REST client has still made no live call.
+
+| | Result |
+|---|---|
+| Pages | 5 scraped, all 200: the two pages Rashmi chose, then contact, the working-with-us FAQ and a 2018 Compass FAQ picked by the new customer-site selector from a 2,439-URL map |
+| Dataset | **49 verified sections** across offices, service area, programs, process, client situations, brokerage and availability. 7 sections dropped as **stale** (the 2018 post, which gives an old temporary office address) |
+| Left out by rule | The contact card naming individual agents with their emails; the "Talk To Our Experts" block repeated on every page; testimonials; forms |
+| Caller questions | 5 of 5 answered by word-for-word quotes with the source page: service area, help paying for repairs (Compass Concierge: up to five percent of list price or 25,000), military PCS moves, main office (1004 King Street, Alexandria), weekend availability |
+| Unsupported question | "What commission rate do you charge sellers?" **declined**: the site never states it |
+| Technical proof | VERIFIED, 7 of 7 checks including `agent_demo` |
+| Business relevance | strong: Rezora sells an AI voice agent to real-estate businesses; this is the data such an agent needs |
+| Buying intent | **none**: no public signal of demand. A verified proof is not intent |
+| Outreach | 4 drafts, every sentence from the verified-fact library, all checks pass. Not sent |
+| Proof page | Draft (public route 404 until a named person approves). Labelled illustrative; includes the demo |
+
+Live findings fixed in code: the selector treated `/guide/` blog posts as docs and ranked individual listings as business facts; FAQ pages named `/faq-about-…` weren't recognised; Olostep's markdown joins styled heading words ("WeDoThingsDifferently"); link-only buttons leaked into content; a 2018 post gave an outdated office address; common words ("sell", "help") let the retriever answer a repairs question from an unrelated section, so terms are now weighted by rarity.
+
+Credits: dashboard 4,875 → 4,867 = **8** for 6 logged requests (estimate 6). The logs don't show per-request cost; the map that returned 2,439 URLs is the likely reason. Not confirmed.
+
+**Backend scope is now frozen. Next: frontend on `docs/API_CONTRACT.md`.**
 
 ## Phase 2C results (no credits spent)
 
@@ -118,6 +144,9 @@ Dashboard: 4,961 → 4,875 = **86 credits** (budget 100), every credit matched t
 ### Phase 2C
 0 credits.
 
+### Phase 2D
+8 credits (approved 8): 1 map + 5 scrapes; 2 above the per-request estimate, not itemized by Olostep. Balance 4,867.
+
 ### Phase 2A
 
 | Round | Requests | Estimated | Actual |
@@ -129,6 +158,5 @@ Two of this round's requests returned no usable data (api.github.com JSON, twice
 
 ## Next integration steps
 
-1. Run the REST client locally (`docs/LOCAL_SETUP_MAC.md`): `credits` first (free), then one prospect with a low limit. First live REST call.
-2. Choose one public real-estate business website for Rezora's customer-site proof (or approve an Olostep search to find one), then run `prospect https://rezora.io --customer-site "real estate=<url>"`. Estimate: 1 homepage + 1 map + up to 5 pages = 7 credits.
-3. Frontend on top of `docs/API_CONTRACT.md` (not started, as instructed).
+1. Frontend on top of `docs/API_CONTRACT.md` and the generated examples (`docs/examples/real/rezora-customer-site-*.json`, `proof-page-draft.json`).
+2. First live REST call on a Mac (`docs/LOCAL_SETUP_MAC.md`): `credits` first, which is free.

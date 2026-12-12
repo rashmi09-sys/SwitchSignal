@@ -5,7 +5,7 @@
     "captured": "2026-12-12 through the Olostep connected tool (MCP), replayed through this codebase. Not a live REST run."
   },
   "data": {
-    "id": "o_361177c7da204aaca7c4",
+    "id": "o_74d17defc17c49dea0d1",
     "company": {
       "name": "Rezora IO",
       "domain": "rezora.io",
@@ -153,7 +153,9 @@
         "calls": 6,
         "cacheHits": 0,
         "complete": false
-      }
+      },
+      "illustrative": null,
+      "agentDemo": null
     },
     "rejection": {
       "reason": "weak_business_relevance",

@@ -1,0 +1,93 @@
+{
+  "_meta": {
+    "source": "real-captures",
+    "what": "Five caller questions answered only from the verified sections, with citations, and one unsupported question declined",
+    "captured": "2026-12-12 through the Olostep connected tool (MCP), replayed through this codebase. Not a live REST run.",
+    "illustrative": "Illustrative example only. thegoodhartgroup.com is a public real estate website, chosen as an example of the kind of business Rezora IO serves. No relationship between that business and Rezora IO, or with us, is known or implied, and the business has not been contacted.",
+    "olostepCredits": "Capture cost 8 credits per the dashboard (4,875 -> 4,867): 1 map + 5 scrapes. See credits.json."
+  },
+  "data": {
+    "vertical": "real estate",
+    "answers": [
+      {
+        "question": "What areas do you serve?",
+        "answered": true,
+        "answer": "While our office is proudly located in the heart of Old Town Alexandria, our reach extends far beyond our immediate neighborhood! We are deeply rooted in the entire DMV region (DC, Maryland, and Virginia).",
+        "citations": [
+          {
+            "sourceUrl": "https://www.thegoodhartgroup.com/faq-about-working-with-the-goodhart-group",
+            "section": "What areas does The Goodhart Group serve?",
+            "quote": "While our office is proudly located in the heart of Old Town Alexandria, our reach extends far beyond our immediate neighborhood! We are deeply rooted in the entire DMV region (DC, Maryland, and Virginia)."
+          }
+        ],
+        "coverage": 1,
+        "reason": "Answered from \"What areas does The Goodhart Group serve?\" (2 of 2 key terms)"
+      },
+      {
+        "question": "My house needs repairs before I sell. Can you help cover the cost?",
+        "answered": true,
+        "answer": "From painting to ﬂooring and everything in between, Compass Concierge helps you easily prepare your home for the market by advancing the funds (up to five percent of the list price or 25,000) for home improvement services. … Once your home sells, simply pay back the funds that the program provided at a low percentage note—and nothing more.",
+        "citations": [
+          {
+            "sourceUrl": "https://www.thegoodhartgroup.com/selling-your-home",
+            "section": "Compass Concierge",
+            "quote": "From painting to ﬂooring and everything in between, Compass Concierge helps you easily prepare your home for the market by advancing the funds (up to five percent of the list price or 25,000) for home improvement services. … Once your home sells, simply pay back the funds that the program provided at a low percentage note—and nothing more."
+          }
+        ],
+        "coverage": 1,
+        "reason": "Answered from \"Compass Concierge\" (5 of 5 key terms)"
+      },
+      {
+        "question": "Do you work with military families moving on PCS orders?",
+        "answered": true,
+        "answer": "Living in the DMV means we have the honor of working with many military and foreign service families. We understand that a Permanent Change of Station (PCS) move comes with strict timelines, unique stressors, and specific financing needs (such as VA loans and addressing concerns).",
+        "citations": [
+          {
+            "sourceUrl": "https://www.thegoodhartgroup.com/faq-about-working-with-the-goodhart-group",
+            "section": "Does The Goodhart Group have agents with military experience?",
+            "quote": "Living in the DMV means we have the honor of working with many military and foreign service families. We understand that a Permanent Change of Station (PCS) move comes with strict timelines, unique stressors, and specific financing needs (such as VA loans and addressing concerns)."
+          }
+        ],
+        "coverage": 0.690634347706133,
+        "reason": "Answered from \"Does The Goodhart Group have agents with military experience?\" (4 of 5 key terms)"
+      },
+      {
+        "question": "Where is your main office?",
+        "answered": true,
+        "answer": "Compass Office, 1004 King Street, Alexandria, VA 22314",
+        "citations": [
+          {
+            "sourceUrl": "https://www.thegoodhartgroup.com/contact-us",
+            "section": "Our Home Base",
+            "quote": "Compass Office\n1004 King Street, Alexandria, VA 22314"
+          }
+        ],
+        "coverage": 1,
+        "reason": "Answered from \"Our Home Base\" (2 of 2 key terms)"
+      },
+      {
+        "question": "Are you available on weekends?",
+        "answered": true,
+        "answer": "From top listing agents to trusted professionals in the community, The Goodhart Group is available seven days a week.",
+        "citations": [
+          {
+            "sourceUrl": "https://www.thegoodhartgroup.com/selling-your-home",
+            "section": "Tested Expertise",
+            "quote": "From top listing agents to trusted professionals in the community, The Goodhart Group is available seven days a week."
+          }
+        ],
+        "coverage": 1,
+        "reason": "Answered from \"Tested Expertise\" (2 of 2 key terms)"
+      }
+    ],
+    "unsupported": {
+      "question": "What commission rate do you charge sellers?",
+      "answered": false,
+      "answer": "I don't have that information from the business's website, so I won't guess. I can take a message and have someone from the team follow up.",
+      "citations": [],
+      "coverage": 0.36217175329796825,
+      "reason": "No verified section covers the question (best match 36%; not found on the site: commission, charge)"
+    },
+    "passed": true
+  }
+}

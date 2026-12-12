@@ -24,7 +24,7 @@ Extraction and verification are plain code, not an LLM. Olostep fetches the page
 
 `node src/cli.ts competitors github firecrawl/firecrawl --query "scrape empty" --max 4`
 
-Olostep reads GitHub's issue search page, each issue, and the author's public profile, then re-runs the reported public page through Olostep. Every issue gets an observation, an interpretation and an action, and a decision with all its reasons. A lead qualifies only if the issue is open, recently active, has no fix in progress, the author's profile names a company, and the Olostep re-test worked. Across 7 competitor repositories (Firecrawl, Crawl4AI, Crawlee, Tavily, Exa, Jina Reader), 161 issues were screened and 24 examined in full; **none qualified**, and every record says why (see `docs/STATUS.md`). On five real YC companies, Mode B's one technically verified proof (Rezora IO's own docs) was later judged commercially weak (see below).
+Olostep reads GitHub's issue search page, each issue, and the author's public profile, then re-runs the reported public page through Olostep. Every issue gets an observation, an interpretation and an action, and a decision with all its reasons. A lead qualifies only if the issue is open, recently active, has no fix in progress, the author's profile names a company, and the Olostep re-test worked. Across 7 competitor repositories (Firecrawl, Crawl4AI, Crawlee, Tavily, Exa, Jina Reader), 161 issues were screened and 24 examined in full; **none qualified**, and every record says why (see `docs/STATUS.md`). On five real YC companies, Mode B's one technically verified proof (Rezora IO's own docs) was later judged commercially weak; proven again on an illustrative customer website, it became a strong, verified opportunity (see below).
 
 ## Three questions, never one score
 
@@ -37,8 +37,10 @@ Before any proof runs, SwitchSignal decides what would matter to the company (`s
 Outreach needs a verified proof **and** strong or moderate relevance. Example from a real run: Rezora IO sells AI calling agents to real-estate and home-services businesses. A clean copy of its own docs verified technically but is commercially weak. The sample that would matter is one of *its customers'* websites turned into knowledge its calling agent can answer from. Without such a site configured, the run stops before spending:
 
 ```bash
-node src/cli.ts prospect https://rezora.io --customer-site "real estate=https://<a public brokerage site>"
+node src/cli.ts prospect https://rezora.io --customer-site "real estate=https://www.thegoodhartgroup.com/|https://www.thegoodhartgroup.com/selling-your-home/"
 ```
+
+With a public brokerage site as an **illustrative** example (no relationship implied; not contacted), the real run produced 49 verified, source-linked sections. A demo calling agent answered 5 realistic caller questions with word-for-word quotes and sources, and declined to answer the commission question the site never addresses. Technical proof: VERIFIED. Business relevance: strong. Buying intent: none. Cost: 8 Olostep credits. See `docs/examples/real/rezora-customer-site-*.json`.
 
 ## The three proof recipes
 
@@ -56,7 +58,7 @@ Needs Node 22.18 or later (TypeScript runs natively, no build step).
 
 ```sh
 npm install
-npm test                 # 110 tests: 89 new + the starter's 21
+npm test                 # 116 tests: 95 new + the starter's 21
 npm run typecheck
 
 # Offline demo on synthetic .test sites. Spends nothing.

@@ -1,11 +1,12 @@
 import { createHash, randomUUID } from 'node:crypto'
-import type { Opportunity, ProofRecord, Prospect, RecipeRow } from '../../types/index.ts'
+import type { IllustrativeSample, KnowledgeRow, Opportunity, ProofRecord, Prospect, RecipeRow } from '../../types/index.ts'
 import type { OlostepClient } from '../olostep/client.ts'
 import { OlostepError } from '../olostep/errors.ts'
 import { scrapeCapture } from '../recipes/capture.ts'
 import { RECIPES } from '../recipes/index.ts'
 import { researchFromCapture, selectRecipe, type SelectionConfig } from '../research/company.ts'
 import { assessIntent, assessRelevance, type RelevanceConfig } from '../research/relevance.ts'
+import { runAgentDemo, type AgentDemo } from '../agent/answer.ts'
 import { checkPublicUrl, domainKey, isTestFixtureHost } from '../security/url.ts'
 import { reject, stateAfterProof, transition } from '../qualification/qualify.ts'
 import { generateOutreach } from '../outreach/generate.ts'
@@ -128,9 +129,34 @@ export async function runProspect(prospect: Prospect, deps: PipelineDeps): Promi
     transition(o, 'PROOF_RUNNING', `Running ${recipe.label} on ${o.selection.targets.join(', ')}`, now())
     const startedAt = now().toISOString()
     const startIdx = deps.client.ledger.events.length
-    const collected = await recipe.collect({ client: deps.client, prospectId: pid, targets: o.selection.targets, now })
-    const candidates = recipe.extract(collected.captures)
-    const v = recipe.verify(candidates, collected.captures)
+    const purpose = plan.target === 'customer_site' ? 'customer_site' : 'docs'
+    const collected = await recipe.collect({ client: deps.client, prospectId: pid, targets: o.selection.targets, now, purpose })
+    const candidates = recipe.extract(collected.captures, purpose)
+    const v = recipe.verify(candidates, collected.captures, purpose)
+    // Customer-site samples: label the business as an illustration and show what a calling agent could do with the data.
+    let illustrative: IllustrativeSample | null = null
+    let agentDemo: AgentDemo | null = null
+    if (purpose === 'customer_site') {
+      const root = new URL(o.selection.targets[0]!)
+      const vertical = relevance.servesVerticals.find((x) => (deps.customerSites?.[x] ?? []).length) ?? relevance.servesVerticals[0] ?? 'business'
+      illustrative = {
+        business: root.hostname.replace(/^www\./, ''),
+        website: root.origin + '/',
+        vertical,
+        notice: `Illustrative example only. ${root.hostname.replace(/^www\./, '')} is a public ${vertical} website, chosen as an example of the kind of business ${prospect.name ?? prospect.domain} serves. No relationship between that business and ${prospect.name ?? prospect.domain}, or with us, is known or implied, and the business has not been contacted.`,
+      }
+      if (v.status === 'VERIFIED') {
+        agentDemo = runAgentDemo(vertical, v.rows as unknown as KnowledgeRow[])
+        if (agentDemo)
+          v.checks.push({
+            id: 'agent_demo',
+            passed: agentDemo.passed,
+            detail: agentDemo.passed
+              ? `${agentDemo.answers.length} caller questions answered from verified sections with citations; an unsupported question was declined`
+              : 'The calling-agent demonstration did not answer every question from verified data, or answered one it should have declined',
+          })
+      }
+    }
     const proofEvents = deps.client.ledger.events.slice(startIdx)
     o.proof = {
       id: 'pr_' + randomUUID().replace(/-/g, '').slice(0, 16),
@@ -146,6 +172,8 @@ export async function runProspect(prospect: Prospect, deps: PipelineDeps): Promi
       finishedAt: now().toISOString(),
       credits: deps.client.ledger.summary((e) => proofEvents.includes(e)),
       summary: v.summary + (collected.notes.length ? ` Notes: ${collected.notes.join(' ')}` : ''),
+      illustrative,
+      agentDemo,
     }
 
     const next = stateAfterProof(o.proof, candidates.length)

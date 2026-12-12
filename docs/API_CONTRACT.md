@@ -27,6 +27,14 @@ Opportunity states: `DISCOVERED → RESEARCHING → RECIPE_SELECTED → PROOF_RU
 - New rejection reasons: `needs_customer_sample` (the relevant proof needs a sample site; nothing was spent) and `weak_business_relevance` (the proof worked but is not something the company would care about).
 - `RECIPE_SELECTED` can now be the last state of a run when `needs_customer_sample` is set. Show `assessment.businessRelevance.chosen.needs` as the action to take.
 
+### Phase 2D additions (additive only)
+
+- `OpportunityView.proof.illustrative: { business, website, vertical, notice } | null`. When set, show `notice` prominently wherever the sample appears.
+- `OpportunityView.proof.agentDemo: { vertical, answers[], unsupported, passed } | null`. Each answer has `question`, `answered`, `answer`, `citations[{ sourceUrl, section, quote }]`, `coverage`, `reason`. Show the declined question next to the answered ones.
+- `ProofPage.content.illustrativeNotice?` and `ProofPage.content.agentDemo?`, same shapes.
+- New check ids on customer-site proofs: `no_personal_contacts`, `stale_pages_excluded`, `agent_demo`. New dropped-row reasons: `stale`, `personal_data`.
+- Knowledge rows from customer sites reuse `KnowledgeRow`: `title` is the section heading, `category` is a topic (`offices`, `service_area`, `programs`, `process`, `client_situations`, `brokerage`, `availability`, `about`).
+
 Show the three answers side by side. **Do not add them into one number**; there is deliberately no combined field. `score.total` remains for display and tie-breaking only; the queue order already reflects eligibility → relevance → technical proof → intent.
 
 The UI should show for each opportunity: why this company, why this problem, why now, what we proved, what is uncertain and the next step (`Opportunity.explanation`), plus every check and every dropped row with its reason.
@@ -40,8 +48,12 @@ The UI should show for each opportunity: why this company, why this problem, why
 | `docs/examples/real/dashboard.json` | `GET /api/dashboard` (`toDashboardView`) | Prospect outcomes, signal counts by competitor, rejection reasons, credits |
 | `docs/examples/real/queue.json` | `GET /api/queue` | Ranked Mode B queue with metrics |
 | `docs/examples/real/opportunities.json` | `GET /api/opportunities/:id` | Five real companies: timeline, proof, checks, dropped rows, executions, drafts, explanation |
+| `docs/examples/real/rezora-customer-site-opportunity.json` | `GET /api/opportunities/:id` | Rezora IO proven on an illustrative real-estate site: READY_FOR_REVIEW, the three assessments, agent demo |
+| `docs/examples/real/rezora-customer-site-dataset.json` | proof data export | All 49 verified sections and the 7 dropped with reasons |
+| `docs/examples/real/rezora-customer-site-agent-demo.json` | part of the proof | 5 answered caller questions with citations, 1 declined |
+| `docs/examples/real/rezora-customer-site-outreach.json` | part of the opportunity | 4 drafts with their checks. Not sent |
+| `docs/examples/real/proof-page-draft.json` | internal proof view (`toProofDraftView`) | The Rezora proof page before approval, with the illustrative notice |
 | `docs/examples/real/opportunity-weak-proof.json` | `GET /api/opportunities/:id` | Rezora IO with the weak own-docs proof forced: technical VERIFIED, relevance weak, no outreach |
-| (proof page draft) | internal proof view (`toProofDraftView`) | No real prospect reaches a proof page since Phase 2C. The shape is covered by `tests/unit/contracts.test.ts` on the synthetic path |
 | `docs/examples/real/competitor-signals.json` | `GET /api/competitors/runs/:id` | All 161 issues with screening reasons, 24 full examinations |
 | `docs/examples/real/credits.json` | `GET /api/credits` | Dashboard-confirmed spend with itemized requests |
 | `docs/examples/synthetic/*.json` | same shapes | Invented `.test` sites, including a verified jobs and pricing path |

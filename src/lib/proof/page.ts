@@ -77,6 +77,20 @@ export function buildProofPage(o: Opportunity, now = new Date()): ProofPage {
       downloads: { json: `/proof/${token}/data.json`, csv: `/proof/${token}/data.csv` },
       reproducibleCode: reproducibleCode(o),
       cta: { label: 'Run this yourself with Olostep', url: OLOSTEP_SIGNUP_URL },
+      ...(o.proof.illustrative
+        ? {
+            useCase: `Agent knowledge from a ${o.proof.illustrative.vertical} website, for ${o.prospect.name ?? o.prospect.domain}'s calling agents`,
+            sampleWork: `Source-linked answers built from the public website of ${o.proof.illustrative.business} (illustrative). ${o.proof.summary}.`,
+            // Lead with the sections the caller questions were answered from.
+            preview: (() => {
+              const cited = new Set((o.proof.agentDemo?.answers ?? []).flatMap((a) => a.citations.map((c) => c.section)))
+              const rows = sanitizeRows(o)
+              return [...rows.filter((r) => cited.has(String(r.title))), ...rows.filter((r) => !cited.has(String(r.title)))].slice(0, 5)
+            })(),
+            illustrativeNotice: o.proof.illustrative.notice,
+            agentDemo: o.proof.agentDemo ?? null,
+          }
+        : {}),
     },
   }
 }

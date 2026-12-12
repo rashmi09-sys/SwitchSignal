@@ -1,5 +1,6 @@
 import { z } from 'zod'
-import type { CreditSummary, Opportunity, OpportunityAssessment, ProofPage, QueueMetrics } from '../../types/index.ts'
+import type { CreditSummary, IllustrativeSample, Opportunity, OpportunityAssessment, ProofPage, QueueMetrics } from '../../types/index.ts'
+import type { AgentDemo } from '../agent/answer.ts'
 import { assessModeA, type CompetitorOpportunity, type ModeAAssessment, type ModeARun } from '../signals/modeA.ts'
 import { publicView } from '../proof/page.ts'
 
@@ -45,6 +46,9 @@ export interface OpportunityView {
     dropped: Array<{ row: number; check: string; detail: string }>
     sources: Array<{ url: string; capturedAt: string }>
     credits: CreditSummary
+    /** Phase 2D, additive. Non-null for illustrative customer-site samples. */
+    illustrative: IllustrativeSample | null
+    agentDemo: AgentDemo | null
   }
   rejection: { reason: string; explanation: string } | null
   outreach: null | { eligible: boolean; reason: string; drafts: Array<{ channel: string; subject: string | null; body: string; checks: CheckView[] }> }
@@ -73,6 +77,8 @@ export function toOpportunityView(o: Opportunity): OpportunityView {
       dropped: o.proof.droppedRows,
       sources: o.proof.sources.map(({ url, capturedAt }) => ({ url, capturedAt })),
       credits: o.proof.credits,
+      illustrative: o.proof.illustrative ?? null,
+      agentDemo: o.proof.agentDemo ?? null,
     },
     rejection: o.rejection,
     outreach: o.outreach && {

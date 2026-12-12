@@ -7,13 +7,13 @@
   "data": {
     "prospects": {
       "total": 5,
-      "verified": 1,
+      "verified": 0,
       "partial": 2,
       "rejected": 2,
       "insufficient": 0,
       "errors": 0,
-      "readyForReview": 1,
-      "outreachDrafts": 4
+      "readyForReview": 0,
+      "outreachDrafts": 0
     },
     "signals": {
       "listed": 161,
@@ -78,21 +78,25 @@
       {
         "reason": "irrelevant_industry",
         "count": 2
+      },
+      {
+        "reason": "needs_customer_sample",
+        "count": 1
       }
     ],
     "credits": {
       "session": {
-        "actual": 82,
+        "actual": 86,
         "estimatedUnreported": 0,
         "unknownCalls": 0,
         "ambiguousCalls": 0,
-        "calls": 70,
+        "calls": 86,
         "cacheHits": 0,
         "complete": false
       },
       "account": {
-        "remaining": 4879,
-        "asOf": "2026-12-12T15:05:00Z"
+        "remaining": 4875,
+        "asOf": "2026-12-12T15:30:00Z"
       }
     }
   }

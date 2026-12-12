@@ -7,7 +7,7 @@
   },
   "data": [
     {
-      "id": "o_3dc13cae161d4ee49a12",
+      "id": "o_8d001b71d7934e1b927b",
       "company": {
         "name": "Rezora IO",
         "domain": "rezora.io",
@@ -15,7 +15,7 @@
         "source": "yc-oss tag \"ai-assistant\" row 5",
         "rank": 4
       },
-      "state": "READY_FOR_REVIEW",
+      "state": "RECIPE_SELECTED",
       "timeline": [
         {
           "state": "DISCOVERED",
@@ -30,27 +30,12 @@
         {
           "state": "RECIPE_SELECTED",
           "at": "2026-12-12T15:00:00.000Z",
-          "note": "Selected knowledge because the site describes itself with \"Voice Agent\"."
-        },
-        {
-          "state": "PROOF_RUNNING",
-          "at": "2026-12-12T15:00:00.000Z",
-          "note": "Running Structured website knowledge on https://rezora.io/"
-        },
-        {
-          "state": "VERIFIED",
-          "at": "2026-12-12T15:00:00.000Z",
-          "note": "4 source-linked knowledge records from 4 pages"
-        },
-        {
-          "state": "READY_FOR_REVIEW",
-          "at": "2026-12-12T15:00:00.000Z",
-          "note": "Proof page drafted and outreach written. Waiting for human review. Nothing has been sent."
+          "note": "Most relevant proof chosen (customer_site), but it cannot run yet: A public website of a real estate business. Provide one in SWITCHSIGNAL_CUSTOMER_SITES or approve finding one with an Olostep search."
         }
       ],
       "useCase": {
         "recipe": "knowledge",
-        "rationale": "Selected knowledge because the site describes itself with \"Voice Agent\".",
+        "rationale": "It sells an AI agent (\"AI Voice Agent\") to real estate and home services businesses. Its agents need each customer's own facts (services, areas, hours, FAQs), so a customer's public website turned into source-linked knowledge is the sample that would matter. Waiting for: A public website of a real estate business. Provide one in SWITCHSIGNAL_CUSTOMER_SITES or approve finding one with an Olostep search.",
         "evidence": [
           "Rezora IO | AI Voice Agent for Real Estate & Home Services",
           "Rezora IO is an AI voice agent for real estate and home services, backed by Y Combinator. It answers calls, follows up, qualifies leads and books appointments.",
@@ -64,243 +49,21 @@
           "Frequentlyasked questions"
         ]
       },
-      "proof": {
-        "status": "VERIFIED",
-        "summary": "4 source-linked knowledge records from 4 pages",
-        "rowCount": 4,
-        "preview": [
-          {
-            "title": "Welcome to Rezora IO",
-            "category": "general",
-            "sourceUrl": "https://docs.rezora.io",
-            "content": "Search...Ctrl K\n\nNavigationGet started Welcome to Rezora IO\n\nA starting point for setting up Rezora and understanding the main customer workflow.\n\nRezora IO helps you create AI calling agents, organize contacts, launch campaigns, and review call outcomes from one workspace.",
-            "excerpt": "A starting point for setting up Rezora and understanding the main customer workflow.",
-            "extractedAt": "2026-12-12T15:00:00.000Z"
-          },
-          {
-            "title": "Quickstart",
-            "category": "getting started",
-            "sourceUrl": "https://docs.rezora.io/getting-started/quickstart",
-            "content": "Quickstart - Rezora IO\n\nQuickstart\n\nA short setup path for getting from a new account to a ready campaign.\n\nUse this guide to understand the basic sequence for preparing Rezora before your first AI calling campaign.",
-            "excerpt": "Use this guide to understand the basic sequence for preparing Rezora before your first AI calling campaign.",
-            "extractedAt": "2026-12-12T15:00:00.000Z"
-          },
-          {
-            "title": "Zapier",
-            "category": "integrations",
-            "sourceUrl": "https://docs.rezora.io/integrations/zapier",
-            "content": "Zapier - Rezora IO\n\nIntegrations\n\nZapier\n\nIntegrations\n\nConnect Rezora to thousands of apps and trigger AI calls from your existing workflows.\n\nZapier connects Rezora with CRMs, spreadsheets, forms, databases, and other tools without custom code. Use it when you want another app to send contacts into Rezora, or when you want Rezora call activity to update another system automatically.\n\nWith Zapier, you can build workflows that move contact and call data between Rezora and the tools your team already uses.\n\nBefore creating a Zap, make sure you have:\n\nIn Zapier, create a Zap and search for Rezora. When Zapier asks you to connect your account, sign in with your Rezora login and approve access.\n\nRezora connects to Zapier through a secure login flow. You do not need to create API keys or copy tokens into Zapier. If your Rezora connection expires or is removed, reconnect Rezora from the Zap editor before turning the Zap back on.\n\nA Zap has two main parts:\n\nRezora can be used on either side of the workflow. Another app can trigger Rezora to create a contact or add someone to a campaign, and Rezora can trigger another app when call activity is completed.\n\nUse Rezora as the trigger app when",
-            "excerpt": "Connect Rezora to thousands of apps and trigger AI calls from your existing workflows.",
-            "extractedAt": "2026-12-12T15:00:00.000Z"
-          },
-          {
-            "title": "Campaigns",
-            "category": "using rezora",
-            "sourceUrl": "https://docs.rezora.io/using-rezora/campaigns",
-            "content": "Campaigns - Rezora IO\n\nCampaigns\n\nHow Rezora users create, manage, and review calling campaigns.\n\nCampaigns connect an AI agent, contact group, schedule, calling rules, and phone number into a launchable calling workflow.",
-            "excerpt": "Campaigns connect an AI agent, contact group, schedule, calling rules, and phone number into a launchable calling workflow.",
-            "extractedAt": "2026-12-12T15:00:00.000Z"
-          }
-        ],
-        "checks": [
-          {
-            "id": "sources_captured",
-            "passed": true,
-            "detail": "5 of 5 source pages captured with a timestamp"
-          },
-          {
-            "id": "min_rows",
-            "passed": true,
-            "detail": "4 verified rows of 4 extracted (minimum 3)"
-          },
-          {
-            "id": "verbatim_excerpts",
-            "passed": true,
-            "detail": "Every excerpt copied word for word from its source page"
-          },
-          {
-            "id": "no_boilerplate",
-            "passed": true,
-            "detail": "No passage repeated across pages"
-          }
-        ],
-        "dropped": [],
-        "sources": [
-          {
-            "url": "https://docs.rezora.io",
-            "capturedAt": "2026-12-12T15:00:00.000Z"
-          },
-          {
-            "url": "https://docs.rezora.io/getting-started/quickstart",
-            "capturedAt": "2026-12-12T15:00:00.000Z"
-          },
-          {
-            "url": "https://docs.rezora.io/integrations/zapier",
-            "capturedAt": "2026-12-12T15:00:00.000Z"
-          },
-          {
-            "url": "https://docs.rezora.io/using-rezora/appointments",
-            "capturedAt": "2026-12-12T15:00:00.000Z"
-          },
-          {
-            "url": "https://docs.rezora.io/using-rezora/campaigns",
-            "capturedAt": "2026-12-12T15:00:00.000Z"
-          }
-        ],
-        "credits": {
-          "actual": 0,
-          "estimatedUnreported": 6,
-          "unknownCalls": 0,
-          "ambiguousCalls": 0,
-          "calls": 6,
-          "cacheHits": 0,
-          "complete": false
-        }
+      "proof": null,
+      "rejection": {
+        "reason": "needs_customer_sample",
+        "explanation": "The sample that would matter to this company needs a public website from one of its customers. None is configured, so no credits were spent on a weaker sample. A public website of a real estate business. Provide one in SWITCHSIGNAL_CUSTOMER_SITES or approve finding one with an Olostep search."
       },
-      "rejection": null,
-      "outreach": {
-        "eligible": true,
-        "reason": "Proof verified with 4 rows. Drafts require human approval before anything is sent.",
-        "drafts": [
-          {
-            "channel": "cold_email",
-            "subject": "Sample: structured website knowledge for Rezora IO",
-            "body": "Hi,\n\nI put together a source-linked knowledge dataset built from public documentation pages so you can see the output before we talk. It has 4 records, including \"Welcome to Rezora IO\", each linked to the page it came from.\n\nThe data, sources and the exact Olostep requests to reproduce it are here: {{PROOF_URL}}\n\nWould it be useful if this refreshed on a schedule for the sources you care about?",
-            "checks": [
-              {
-                "id": "claim_grounding",
-                "passed": true,
-                "detail": "Every sentence comes from the verified-fact library"
-              },
-              {
-                "id": "subject_grounding",
-                "passed": true,
-                "detail": "Subject from the approved set"
-              },
-              {
-                "id": "no_hype",
-                "passed": true,
-                "detail": "No banned phrasing"
-              },
-              {
-                "id": "references_sample",
-                "passed": true,
-                "detail": "Cites at least one verified fact or the proof page"
-              },
-              {
-                "id": "length",
-                "passed": true,
-                "detail": "69 words (limit 130)"
-              }
-            ]
-          },
-          {
-            "channel": "linkedin_connect",
-            "subject": null,
-            "body": "I built a small structured website knowledge sample for Rezora IO with Olostep: 4 source-linked records, including \"Welcome to Rezora IO\". Happy to share it if useful.",
-            "checks": [
-              {
-                "id": "claim_grounding",
-                "passed": true,
-                "detail": "Every sentence comes from the verified-fact library"
-              },
-              {
-                "id": "subject_grounding",
-                "passed": true,
-                "detail": "Subject from the approved set"
-              },
-              {
-                "id": "no_hype",
-                "passed": true,
-                "detail": "No banned phrasing"
-              },
-              {
-                "id": "references_sample",
-                "passed": true,
-                "detail": "Cites at least one verified fact or the proof page"
-              },
-              {
-                "id": "length",
-                "passed": true,
-                "detail": "27 words (limit 55)"
-              }
-            ]
-          },
-          {
-            "channel": "linkedin_followup",
-            "subject": null,
-            "body": "Thanks for connecting. Here is the sample I mentioned: {{PROOF_URL}}\n\nIt includes \"Welcome to Rezora IO\". You can download it as JSON or CSV and rerun it with your own key. Is this the kind of data your team works with?",
-            "checks": [
-              {
-                "id": "claim_grounding",
-                "passed": true,
-                "detail": "Every sentence comes from the verified-fact library"
-              },
-              {
-                "id": "subject_grounding",
-                "passed": true,
-                "detail": "Subject from the approved set"
-              },
-              {
-                "id": "no_hype",
-                "passed": true,
-                "detail": "No banned phrasing"
-              },
-              {
-                "id": "references_sample",
-                "passed": true,
-                "detail": "Cites at least one verified fact or the proof page"
-              },
-              {
-                "id": "length",
-                "passed": true,
-                "detail": "41 words (limit 80)"
-              }
-            ]
-          },
-          {
-            "channel": "second_touch_email",
-            "subject": "Re: Sample: structured website knowledge for Rezora IO",
-            "body": "Hi, a quick follow-up on the sample: {{PROOF_URL}}\n\nIf it is not relevant, a one-word reply is fine and I will not follow up again.",
-            "checks": [
-              {
-                "id": "claim_grounding",
-                "passed": true,
-                "detail": "Every sentence comes from the verified-fact library"
-              },
-              {
-                "id": "subject_grounding",
-                "passed": true,
-                "detail": "Subject from the approved set"
-              },
-              {
-                "id": "no_hype",
-                "passed": true,
-                "detail": "No banned phrasing"
-              },
-              {
-                "id": "references_sample",
-                "passed": true,
-                "detail": "Cites at least one verified fact or the proof page"
-              },
-              {
-                "id": "length",
-                "passed": true,
-                "detail": "25 words (limit 70)"
-              }
-            ]
-          }
-        ]
-      },
+      "outreach": null,
       "score": {
-        "total": 8,
-        "eligible": true,
+        "total": 6,
+        "eligible": false,
         "dimensions": [
           {
             "id": "icp_relevance",
             "max": 3,
             "score": 1,
-            "why": "Selected knowledge because the site describes itself with \"Voice Agent\"."
+            "why": "It sells an AI agent (\"AI Voice Agent\") to real estate and home services businesses. Its agents need each customer's own facts (services, areas, hours, FAQs), so a customer's public website turned into source-linked knowledge is the sample that would matter. Waiting for: A public website of a real estate business. Provide one in SWITCHSIGNAL_CUSTOMER_SITES or approve finding one with an Olostep search."
           },
           {
             "id": "evidence_strength",
@@ -323,8 +86,8 @@
           {
             "id": "proof_quality",
             "max": 3,
-            "score": 2,
-            "why": "VERIFIED: 4 source-linked knowledge records from 4 pages"
+            "score": 0,
+            "why": "No proof run"
           },
           {
             "id": "company_association",
@@ -336,48 +99,64 @@
       },
       "explanation": {
         "whyThisCompany": "Rezora IO is an AI voice agent for real estate and home services, backed by Y Combinator. It answers calls, follows up, qualifies leads and books appointments.",
-        "whyThisProblem": "Selected knowledge because the site describes itself with \"Voice Agent\".",
+        "whyThisProblem": "It sells an AI agent (\"AI Voice Agent\") to real estate and home services businesses. Its agents need each customer's own facts (services, areas, hours, FAQs), so a customer's public website turned into source-linked knowledge is the sample that would matter. Waiting for: A public website of a real estate business. Provide one in SWITCHSIGNAL_CUSTOMER_SITES or approve finding one with an Olostep search.",
         "whyNow": "No time-sensitive signal. This is a product-fit opportunity, not evidence of buying intent.",
-        "whatWeProved": "4 source-linked knowledge records from 4 pages. Example: {\"title\":\"Welcome to Rezora IO\",\"category\":\"general\",\"sourceUrl\":\"https://docs.rezora.io\"}",
-        "whatIsUncertain": "Whether the company needs this data now, who owns the decision, and whether they already have a provider.",
-        "nextStep": "Review the proof page and drafts, then decide whether to send."
+        "whatWeProved": "Nothing yet",
+        "whatIsUncertain": "Business relevance: strong. Buying intent: none (No public signal of demand. This is a product-fit opportunity only.) Who owns the decision and whether they already have a provider are unknown.",
+        "nextStep": "Do not reach out. The sample that would matter to this company needs a public website from one of its customers. None is configured, so no credits were spent on a weaker sample. A public website of a real estate business. Provide one in SWITCHSIGNAL_CUSTOMER_SITES or approve finding one with an Olostep search."
       },
-      "proofPageToken": "Uk0PfZg9QJG7xh62OITxyhat0cu8mFbr",
-      "executions": [
-        {
-          "method": "POST",
-          "endpoint": "/v1/maps",
-          "target": "https://rezora.io/"
+      "proofPageToken": null,
+      "executions": [],
+      "assessment": {
+        "technicalProof": {
+          "status": "NOT_RUN",
+          "summary": "No proof has run yet."
         },
-        {
-          "method": "POST",
-          "endpoint": "/v1/scrapes",
-          "target": "https://docs.rezora.io"
+        "businessRelevance": {
+          "level": "strong",
+          "segment": "vertical_ai_agent",
+          "servesVerticals": [
+            "real estate",
+            "home services"
+          ],
+          "why": "It sells an AI agent (\"AI Voice Agent\") to real estate and home services businesses. Its agents need each customer's own facts (services, areas, hours, FAQs), so a customer's public website turned into source-linked knowledge is the sample that would matter.",
+          "evidence": [
+            "AI Voice Agent",
+            "AI voice agent",
+            "answers calls",
+            "real estate",
+            "home services"
+          ],
+          "chosen": {
+            "recipe": "knowledge",
+            "target": "customer_site",
+            "targets": [],
+            "relevance": "strong",
+            "rationale": "Knowledge built from a real estate business's public site, the kind of customer this company onboards.",
+            "needs": "A public website of a real estate business. Provide one in SWITCHSIGNAL_CUSTOMER_SITES or approve finding one with an Olostep search."
+          },
+          "alternatives": [
+            {
+              "recipe": "knowledge",
+              "target": "own_site",
+              "targets": [
+                "https://rezora.io/"
+              ],
+              "relevance": "weak",
+              "rationale": "Its own docs or site restructured. Shows extraction works, but it is not something this company would pay for.",
+              "needs": null
+            }
+          ]
         },
-        {
-          "method": "POST",
-          "endpoint": "/v1/scrapes",
-          "target": "https://docs.rezora.io/getting-started/quickstart"
-        },
-        {
-          "method": "POST",
-          "endpoint": "/v1/scrapes",
-          "target": "https://docs.rezora.io/integrations/zapier"
-        },
-        {
-          "method": "POST",
-          "endpoint": "/v1/scrapes",
-          "target": "https://docs.rezora.io/using-rezora/appointments"
-        },
-        {
-          "method": "POST",
-          "endpoint": "/v1/scrapes",
-          "target": "https://docs.rezora.io/using-rezora/campaigns"
+        "buyingIntent": {
+          "level": "none",
+          "evidence": [],
+          "note": "No public signal of demand. This is a product-fit opportunity only."
         }
-      ]
+      }
     },
     {
-      "id": "o_ab0eed77b0af4ae5ac96",
+      "id": "o_2fa6141d59c949f78bea",
       "company": {
         "name": "Sisyphus Labs",
         "domain": "sisyphuslabs.ai",
@@ -400,7 +179,7 @@
         {
           "state": "RECIPE_SELECTED",
           "at": "2026-12-12T15:00:00.000Z",
-          "note": "Selected knowledge because the site describes itself with \"builds agents\"."
+          "note": "Source-linked knowledge from pages it knows well, so it can judge the quality directly. (moderate relevance: It builds AI agents or knowledge products (\"builds agents\") that need clean, source-linked web content. A structured, cited dataset is close to its input, but without a known customer use the value is general.)"
         },
         {
           "state": "PROOF_RUNNING",
@@ -415,7 +194,7 @@
       ],
       "useCase": {
         "recipe": "knowledge",
-        "rationale": "Selected knowledge because the site describes itself with \"builds agents\".",
+        "rationale": "Source-linked knowledge from pages it knows well, so it can judge the quality directly. (moderate relevance: It builds AI agents or knowledge products (\"builds agents\") that need clean, source-linked web content. A structured, cited dataset is close to its input, but without a known customer use the value is general.)",
         "evidence": [
           "Sisyphus Labs: the company behind OmO, Dori and Doriterm",
           "Sisyphus Labs builds agents and the tools around them, so people can spend their days on the problems they love. Makers of OmO, Dori and Doriterm.",
@@ -496,7 +275,7 @@
             "id": "icp_relevance",
             "max": 3,
             "score": 1,
-            "why": "Selected knowledge because the site describes itself with \"builds agents\"."
+            "why": "Source-linked knowledge from pages it knows well, so it can judge the quality directly. (moderate relevance: It builds AI agents or knowledge products (\"builds agents\") that need clean, source-linked web content. A structured, cited dataset is close to its input, but without a known customer use the value is general.)"
           },
           {
             "id": "evidence_strength",
@@ -532,10 +311,10 @@
       },
       "explanation": {
         "whyThisCompany": "Sisyphus Labs builds agents and the tools around them, so people can spend their days on the problems they love. Makers of OmO, Dori and Doriterm.",
-        "whyThisProblem": "Selected knowledge because the site describes itself with \"builds agents\".",
+        "whyThisProblem": "Source-linked knowledge from pages it knows well, so it can judge the quality directly. (moderate relevance: It builds AI agents or knowledge products (\"builds agents\") that need clean, source-linked web content. A structured, cited dataset is close to its input, but without a known customer use the value is general.)",
         "whyNow": "No time-sensitive signal. This is a product-fit opportunity, not evidence of buying intent.",
         "whatWeProved": "1 source-linked knowledge records from 1 pages",
-        "whatIsUncertain": "Whether the company needs this data now, who owns the decision, and whether they already have a provider.",
+        "whatIsUncertain": "Business relevance: moderate. Buying intent: none (No public signal of demand. This is a product-fit opportunity only.) Who owns the decision and whether they already have a provider are unknown.",
         "nextStep": "Do not reach out. The sample would not show anything the company could use. Only 1 rows passed verification; a sample needs at least 3. No outreach."
       },
       "proofPageToken": null,
@@ -550,10 +329,41 @@
           "endpoint": "/v1/scrapes",
           "target": "https://sisyphuslabs.ai/"
         }
-      ]
+      ],
+      "assessment": {
+        "technicalProof": {
+          "status": "PARTIAL",
+          "summary": "1 source-linked knowledge records from 1 pages"
+        },
+        "businessRelevance": {
+          "level": "moderate",
+          "segment": "agent_or_knowledge_platform",
+          "servesVerticals": [],
+          "why": "It builds AI agents or knowledge products (\"builds agents\") that need clean, source-linked web content. A structured, cited dataset is close to its input, but without a known customer use the value is general.",
+          "evidence": [
+            "builds agents"
+          ],
+          "chosen": {
+            "recipe": "knowledge",
+            "target": "own_site",
+            "targets": [
+              "https://sisyphuslabs.ai/"
+            ],
+            "relevance": "moderate",
+            "rationale": "Source-linked knowledge from pages it knows well, so it can judge the quality directly.",
+            "needs": null
+          },
+          "alternatives": []
+        },
+        "buyingIntent": {
+          "level": "none",
+          "evidence": [],
+          "note": "No public signal of demand. This is a product-fit opportunity only."
+        }
+      }
     },
     {
-      "id": "o_284eb4dd95ab45318f9f",
+      "id": "o_2e9ac9871e7c4281be0a",
       "company": {
         "name": "Luminary",
         "domain": "meetluminary.ai",
@@ -576,7 +386,7 @@
         {
           "state": "RECIPE_SELECTED",
           "at": "2026-12-12T15:00:00.000Z",
-          "note": "Selected knowledge because the site describes itself with \"Coordinate agents\"."
+          "note": "Source-linked knowledge from pages it knows well, so it can judge the quality directly. (moderate relevance: It builds AI agents or knowledge products (\"Coordinate agents\") that need clean, source-linked web content. A structured, cited dataset is close to its input, but without a known customer use the value is general.)"
         },
         {
           "state": "PROOF_RUNNING",
@@ -591,7 +401,7 @@
       ],
       "useCase": {
         "recipe": "knowledge",
-        "rationale": "Selected knowledge because the site describes itself with \"Coordinate agents\".",
+        "rationale": "Source-linked knowledge from pages it knows well, so it can judge the quality directly. (moderate relevance: It builds AI agents or knowledge products (\"Coordinate agents\") that need clean, source-linked web content. A structured, cited dataset is close to its input, but without a known customer use the value is general.)",
         "evidence": [
           "Luminary | The OS for an AI-native startup",
           "Luminary is the OS for an AI-native startup. Coordinate agents across your tools and use the results of each run to improve the next one.",
@@ -675,7 +485,7 @@
             "id": "icp_relevance",
             "max": 3,
             "score": 1,
-            "why": "Selected knowledge because the site describes itself with \"Coordinate agents\"."
+            "why": "Source-linked knowledge from pages it knows well, so it can judge the quality directly. (moderate relevance: It builds AI agents or knowledge products (\"Coordinate agents\") that need clean, source-linked web content. A structured, cited dataset is close to its input, but without a known customer use the value is general.)"
           },
           {
             "id": "evidence_strength",
@@ -711,10 +521,10 @@
       },
       "explanation": {
         "whyThisCompany": "Luminary is the OS for an AI-native startup. Coordinate agents across your tools and use the results of each run to improve the next one.",
-        "whyThisProblem": "Selected knowledge because the site describes itself with \"Coordinate agents\".",
+        "whyThisProblem": "Source-linked knowledge from pages it knows well, so it can judge the quality directly. (moderate relevance: It builds AI agents or knowledge products (\"Coordinate agents\") that need clean, source-linked web content. A structured, cited dataset is close to its input, but without a known customer use the value is general.)",
         "whyNow": "No time-sensitive signal. This is a product-fit opportunity, not evidence of buying intent.",
         "whatWeProved": "1 source-linked knowledge records from 1 pages",
-        "whatIsUncertain": "Whether the company needs this data now, who owns the decision, and whether they already have a provider.",
+        "whatIsUncertain": "Business relevance: moderate. Buying intent: none (No public signal of demand. This is a product-fit opportunity only.) Who owns the decision and whether they already have a provider are unknown.",
         "nextStep": "Do not reach out. The sample would not show anything the company could use. Only 1 rows passed verification; a sample needs at least 3. No outreach."
       },
       "proofPageToken": null,
@@ -729,10 +539,41 @@
           "endpoint": "/v1/scrapes",
           "target": "https://meetluminary.ai/"
         }
-      ]
+      ],
+      "assessment": {
+        "technicalProof": {
+          "status": "PARTIAL",
+          "summary": "1 source-linked knowledge records from 1 pages"
+        },
+        "businessRelevance": {
+          "level": "moderate",
+          "segment": "agent_or_knowledge_platform",
+          "servesVerticals": [],
+          "why": "It builds AI agents or knowledge products (\"Coordinate agents\") that need clean, source-linked web content. A structured, cited dataset is close to its input, but without a known customer use the value is general.",
+          "evidence": [
+            "Coordinate agents"
+          ],
+          "chosen": {
+            "recipe": "knowledge",
+            "target": "own_site",
+            "targets": [
+              "https://meetluminary.ai/"
+            ],
+            "relevance": "moderate",
+            "rationale": "Source-linked knowledge from pages it knows well, so it can judge the quality directly.",
+            "needs": null
+          },
+          "alternatives": []
+        },
+        "buyingIntent": {
+          "level": "none",
+          "evidence": [],
+          "note": "No public signal of demand. This is a product-fit opportunity only."
+        }
+      }
     },
     {
-      "id": "o_daa13c072dd946b4a4f0",
+      "id": "o_505e40524c514d49a751",
       "company": {
         "name": "Opsis",
         "domain": "opsis.app",
@@ -760,7 +601,7 @@
       ],
       "useCase": {
         "recipe": null,
-        "rationale": "Nothing on the homepage matches a supported use case (AI and knowledge products, recruiting, or e-commerce intelligence).",
+        "rationale": "Nothing on the homepage matches a use case where a web-data sample would matter to this company.",
         "evidence": [
           "Opsis: autocomplete, everywhere you type",
           "Opsis is autocomplete for every app on Mac and Windows, and it already knows your work. Start typing and it finishes your sentence from your screen, mail and docs. Press Tab to keep it, or Tab twice to write the whole reply.",
@@ -788,7 +629,7 @@
             "id": "icp_relevance",
             "max": 3,
             "score": 0,
-            "why": "Nothing on the homepage matches a supported use case (AI and knowledge products, recruiting, or e-commerce intelligence)."
+            "why": "Nothing on the homepage matches a use case where a web-data sample would matter to this company."
           },
           {
             "id": "evidence_strength",
@@ -824,17 +665,37 @@
       },
       "explanation": {
         "whyThisCompany": "Opsis is autocomplete for every app on Mac and Windows, and it already knows your work. Start typing and it finishes your sentence from your screen, mail and docs. Press Tab to keep it, or Tab twice to write the whole reply.",
-        "whyThisProblem": "Nothing on the homepage matches a supported use case (AI and knowledge products, recruiting, or e-commerce intelligence).",
+        "whyThisProblem": "Nothing on the homepage matches a use case where a web-data sample would matter to this company.",
         "whyNow": "No time-sensitive signal. This is a product-fit opportunity, not evidence of buying intent.",
         "whatWeProved": "Nothing yet",
-        "whatIsUncertain": "Whether the company needs this data now, who owns the decision, and whether they already have a provider.",
+        "whatIsUncertain": "Business relevance: none. Buying intent: none (No public signal of demand. This is a product-fit opportunity only.) Who owns the decision and whether they already have a provider are unknown.",
         "nextStep": "Do not reach out. Nothing on the company's site matches a use case Olostep serves in this tool."
       },
       "proofPageToken": null,
-      "executions": []
+      "executions": [],
+      "assessment": {
+        "technicalProof": {
+          "status": "NOT_RUN",
+          "summary": "No proof has run yet."
+        },
+        "businessRelevance": {
+          "level": "none",
+          "segment": "unsupported",
+          "servesVerticals": [],
+          "why": "Nothing on the homepage matches a use case where a web-data sample would matter to this company.",
+          "evidence": [],
+          "chosen": null,
+          "alternatives": []
+        },
+        "buyingIntent": {
+          "level": "none",
+          "evidence": [],
+          "note": "No public signal of demand. This is a product-fit opportunity only."
+        }
+      }
     },
     {
-      "id": "o_495965cac28a423ea5d1",
+      "id": "o_703ca40b75c04e668358",
       "company": {
         "name": "Vexo",
         "domain": "vexoai.com",
@@ -862,7 +723,7 @@
       ],
       "useCase": {
         "recipe": null,
-        "rationale": "Nothing on the homepage matches a supported use case (AI and knowledge products, recruiting, or e-commerce intelligence).",
+        "rationale": "Nothing on the homepage matches a use case where a web-data sample would matter to this company.",
         "evidence": [
           "Vexo Band: the always-listening AI wristband",
           "Meet Vexo Band, the always-listening AI wristband that remembers conversations and gets things done in your apps. Available in Blush, Pearl, Graphite, and Moss.",
@@ -890,7 +751,7 @@
             "id": "icp_relevance",
             "max": 3,
             "score": 0,
-            "why": "Nothing on the homepage matches a supported use case (AI and knowledge products, recruiting, or e-commerce intelligence)."
+            "why": "Nothing on the homepage matches a use case where a web-data sample would matter to this company."
           },
           {
             "id": "evidence_strength",
@@ -926,14 +787,34 @@
       },
       "explanation": {
         "whyThisCompany": "Meet Vexo Band, the always-listening AI wristband that remembers conversations and gets things done in your apps. Available in Blush, Pearl, Graphite, and Moss.",
-        "whyThisProblem": "Nothing on the homepage matches a supported use case (AI and knowledge products, recruiting, or e-commerce intelligence).",
+        "whyThisProblem": "Nothing on the homepage matches a use case where a web-data sample would matter to this company.",
         "whyNow": "No time-sensitive signal. This is a product-fit opportunity, not evidence of buying intent.",
         "whatWeProved": "Nothing yet",
-        "whatIsUncertain": "Whether the company needs this data now, who owns the decision, and whether they already have a provider.",
+        "whatIsUncertain": "Business relevance: none. Buying intent: none (No public signal of demand. This is a product-fit opportunity only.) Who owns the decision and whether they already have a provider are unknown.",
         "nextStep": "Do not reach out. Nothing on the company's site matches a use case Olostep serves in this tool."
       },
       "proofPageToken": null,
-      "executions": []
+      "executions": [],
+      "assessment": {
+        "technicalProof": {
+          "status": "NOT_RUN",
+          "summary": "No proof has run yet."
+        },
+        "businessRelevance": {
+          "level": "none",
+          "segment": "unsupported",
+          "servesVerticals": [],
+          "why": "Nothing on the homepage matches a use case where a web-data sample would matter to this company.",
+          "evidence": [],
+          "chosen": null,
+          "alternatives": []
+        },
+        "buyingIntent": {
+          "level": "none",
+          "evidence": [],
+          "note": "No public signal of demand. This is a product-fit opportunity only."
+        }
+      }
     }
   ]
 }

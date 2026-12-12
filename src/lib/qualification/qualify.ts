@@ -34,6 +34,8 @@ const TEXT: Record<RejectionReason, string> = {
   no_measurable_value: 'The sample would not show anything the company could use.',
   test_fixture_not_a_prospect: 'This is a public parser test site. It can demonstrate extraction but is never a sales opportunity.',
   invalid_url: 'The website address is not a public http(s) URL.',
+  needs_customer_sample: 'The sample that would matter to this company needs a public website from one of its customers. None is configured, so no credits were spent on a weaker sample.',
+  weak_business_relevance: 'The sample worked technically, but it is not something this company would care about, so no outreach was drafted.',
 }
 
 export function reject(reason: RejectionReason, detail?: string): Rejection {
@@ -66,11 +68,14 @@ export function stateAfterProof(proof: ProofRecord, candidates: number): { state
 }
 
 /** The single gate for outreach. NO PROOF, NO PITCH. */
-export function outreachAllowed(o: Pick<Opportunity, 'proof' | 'research'>): { allowed: boolean; reason: string } {
+export function outreachAllowed(o: Pick<Opportunity, 'proof' | 'research'> & { assessment?: Opportunity['assessment'] }): { allowed: boolean; reason: string } {
   if (!o.proof) return { allowed: false, reason: 'No proof was run.' }
   if (o.research?.isTestFixture) return { allowed: false, reason: 'Parser test sites never receive outreach.' }
   if (o.proof.status !== 'VERIFIED') return { allowed: false, reason: `Proof status is ${o.proof.status}. No proof, no pitch.` }
   if (o.proof.rows.length < 3) return { allowed: false, reason: 'Fewer than 3 verified rows. No proof, no pitch.' }
   if (o.proof.checks.some((c) => !c.passed && c.id !== 'snapshot_only')) return { allowed: false, reason: 'A verification check failed. No proof, no pitch.' }
+  // Business relevance is a separate gate from technical success. Records without an assessment predate Phase 2C.
+  const rel = o.assessment?.businessRelevance.level
+  if (o.assessment && rel !== 'strong' && rel !== 'moderate') return { allowed: false, reason: `The proof works, but its business relevance is ${rel}. A working sample nobody needs is not a pitch.` }
   return { allowed: true, reason: `Proof verified with ${o.proof.rows.length} rows. Drafts require human approval before anything is sent.` }
 }

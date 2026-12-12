@@ -27,6 +27,14 @@ export const KNOWLEDGE_PAGES: Array<[string, string, string]> = [
   ['guides/evaluation', 'Evaluating answers', 'Evaluation compares agent answers with reference answers and flags responses that cite no source or cite a page that does not support the claim.'],
 ]
 
+/**
+ * Configured samples. Since Phase 2C a recruiting platform's own careers board and a pricing tool's own catalog are
+ * weak proofs, so the synthetic recruiting and pricing prospects are proven on another employer's board and a store
+ * in their customers' market.
+ */
+export const SAMPLE_JOB_BOARDS = ['https://job-boards.greenhouse.io/northwindlabs']
+export const SAMPLE_CATALOGS = ['https://homegoods.test/products']
+
 export const SYNTHETIC: ReplayFixture[] = [
   // Knowledge: AI agent company with docs
   scrape('https://agentdocs.test/', home('AgentDocs | Knowledge infrastructure for AI agents', 'AgentDocs gives AI agents grounded answers from your documentation with RAG.', ['https://agentdocs.test/docs', 'https://agentdocs.test/pricing'], 'Grounded answers for AI agents'), null),
@@ -34,22 +42,22 @@ export const SYNTHETIC: ReplayFixture[] = [
   ...KNOWLEDGE_PAGES.map(([s, t, p]) => scrape(`https://agentdocs.test/docs/${s}`, null, docPage(s, t, p))),
 
   // Jobs: recruiting platform whose careers board is on Greenhouse (synthetic board name)
-  scrape('https://hirewire.test/', home('HireWire | Recruiting software for fast-growing teams', 'HireWire helps recruiters source candidates and manage hiring.', ['https://job-boards.greenhouse.io/hirewiretest'], 'Hiring, without the spreadsheets'), null),
+  scrape('https://hirewire.test/', home('HireWire | Recruiting software for fast-growing teams', 'HireWire helps recruiters source candidates and manage hiring.', [], 'Hiring, without the spreadsheets'), null),
   scrape(
-    'https://job-boards.greenhouse.io/hirewiretest',
+    'https://job-boards.greenhouse.io/northwindlabs',
     `<html><body><table>
-      <tr class="job-post"><td class="cell"><a href="https://job-boards.greenhouse.io/hirewiretest/jobs/1001"><p class="body body--medium">Senior Backend Engineer</p><p class="body body__secondary body--metadata">Bengaluru, India</p></a></td></tr>
-      <tr class="job-post"><td class="cell"><a href="https://job-boards.greenhouse.io/hirewiretest/jobs/1002"><p class="body body--medium">Product Designer</p><p class="body body__secondary body--metadata">Remote - Europe</p></a></td></tr>
-      <tr class="job-post"><td class="cell"><a href="https://job-boards.greenhouse.io/hirewiretest/jobs/1003"><p class="body body--medium">Account Executive</p><p class="body body__secondary body--metadata">London, United Kingdom</p></a></td></tr>
-      <tr class="job-post"><td class="cell"><a href="https://job-boards.greenhouse.io/hirewiretest/jobs/1004"><p class="body body--medium">Data Analyst</p><p class="body body__secondary body--metadata">Lahore, Pakistan</p></a></td></tr>
+      <tr class="job-post"><td class="cell"><a href="https://job-boards.greenhouse.io/northwindlabs/jobs/1001"><p class="body body--medium">Senior Backend Engineer</p><p class="body body__secondary body--metadata">Bengaluru, India</p></a></td></tr>
+      <tr class="job-post"><td class="cell"><a href="https://job-boards.greenhouse.io/northwindlabs/jobs/1002"><p class="body body--medium">Product Designer</p><p class="body body__secondary body--metadata">Remote - Europe</p></a></td></tr>
+      <tr class="job-post"><td class="cell"><a href="https://job-boards.greenhouse.io/northwindlabs/jobs/1003"><p class="body body--medium">Account Executive</p><p class="body body__secondary body--metadata">London, United Kingdom</p></a></td></tr>
+      <tr class="job-post"><td class="cell"><a href="https://job-boards.greenhouse.io/northwindlabs/jobs/1004"><p class="body body--medium">Data Analyst</p><p class="body body__secondary body--metadata">Lahore, Pakistan</p></a></td></tr>
     </table></body></html>`,
     null,
   ),
 
   // Pricing: e-commerce intelligence company with a public catalog
-  scrape('https://pricepulse.test/', home('PricePulse | Competitor price monitoring for e-commerce', 'Price intelligence for retailers and marketplaces.', ['https://pricepulse.test/products'], 'Know every competitor price change'), null),
+  scrape('https://pricepulse.test/', home('PricePulse | Competitor price monitoring for e-commerce', 'Price intelligence for retailers and marketplaces.', [], 'Know every competitor price change'), null),
   scrape(
-    'https://pricepulse.test/products',
+    'https://homegoods.test/products',
     `<html><body><ol>
       <li><article class="product_pod"><h3><a href="/p/lamp" title="Brass Desk Lamp">Brass Desk...</a></h3><div class="product_price"><p class="price_color">£1,299.00</p><p class="availability">In stock</p></div></article></li>
       <li><article class="product_pod"><h3><a href="/p/chair" title="Oak Reading Chair">Oak Read...</a></h3><div class="product_price"><p class="price_color">Â£249.50</p><p class="availability">In stock</p></div></article></li>

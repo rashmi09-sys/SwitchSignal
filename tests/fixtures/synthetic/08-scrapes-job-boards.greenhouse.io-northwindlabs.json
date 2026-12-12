@@ -1,0 +1,17 @@
+{
+  "label": "synthetic",
+  "endpoint": "scrapes",
+  "url": "https://job-boards.greenhouse.io/northwindlabs",
+  "response": {
+    "id": "scrape_synthetic",
+    "url_to_scrape": "https://job-boards.greenhouse.io/northwindlabs",
+    "result": {
+      "html_content": "<html><body><table>\n      <tr class=\"job-post\"><td class=\"cell\"><a href=\"https://job-boards.greenhouse.io/northwindlabs/jobs/1001\"><p class=\"body body--medium\">Senior Backend Engineer</p><p class=\"body body__secondary body--metadata\">Bengaluru, India</p></a></td></tr>\n      <tr class=\"job-post\"><td class=\"cell\"><a href=\"https://job-boards.greenhouse.io/northwindlabs/jobs/1002\"><p class=\"body body--medium\">Product Designer</p><p class=\"body body__secondary body--metadata\">Remote - Europe</p></a></td></tr>\n      <tr class=\"job-post\"><td class=\"cell\"><a href=\"https://job-boards.greenhouse.io/northwindlabs/jobs/1003\"><p class=\"body body--medium\">Account Executive</p><p class=\"body body__secondary body--metadata\">London, United Kingdom</p></a></td></tr>\n      <tr class=\"job-post\"><td class=\"cell\"><a href=\"https://job-boards.greenhouse.io/northwindlabs/jobs/1004\"><p class=\"body body--medium\">Data Analyst</p><p class=\"body body__secondary body--metadata\">Lahore, Pakistan</p></a></td></tr>\n    </table></body></html>",
+      "markdown_content": null,
+      "page_metadata": {
+        "status_code": 200
+      }
+    },
+    "credits_consumed": 1
+  }
+}

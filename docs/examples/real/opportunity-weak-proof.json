@@ -1,0 +1,298 @@
+{
+  "_meta": {
+    "source": "real-captures",
+    "what": "Rezora IO run with --allow-weak-proof: the own-docs proof verifies technically, business relevance is weak, so no outreach. Shows the three assessment answers disagreeing.",
+    "captured": "2026-12-12 through the Olostep connected tool (MCP), replayed through this codebase. Not a live REST run."
+  },
+  "data": {
+    "id": "o_361177c7da204aaca7c4",
+    "company": {
+      "name": "Rezora IO",
+      "domain": "rezora.io",
+      "website": "https://rezora.io/",
+      "source": "yc-oss tag \"ai-assistant\"",
+      "rank": 4
+    },
+    "state": "REJECTED",
+    "timeline": [
+      {
+        "state": "DISCOVERED",
+        "at": "2026-12-12T15:00:00.000Z",
+        "note": "From yc-oss tag \"ai-assistant\""
+      },
+      {
+        "state": "RESEARCHING",
+        "at": "2026-12-12T15:00:00.000Z",
+        "note": "Reading the homepage through Olostep"
+      },
+      {
+        "state": "RECIPE_SELECTED",
+        "at": "2026-12-12T15:00:00.000Z",
+        "note": "Its own docs or site restructured. Shows extraction works, but it is not something this company would pay for. (weak relevance: It sells an AI agent (\"AI Voice Agent\") to real estate and home services businesses. Its agents need each customer's own facts (services, areas, hours, FAQs), so a customer's public website turned into source-linked knowledge is the sample that would matter.)"
+      },
+      {
+        "state": "PROOF_RUNNING",
+        "at": "2026-12-12T15:00:00.000Z",
+        "note": "Running Structured website knowledge on https://rezora.io/"
+      },
+      {
+        "state": "VERIFIED",
+        "at": "2026-12-12T15:00:00.000Z",
+        "note": "4 source-linked knowledge records from 4 pages"
+      },
+      {
+        "state": "REJECTED",
+        "at": "2026-12-12T15:00:00.000Z",
+        "note": "The sample worked technically, but it is not something this company would care about, so no outreach was drafted. Its own docs or site restructured. Shows extraction works, but it is not something this company would pay for."
+      }
+    ],
+    "useCase": {
+      "recipe": "knowledge",
+      "rationale": "Its own docs or site restructured. Shows extraction works, but it is not something this company would pay for. (weak relevance: It sells an AI agent (\"AI Voice Agent\") to real estate and home services businesses. Its agents need each customer's own facts (services, areas, hours, FAQs), so a customer's public website turned into source-linked knowledge is the sample that would matter.)",
+      "evidence": [
+        "Rezora IO | AI Voice Agent for Real Estate & Home Services",
+        "Rezora IO is an AI voice agent for real estate and home services, backed by Y Combinator. It answers calls, follows up, qualifies leads and books appointments.",
+        "AI phone agents that answer your calls and call your leads",
+        "One agent for incoming calls, one for new leads",
+        "Live in threeeasy steps",
+        "Why hire when Rezora picks up?",
+        "Books straight intothe calendar you use",
+        "Don't take our word for it",
+        "Simple pricing,month to month",
+        "Frequentlyasked questions"
+      ]
+    },
+    "proof": {
+      "status": "VERIFIED",
+      "summary": "4 source-linked knowledge records from 4 pages",
+      "rowCount": 4,
+      "preview": [
+        {
+          "title": "Welcome to Rezora IO",
+          "category": "general",
+          "sourceUrl": "https://docs.rezora.io",
+          "content": "Search...Ctrl K\n\nNavigationGet started Welcome to Rezora IO\n\nA starting point for setting up Rezora and understanding the main customer workflow.\n\nRezora IO helps you create AI calling agents, organize contacts, launch campaigns, and review call outcomes from one workspace.",
+          "excerpt": "A starting point for setting up Rezora and understanding the main customer workflow.",
+          "extractedAt": "2026-12-12T15:00:00.000Z"
+        },
+        {
+          "title": "Quickstart",
+          "category": "getting started",
+          "sourceUrl": "https://docs.rezora.io/getting-started/quickstart",
+          "content": "Quickstart - Rezora IO\n\nQuickstart\n\nA short setup path for getting from a new account to a ready campaign.\n\nUse this guide to understand the basic sequence for preparing Rezora before your first AI calling campaign.",
+          "excerpt": "Use this guide to understand the basic sequence for preparing Rezora before your first AI calling campaign.",
+          "extractedAt": "2026-12-12T15:00:00.000Z"
+        },
+        {
+          "title": "Zapier",
+          "category": "integrations",
+          "sourceUrl": "https://docs.rezora.io/integrations/zapier",
+          "content": "Zapier - Rezora IO\n\nIntegrations\n\nZapier\n\nIntegrations\n\nConnect Rezora to thousands of apps and trigger AI calls from your existing workflows.\n\nZapier connects Rezora with CRMs, spreadsheets, forms, databases, and other tools without custom code. Use it when you want another app to send contacts into Rezora, or when you want Rezora call activity to update another system automatically.\n\nWith Zapier, you can build workflows that move contact and call data between Rezora and the tools your team already uses.\n\nBefore creating a Zap, make sure you have:\n\nIn Zapier, create a Zap and search for Rezora. When Zapier asks you to connect your account, sign in with your Rezora login and approve access.\n\nRezora connects to Zapier through a secure login flow. You do not need to create API keys or copy tokens into Zapier. If your Rezora connection expires or is removed, reconnect Rezora from the Zap editor before turning the Zap back on.\n\nA Zap has two main parts:\n\nRezora can be used on either side of the workflow. Another app can trigger Rezora to create a contact or add someone to a campaign, and Rezora can trigger another app when call activity is completed.\n\nUse Rezora as the trigger app when",
+          "excerpt": "Connect Rezora to thousands of apps and trigger AI calls from your existing workflows.",
+          "extractedAt": "2026-12-12T15:00:00.000Z"
+        },
+        {
+          "title": "Campaigns",
+          "category": "using rezora",
+          "sourceUrl": "https://docs.rezora.io/using-rezora/campaigns",
+          "content": "Campaigns - Rezora IO\n\nCampaigns\n\nHow Rezora users create, manage, and review calling campaigns.\n\nCampaigns connect an AI agent, contact group, schedule, calling rules, and phone number into a launchable calling workflow.",
+          "excerpt": "Campaigns connect an AI agent, contact group, schedule, calling rules, and phone number into a launchable calling workflow.",
+          "extractedAt": "2026-12-12T15:00:00.000Z"
+        }
+      ],
+      "checks": [
+        {
+          "id": "sources_captured",
+          "passed": true,
+          "detail": "5 of 5 source pages captured with a timestamp"
+        },
+        {
+          "id": "min_rows",
+          "passed": true,
+          "detail": "4 verified rows of 4 extracted (minimum 3)"
+        },
+        {
+          "id": "verbatim_excerpts",
+          "passed": true,
+          "detail": "Every excerpt copied word for word from its source page"
+        },
+        {
+          "id": "no_boilerplate",
+          "passed": true,
+          "detail": "No passage repeated across pages"
+        }
+      ],
+      "dropped": [],
+      "sources": [
+        {
+          "url": "https://docs.rezora.io",
+          "capturedAt": "2026-12-12T15:00:00.000Z"
+        },
+        {
+          "url": "https://docs.rezora.io/getting-started/quickstart",
+          "capturedAt": "2026-12-12T15:00:00.000Z"
+        },
+        {
+          "url": "https://docs.rezora.io/integrations/zapier",
+          "capturedAt": "2026-12-12T15:00:00.000Z"
+        },
+        {
+          "url": "https://docs.rezora.io/using-rezora/appointments",
+          "capturedAt": "2026-12-12T15:00:00.000Z"
+        },
+        {
+          "url": "https://docs.rezora.io/using-rezora/campaigns",
+          "capturedAt": "2026-12-12T15:00:00.000Z"
+        }
+      ],
+      "credits": {
+        "actual": 0,
+        "estimatedUnreported": 6,
+        "unknownCalls": 0,
+        "ambiguousCalls": 0,
+        "calls": 6,
+        "cacheHits": 0,
+        "complete": false
+      }
+    },
+    "rejection": {
+      "reason": "weak_business_relevance",
+      "explanation": "The sample worked technically, but it is not something this company would care about, so no outreach was drafted. Its own docs or site restructured. Shows extraction works, but it is not something this company would pay for."
+    },
+    "outreach": {
+      "eligible": false,
+      "reason": "The proof works, but its business relevance is weak. A working sample nobody needs is not a pitch.",
+      "drafts": []
+    },
+    "score": {
+      "total": 8,
+      "eligible": false,
+      "dimensions": [
+        {
+          "id": "icp_relevance",
+          "max": 3,
+          "score": 1,
+          "why": "Its own docs or site restructured. Shows extraction works, but it is not something this company would pay for. (weak relevance: It sells an AI agent (\"AI Voice Agent\") to real estate and home services businesses. Its agents need each customer's own facts (services, areas, hours, FAQs), so a customer's public website turned into source-linked knowledge is the sample that would matter.)"
+        },
+        {
+          "id": "evidence_strength",
+          "max": 3,
+          "score": 3,
+          "why": "10 phrases copied from the company's own site"
+        },
+        {
+          "id": "signal_recency",
+          "max": 2,
+          "score": 0,
+          "why": "No dated signal"
+        },
+        {
+          "id": "explicit_intent",
+          "max": 3,
+          "score": 0,
+          "why": "No buying signal. This is product fit only."
+        },
+        {
+          "id": "proof_quality",
+          "max": 3,
+          "score": 2,
+          "why": "VERIFIED: 4 source-linked knowledge records from 4 pages"
+        },
+        {
+          "id": "company_association",
+          "max": 2,
+          "score": 2,
+          "why": "Company supplied by yc-oss tag \"ai-assistant\""
+        }
+      ]
+    },
+    "explanation": {
+      "whyThisCompany": "Rezora IO is an AI voice agent for real estate and home services, backed by Y Combinator. It answers calls, follows up, qualifies leads and books appointments.",
+      "whyThisProblem": "Its own docs or site restructured. Shows extraction works, but it is not something this company would pay for. (weak relevance: It sells an AI agent (\"AI Voice Agent\") to real estate and home services businesses. Its agents need each customer's own facts (services, areas, hours, FAQs), so a customer's public website turned into source-linked knowledge is the sample that would matter.)",
+      "whyNow": "No time-sensitive signal. This is a product-fit opportunity, not evidence of buying intent.",
+      "whatWeProved": "4 source-linked knowledge records from 4 pages. Example: {\"title\":\"Welcome to Rezora IO\",\"category\":\"general\",\"sourceUrl\":\"https://docs.rezora.io\"}",
+      "whatIsUncertain": "Business relevance: weak. Buying intent: none (No public signal of demand. This is a product-fit opportunity only.) Who owns the decision and whether they already have a provider are unknown.",
+      "nextStep": "Do not reach out. The sample worked technically, but it is not something this company would care about, so no outreach was drafted. Its own docs or site restructured. Shows extraction works, but it is not something this company would pay for."
+    },
+    "proofPageToken": null,
+    "executions": [
+      {
+        "method": "POST",
+        "endpoint": "/v1/maps",
+        "target": "https://rezora.io/"
+      },
+      {
+        "method": "POST",
+        "endpoint": "/v1/scrapes",
+        "target": "https://docs.rezora.io"
+      },
+      {
+        "method": "POST",
+        "endpoint": "/v1/scrapes",
+        "target": "https://docs.rezora.io/getting-started/quickstart"
+      },
+      {
+        "method": "POST",
+        "endpoint": "/v1/scrapes",
+        "target": "https://docs.rezora.io/integrations/zapier"
+      },
+      {
+        "method": "POST",
+        "endpoint": "/v1/scrapes",
+        "target": "https://docs.rezora.io/using-rezora/appointments"
+      },
+      {
+        "method": "POST",
+        "endpoint": "/v1/scrapes",
+        "target": "https://docs.rezora.io/using-rezora/campaigns"
+      }
+    ],
+    "assessment": {
+      "technicalProof": {
+        "status": "VERIFIED",
+        "summary": "4 source-linked knowledge records from 4 pages"
+      },
+      "businessRelevance": {
+        "level": "weak",
+        "segment": "vertical_ai_agent",
+        "servesVerticals": [
+          "real estate",
+          "home services"
+        ],
+        "why": "It sells an AI agent (\"AI Voice Agent\") to real estate and home services businesses. Its agents need each customer's own facts (services, areas, hours, FAQs), so a customer's public website turned into source-linked knowledge is the sample that would matter.",
+        "evidence": [
+          "AI Voice Agent",
+          "AI voice agent",
+          "answers calls",
+          "real estate",
+          "home services"
+        ],
+        "chosen": {
+          "recipe": "knowledge",
+          "target": "own_site",
+          "targets": [
+            "https://rezora.io/"
+          ],
+          "relevance": "weak",
+          "rationale": "Its own docs or site restructured. Shows extraction works, but it is not something this company would pay for.",
+          "needs": null
+        },
+        "alternatives": [
+          {
+            "recipe": "knowledge",
+            "target": "customer_site",
+            "targets": [],
+            "relevance": "strong",
+            "rationale": "Knowledge built from a real estate business's public site, the kind of customer this company onboards.",
+            "needs": "A public website of a real estate business. Provide one in SWITCHSIGNAL_CUSTOMER_SITES or approve finding one with an Olostep search."
+          }
+        ]
+      },
+      "buyingIntent": {
+        "level": "none",
+        "evidence": [],
+        "note": "No public signal of demand. This is a product-fit opportunity only."
+      }
+    }
+  }
+}

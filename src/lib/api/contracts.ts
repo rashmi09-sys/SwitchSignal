@@ -1,6 +1,6 @@
 import { z } from 'zod'
-import type { CreditSummary, Opportunity, ProofPage, QueueMetrics } from '../../types/index.ts'
-import type { CompetitorOpportunity, ModeARun } from '../signals/modeA.ts'
+import type { CreditSummary, Opportunity, OpportunityAssessment, ProofPage, QueueMetrics } from '../../types/index.ts'
+import { assessModeA, type CompetitorOpportunity, type ModeAAssessment, type ModeARun } from '../signals/modeA.ts'
 import { publicView } from '../proof/page.ts'
 
 /**
@@ -53,6 +53,8 @@ export interface OpportunityView {
   proofPageToken: string | null
   /** Proof execution history: each Olostep operation the proof ran, without raw request bodies. */
   executions: Array<{ method: 'GET' | 'POST'; endpoint: string; target: string | null }>
+  /** Added in Phase 2C. Three separate answers; there is deliberately no combined score. Null on older records. */
+  assessment: OpportunityAssessment | null
 }
 
 export function toOpportunityView(o: Opportunity): OpportunityView {
@@ -85,12 +87,13 @@ export function toOpportunityView(o: Opportunity): OpportunityView {
       const b = (r.body ?? {}) as { url_to_scrape?: string; url?: string }
       return { method: r.method, endpoint: r.path, target: b.url_to_scrape ?? b.url ?? null }
     }),
+    assessment: o.assessment ?? null,
   }
 }
 
 export interface QueueView {
   metrics: QueueMetrics
-  items: Array<Pick<OpportunityView, 'id' | 'company' | 'state' | 'score' | 'rejection' | 'proofPageToken'> & { summary: string }>
+  items: Array<Pick<OpportunityView, 'id' | 'company' | 'state' | 'score' | 'rejection' | 'proofPageToken'> & { summary: string; assessment?: { technicalProof: string; businessRelevance: string; buyingIntent: string } | null }>
 }
 
 export function toQueueView(metrics: QueueMetrics, ranked: Opportunity[]): QueueView {
@@ -98,7 +101,7 @@ export function toQueueView(metrics: QueueMetrics, ranked: Opportunity[]): Queue
     metrics,
     items: ranked.map((o) => {
       const v = toOpportunityView(o)
-      return { id: v.id, company: v.company, state: v.state, score: v.score, rejection: v.rejection, proofPageToken: v.proofPageToken, summary: o.rejection?.explanation ?? o.proof?.summary ?? o.state }
+      return { id: v.id, company: v.company, state: v.state, score: v.score, rejection: v.rejection, proofPageToken: v.proofPageToken, summary: o.rejection?.explanation ?? o.proof?.summary ?? o.state, assessment: o.assessment ? { technicalProof: o.assessment.technicalProof.status, businessRelevance: o.assessment.businessRelevance.level, buyingIntent: o.assessment.buyingIntent.level } : null }
     }),
   }
 }
@@ -116,6 +119,8 @@ export interface CompetitorSignalView {
   decision: CompetitorOpportunity['decision']
   reasons: string[]
   outreachAllowed: boolean
+  /** Added in Phase 2C. */
+  assessment: ModeAAssessment
 }
 
 export interface CompetitorRunView {
@@ -153,6 +158,7 @@ export function toCompetitorRunView(run: ModeARun): CompetitorRunView {
       decision: r.decision,
       reasons: r.reasons,
       outreachAllowed: r.outreachAllowed,
+      assessment: r.assessment ?? assessModeA(r),
     })),
   }
 }

@@ -4,7 +4,8 @@ import type { OlostepClient } from '../olostep/client.ts'
 import { OlostepError } from '../olostep/errors.ts'
 import { scrapeCapture } from '../recipes/capture.ts'
 import { RECIPES } from '../recipes/index.ts'
-import { researchFromCapture, selectRecipeWithLlm, type SelectionConfig } from '../research/company.ts'
+import { researchFromCapture, selectRecipe, type SelectionConfig } from '../research/company.ts'
+import { assessIntent, assessRelevance, type RelevanceConfig } from '../research/relevance.ts'
 import { checkPublicUrl, domainKey, isTestFixtureHost } from '../security/url.ts'
 import { reject, stateAfterProof, transition } from '../qualification/qualify.ts'
 import { generateOutreach } from '../outreach/generate.ts'
@@ -21,6 +22,13 @@ export interface PipelineDeps {
   now?: () => Date
   /** Lets developers run recipes on parser test sites. Such runs are always rejected as prospects. */
   allowTestFixtures?: boolean
+  /** Sample customer sites per vertical. Employer boards and catalogs come from `selection`. */
+  customerSites?: RelevanceConfig['customerSites']
+  /**
+   * When the most relevant proof cannot run (no sample customer site), run a weaker one anyway.
+   * Off by default: credits are not spent on a sample the prospect would not care about.
+   */
+  allowWeakProof?: boolean
 }
 
 export function prospectId(domain: string): string {
@@ -90,16 +98,33 @@ export async function runProspect(prospect: Prospect, deps: PipelineDeps): Promi
       return finish()
     }
 
-    o.selection = await selectRecipeWithLlm(deps.llm, o.research, deps.selection)
-    if (!o.selection.recipe) {
-      const none = Object.values(o.selection.scores).every((s) => s === 0)
-      o.rejection = none ? reject('irrelevant_industry') : reject('unsupported_business_requirement', o.selection.rationale)
+    // Business relevance first: decide what would matter to this company before spending on a proof.
+    const relevanceCfg: RelevanceConfig = { customerSites: deps.customerSites ?? {}, employerBoards: deps.selection.sampleJobBoards, competitorCatalogs: deps.selection.sampleCatalogs }
+    const relevance = assessRelevance(o.research, relevanceCfg)
+    o.assessment = { technicalProof: { status: 'NOT_RUN', summary: 'No proof has run yet.' }, businessRelevance: relevance, buyingIntent: assessIntent(o.signals) }
+    const scores = selectRecipe(o.research, deps.selection).scores
+    if (!relevance.chosen) {
+      o.selection = { recipe: null, targets: [], rationale: relevance.why, method: 'deterministic', scores }
+      o.rejection = reject('irrelevant_industry')
       transition(o, 'REJECTED', o.rejection.explanation, now())
       return finish()
     }
+    let plan = relevance.chosen
+    if (plan.needs || !plan.targets.length) {
+      const fallback = relevance.alternatives.find((p) => !p.needs && p.targets.length)
+      if (!(deps.allowWeakProof && fallback)) {
+        o.selection = { recipe: plan.recipe, targets: [], rationale: `${relevance.why} Waiting for: ${plan.needs}`, method: 'deterministic', scores }
+        transition(o, 'RECIPE_SELECTED', `Most relevant proof chosen (${plan.target}), but it cannot run yet: ${plan.needs}`, now())
+        o.rejection = reject('needs_customer_sample', plan.needs ?? undefined)
+        return finish()
+      }
+      plan = fallback
+    }
+    o.selection = { recipe: plan.recipe, targets: plan.targets, rationale: `${plan.rationale} (${plan.relevance} relevance: ${relevance.why})`, method: 'deterministic', scores }
+    o.assessment.businessRelevance = { ...relevance, level: plan.relevance, chosen: plan, alternatives: [relevance.chosen, ...relevance.alternatives].filter((p) => p !== plan) }
     transition(o, 'RECIPE_SELECTED', o.selection.rationale, now())
 
-    const recipe = RECIPES[o.selection.recipe]
+    const recipe = RECIPES[o.selection.recipe!]
     transition(o, 'PROOF_RUNNING', `Running ${recipe.label} on ${o.selection.targets.join(', ')}`, now())
     const startedAt = now().toISOString()
     const startIdx = deps.client.ledger.events.length
@@ -126,6 +151,13 @@ export async function runProspect(prospect: Prospect, deps: PipelineDeps): Promi
     const next = stateAfterProof(o.proof, candidates.length)
     o.rejection = next.rejection
     transition(o, next.state, o.proof.summary, now())
+    o.assessment.technicalProof = { status: o.proof.status, summary: o.proof.summary }
+
+    // A working proof with weak relevance is still not a pitch. Technical and business outcomes stay separate.
+    if (o.state === 'VERIFIED' && o.assessment.businessRelevance.level !== 'strong' && o.assessment.businessRelevance.level !== 'moderate') {
+      o.rejection = reject('weak_business_relevance', o.assessment.businessRelevance.chosen?.rationale)
+      transition(o, 'REJECTED', o.rejection.explanation, now())
+    }
 
     if (fixture) {
       // Parser demonstration only. Never an opportunity, never outreach.

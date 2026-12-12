@@ -14,13 +14,17 @@ import { importCsv, queueMetrics, rankedQueue, runQueue } from './lib/jobs/queue
 import { approve, exportData, revoke } from './lib/proof/page.ts'
 import type { Opportunity } from './types/index.ts'
 import { runModeA } from './lib/signals/modeA.ts'
+import { FileBatchRegistry, refreshBatch, resolveUnknown } from './lib/olostep/batches.ts'
+import { relevanceConfigFromEnv } from './lib/research/relevance.ts'
 
 const HELP = `SwitchSignal CLI. Prove it before you pitch it.
 
   credits                             Show remaining Olostep credits (live, free)
   estimate                            Worst-case credits per prospect, before running
-  prospect <url> [--replay <dir>] [--allow-fixture]
-                                      Research one prospect, run a proof, verify, draft outreach
+  prospect <url> [--replay <dir>] [--allow-fixture] [--customer-site "<vertical>=<url>"] [--allow-weak-proof]
+                                      Research one prospect, judge business relevance, run the most
+                                      relevant proof, verify, draft outreach. Stops before spending when
+                                      the relevant proof needs a customer site you have not supplied.
   queue import <file.csv> --source <label>
   queue run [--limit N] [--replay <dir>]
   queue report [--json]               Ranked queue and metrics from stored records only
@@ -29,6 +33,12 @@ const HELP = `SwitchSignal CLI. Prove it before you pitch it.
   proof approve <token> --by <name>   Mark a proof page shareable (nothing is sent)
   proof revoke <token>
   proof export <token> --format json|csv [--out file]
+  batch list                          Batches submitted from this machine and their last known state
+  batch status <batch_id>             Refresh one batch from Olostep (GET, free)
+  batch resolve <key> --found <batch_id> --by <name>
+  batch resolve <key> --not-found --by <name>
+                                      Settle a submission whose outcome was unknown (connection lost),
+                                      after checking Developer > Logs. Until then its URLs are blocked.
 
 Spending: live calls need OLOSTEP_API_KEY. Limits come from SWITCHSIGNAL_MAX_CREDITS_PER_RUN
 and SWITCHSIGNAL_MAX_CREDITS_PER_PROSPECT. --replay serves saved responses and spends nothing.`
@@ -54,7 +64,15 @@ function setup(args: string[]) {
     fetcher,
   })
   if (replay) console.error(`[replay] Serving saved responses from ${replay}. No credits are spent and results are not live evidence.`)
-  return { dataDir, store, client, ledger, deps: { client, store, llm: llmFromEnv(), selection: selectionConfigFromEnv(), allowTestFixtures: args.includes('--allow-fixture') } }
+  const customerSites = relevanceConfigFromEnv().customerSites
+  const cs = flag(args, '--customer-site')
+  if (cs) {
+    const [v, u] = cs.split('=')
+    if (!v || !u) throw new Error('--customer-site needs "<vertical>=<url>", e.g. "real estate=https://example-brokerage.com"')
+    customerSites[v.trim().toLowerCase()] = [...(customerSites[v.trim().toLowerCase()] ?? []), u.trim()]
+  }
+  const batches = new FileBatchRegistry(join(dataDir, 'batches.json'))
+  return { dataDir, store, client, ledger, batches, deps: { client, store, llm: llmFromEnv(), selection: selectionConfigFromEnv(), allowTestFixtures: args.includes('--allow-fixture'), customerSites, allowWeakProof: args.includes('--allow-weak-proof') } }
 }
 
 function printOpportunity(o: Opportunity) {
@@ -65,6 +83,13 @@ function printOpportunity(o: Opportunity) {
     for (const c of o.proof.checks) console.log(`   ${c.passed ? 'PASS' : 'FAIL'}  ${c.id}: ${c.detail}`)
     for (const d of o.proof.droppedRows.slice(0, 5)) console.log(`   dropped row ${d.row}: ${d.check}, ${d.detail}`)
     for (const r of o.proof.rows.slice(0, 3)) console.log('   row', JSON.stringify(r).slice(0, 220))
+  }
+  if (o.assessment) {
+    const a = o.assessment
+    console.log(`\n  Technical proof:   ${a.technicalProof.status}. ${a.technicalProof.summary}`)
+    console.log(`  Business relevance: ${a.businessRelevance.level} (${a.businessRelevance.segment}). ${a.businessRelevance.why}`)
+    if (a.businessRelevance.chosen?.needs) console.log(`    Needs: ${a.businessRelevance.chosen.needs}`)
+    console.log(`  Buying intent:     ${a.buyingIntent.level}. ${a.buyingIntent.note}`)
   }
   if (o.rejection) console.log(`\n  Not pursued: ${o.rejection.explanation}`)
   if (o.outreach?.eligible) {
@@ -150,6 +175,29 @@ async function main(argv: string[]) {
     for (const n of run.notes) console.log(`Note: ${n}`)
     printCredits(ledger.summary(), !!flag(rest, '--replay'))
     return console.log(`\nFull record: ${out}`)
+  }
+
+  if (cmd === 'batch') {
+    const { batches, client } = setup(rest)
+    if (sub === 'list') {
+      for (const r of batches.all()) console.log(`${r.state.padEnd(12)} ${(r.id ?? '(no id)').padEnd(22)} ${String(r.urls.length).padStart(3)} urls  key ${r.key.slice(0, 12)}  created ${r.createdAt}${r.note ? '  ' + r.note : ''}`)
+      return
+    }
+    if (sub === 'status') {
+      const id = rest[0]
+      if (!id) throw new Error('Usage: batch status <batch_id>')
+      const r = await refreshBatch(client, batches, id)
+      return console.log(JSON.stringify(r, null, 2))
+    }
+    if (sub === 'resolve') {
+      const key = rest[0]
+      const by = flag(rest, '--by')
+      const found = flag(rest, '--found')
+      if (!key || !by || (!found && !rest.includes('--not-found'))) throw new Error('Usage: batch resolve <key> (--found <batch_id> | --not-found) --by <name>')
+      const full = batches.all().find((r) => r.key.startsWith(key))
+      if (!full) throw new Error('No batch record with that key')
+      return console.log(JSON.stringify(resolveUnknown(batches, full.key, found ? { batchId: found } : { notFound: true }, by), null, 2))
+    }
   }
 
   if (cmd === 'proof') {

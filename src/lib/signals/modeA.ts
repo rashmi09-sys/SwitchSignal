@@ -59,6 +59,38 @@ export interface CompetitorOpportunity {
   capturedAt: string
   /** How the issue was chosen for a full read: by the screening rules or manually. */
   triage?: string
+  /** Technical proof, business relevance and buying intent, kept apart (Phase 2C). */
+  assessment?: ModeAAssessment
+}
+
+/** The Mode A version of the three questions. Never added together. */
+export interface ModeAAssessment {
+  technicalProof: { status: 'VERIFIED' | 'FAILED' | 'NOT_RUN' | 'NOT_TESTABLE'; summary: string }
+  /** Is there a named company for whom the competitor's failure has a cost? */
+  businessRelevance: { level: 'strong' | 'moderate' | 'weak' | 'none'; why: string }
+  buyingIntent: { level: 'explicit' | 'indirect' | 'none'; evidence: string[]; note: string }
+}
+
+export function assessModeA(rec: CompetitorOpportunity): ModeAAssessment {
+  const s = rec.signal
+  const t = rec.test
+  const technicalProof: ModeAAssessment['technicalProof'] = !s?.technicallyTestable
+    ? { status: 'NOT_TESTABLE', summary: 'The report names no public page that could be re-tested.' }
+    : !t?.ourTest
+      ? { status: 'NOT_RUN', summary: 'Re-test not run.' }
+      : { status: t.outcome === 'VERIFIED' ? 'VERIFIED' : 'FAILED', summary: t.observedResult ?? t.outcome }
+  const named = !!rec.profile && !!s && s.identityConfidence !== 'none'
+  const businessRelevance: ModeAAssessment['businessRelevance'] = named
+    ? { level: rec.page?.selfHosted ? 'weak' : 'strong', why: rec.page?.selfHosted ? 'A named company, but it self-hosts; a maintainer fix is the likely path.' : 'A named company depends on the failing extraction in its own product.' }
+    : { level: 'none', why: rec.profile ? "The author's public profile names no company." : 'No company association was checked or found.' }
+  const cat = s?.category
+  const buyingIntent: ModeAAssessment['buyingIntent'] =
+    cat === 'A_explicit_switching_intent'
+      ? { level: 'explicit', evidence: [rec.issue.url], note: 'The author says they are looking for an alternative or switching.' }
+      : cat === 'B_active_technical_pain' || cat === 'C_commercial_friction'
+        ? { level: 'indirect', evidence: [rec.issue.url], note: 'Reported pain or cost friction. Not the same as wanting to switch.' }
+        : { level: 'none', evidence: [], note: 'No statement of demand in the report.' }
+  return { technicalProof, businessRelevance, buyingIntent }
 }
 
 export interface ModeARun {
@@ -369,6 +401,7 @@ export function qualify(rec: CompetitorOpportunity, now: Date): void {
   const hard = reasons.some((x) => /closed|fix is already|No activity|not a sales lead|does not describe|not checked/.test(x))
   rec.outreachAllowed = reasons.length === 0
   rec.decision = rec.outreachAllowed ? 'QUALIFIED' : hard ? 'REJECTED' : 'REVIEW_ONLY'
+  rec.assessment = assessModeA(rec)
 }
 
 // ---------- Multi-competitor screening (Phase 2B) ----------

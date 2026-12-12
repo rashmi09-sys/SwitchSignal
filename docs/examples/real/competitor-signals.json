@@ -60,7 +60,24 @@
           "Author's company not checked: the issue was already ruled out.",
           "Re-test not run: the issue was already ruled out."
         ],
-        "outreachAllowed": false
+        "outreachAllowed": false,
+        "assessment": {
+          "technicalProof": {
+            "status": "NOT_RUN",
+            "summary": "Re-test not run."
+          },
+          "businessRelevance": {
+            "level": "none",
+            "why": "No company association was checked or found."
+          },
+          "buyingIntent": {
+            "level": "indirect",
+            "evidence": [
+              "https://github.com/firecrawl/firecrawl/issues/6199"
+            ],
+            "note": "Reported pain or cost friction. Not the same as wanting to switch."
+          }
+        }
       },
       {
         "issue": {
@@ -100,7 +117,22 @@
           "Author's company not checked: the issue was already ruled out.",
           "No public page in the report that Olostep could re-test."
         ],
-        "outreachAllowed": false
+        "outreachAllowed": false,
+        "assessment": {
+          "technicalProof": {
+            "status": "NOT_TESTABLE",
+            "summary": "The report names no public page that could be re-tested."
+          },
+          "businessRelevance": {
+            "level": "none",
+            "why": "No company association was checked or found."
+          },
+          "buyingIntent": {
+            "level": "none",
+            "evidence": [],
+            "note": "No statement of demand in the report."
+          }
+        }
       },
       {
         "issue": {
@@ -140,7 +172,24 @@
           "Author's company not checked: the issue was already ruled out.",
           "No public page in the report that Olostep could re-test."
         ],
-        "outreachAllowed": false
+        "outreachAllowed": false,
+        "assessment": {
+          "technicalProof": {
+            "status": "NOT_TESTABLE",
+            "summary": "The report names no public page that could be re-tested."
+          },
+          "businessRelevance": {
+            "level": "none",
+            "why": "No company association was checked or found."
+          },
+          "buyingIntent": {
+            "level": "indirect",
+            "evidence": [
+              "https://github.com/firecrawl/firecrawl/issues/5468"
+            ],
+            "note": "Reported pain or cost friction. Not the same as wanting to switch."
+          }
+        }
       },
       {
         "issue": {
@@ -177,7 +226,24 @@
           "The author's public profile names no company, so this is not a sales lead.",
           "Re-test not run: the issue was already ruled out."
         ],
-        "outreachAllowed": false
+        "outreachAllowed": false,
+        "assessment": {
+          "technicalProof": {
+            "status": "NOT_RUN",
+            "summary": "Re-test not run."
+          },
+          "businessRelevance": {
+            "level": "none",
+            "why": "The author's public profile names no company."
+          },
+          "buyingIntent": {
+            "level": "indirect",
+            "evidence": [
+              "https://github.com/firecrawl/firecrawl/issues/3552"
+            ],
+            "note": "Reported pain or cost friction. Not the same as wanting to switch."
+          }
+        }
       },
       {
         "issue": {
@@ -218,7 +284,24 @@
           "Author's company not checked: the issue was already ruled out.",
           "Re-test not run: the issue was already ruled out."
         ],
-        "outreachAllowed": false
+        "outreachAllowed": false,
+        "assessment": {
+          "technicalProof": {
+            "status": "NOT_RUN",
+            "summary": "Re-test not run."
+          },
+          "businessRelevance": {
+            "level": "none",
+            "why": "No company association was checked or found."
+          },
+          "buyingIntent": {
+            "level": "indirect",
+            "evidence": [
+              "https://github.com/firecrawl/firecrawl/issues/5963"
+            ],
+            "note": "Reported pain or cost friction. Not the same as wanting to switch."
+          }
+        }
       },
       {
         "issue": {
@@ -256,7 +339,24 @@
           "The author's public profile names no company, so this is not a sales lead.",
           "Re-test not run: the issue was already ruled out."
         ],
-        "outreachAllowed": false
+        "outreachAllowed": false,
+        "assessment": {
+          "technicalProof": {
+            "status": "NOT_RUN",
+            "summary": "Re-test not run."
+          },
+          "businessRelevance": {
+            "level": "none",
+            "why": "The author's public profile names no company."
+          },
+          "buyingIntent": {
+            "level": "indirect",
+            "evidence": [
+              "https://github.com/firecrawl/firecrawl/issues/4348"
+            ],
+            "note": "Reported pain or cost friction. Not the same as wanting to switch."
+          }
+        }
       },
       {
         "issue": {
@@ -293,7 +393,22 @@
           "Author's company not checked: the issue was already ruled out.",
           "No public page in the report that Olostep could re-test."
         ],
-        "outreachAllowed": false
+        "outreachAllowed": false,
+        "assessment": {
+          "technicalProof": {
+            "status": "NOT_TESTABLE",
+            "summary": "The report names no public page that could be re-tested."
+          },
+          "businessRelevance": {
+            "level": "none",
+            "why": "No company association was checked or found."
+          },
+          "buyingIntent": {
+            "level": "none",
+            "evidence": [],
+            "note": "No statement of demand in the report."
+          }
+        }
       },
       {
         "issue": {
@@ -334,7 +449,24 @@
           "Author's company not checked: the issue was already ruled out.",
           "No public page in the report that Olostep could re-test."
         ],
-        "outreachAllowed": false
+        "outreachAllowed": false,
+        "assessment": {
+          "technicalProof": {
+            "status": "NOT_TESTABLE",
+            "summary": "The report names no public page that could be re-tested."
+          },
+          "businessRelevance": {
+            "level": "none",
+            "why": "No company association was checked or found."
+          },
+          "buyingIntent": {
+            "level": "indirect",
+            "evidence": [
+              "https://github.com/firecrawl/firecrawl-mcp-server/issues/679"
+            ],
+            "note": "Reported pain or cost friction. Not the same as wanting to switch."
+          }
+        }
       },
       {
         "issue": {
@@ -371,7 +503,22 @@
           "Author's company not checked: the issue was already ruled out.",
           "No public page in the report that Olostep could re-test."
         ],
-        "outreachAllowed": false
+        "outreachAllowed": false,
+        "assessment": {
+          "technicalProof": {
+            "status": "NOT_TESTABLE",
+            "summary": "The report names no public page that could be re-tested."
+          },
+          "businessRelevance": {
+            "level": "none",
+            "why": "No company association was checked or found."
+          },
+          "buyingIntent": {
+            "level": "none",
+            "evidence": [],
+            "note": "No statement of demand in the report."
+          }
+        }
       },
       {
         "issue": {
@@ -412,7 +559,24 @@
           "Author's company not checked: the issue was already ruled out.",
           "Re-test not run: the issue was already ruled out."
         ],
-        "outreachAllowed": false
+        "outreachAllowed": false,
+        "assessment": {
+          "technicalProof": {
+            "status": "NOT_RUN",
+            "summary": "Re-test not run."
+          },
+          "businessRelevance": {
+            "level": "none",
+            "why": "No company association was checked or found."
+          },
+          "buyingIntent": {
+            "level": "indirect",
+            "evidence": [
+              "https://github.com/unclecode/crawl4ai/issues/2509"
+            ],
+            "note": "Reported pain or cost friction. Not the same as wanting to switch."
+          }
+        }
       },
       {
         "issue": {
@@ -450,7 +614,24 @@
           "The author's public profile names no company, so this is not a sales lead.",
           "Re-test not run: the issue was already ruled out."
         ],
-        "outreachAllowed": false
+        "outreachAllowed": false,
+        "assessment": {
+          "technicalProof": {
+            "status": "NOT_RUN",
+            "summary": "Re-test not run."
+          },
+          "businessRelevance": {
+            "level": "none",
+            "why": "The author's public profile names no company."
+          },
+          "buyingIntent": {
+            "level": "indirect",
+            "evidence": [
+              "https://github.com/unclecode/crawl4ai/issues/2628"
+            ],
+            "note": "Reported pain or cost friction. Not the same as wanting to switch."
+          }
+        }
       },
       {
         "issue": {
@@ -487,7 +668,24 @@
           "The author's public profile names no company, so this is not a sales lead.",
           "Re-test not run: the issue was already ruled out."
         ],
-        "outreachAllowed": false
+        "outreachAllowed": false,
+        "assessment": {
+          "technicalProof": {
+            "status": "NOT_RUN",
+            "summary": "Re-test not run."
+          },
+          "businessRelevance": {
+            "level": "none",
+            "why": "The author's public profile names no company."
+          },
+          "buyingIntent": {
+            "level": "indirect",
+            "evidence": [
+              "https://github.com/unclecode/crawl4ai/issues/2639"
+            ],
+            "note": "Reported pain or cost friction. Not the same as wanting to switch."
+          }
+        }
       },
       {
         "issue": {
@@ -524,7 +722,24 @@
           "Author's company not checked: the issue was already ruled out.",
           "No public page in the report that Olostep could re-test."
         ],
-        "outreachAllowed": false
+        "outreachAllowed": false,
+        "assessment": {
+          "technicalProof": {
+            "status": "NOT_TESTABLE",
+            "summary": "The report names no public page that could be re-tested."
+          },
+          "businessRelevance": {
+            "level": "none",
+            "why": "No company association was checked or found."
+          },
+          "buyingIntent": {
+            "level": "indirect",
+            "evidence": [
+              "https://github.com/unclecode/crawl4ai/issues/2681"
+            ],
+            "note": "Reported pain or cost friction. Not the same as wanting to switch."
+          }
+        }
       },
       {
         "issue": {
@@ -561,7 +776,24 @@
           "Author's company not checked: the issue was already ruled out.",
           "No public page in the report that Olostep could re-test."
         ],
-        "outreachAllowed": false
+        "outreachAllowed": false,
+        "assessment": {
+          "technicalProof": {
+            "status": "NOT_TESTABLE",
+            "summary": "The report names no public page that could be re-tested."
+          },
+          "businessRelevance": {
+            "level": "none",
+            "why": "No company association was checked or found."
+          },
+          "buyingIntent": {
+            "level": "indirect",
+            "evidence": [
+              "https://github.com/unclecode/crawl4ai/issues/1455"
+            ],
+            "note": "Reported pain or cost friction. Not the same as wanting to switch."
+          }
+        }
       },
       {
         "issue": {
@@ -601,7 +833,22 @@
           "Author's company not checked: the issue was already ruled out.",
           "No public page in the report that Olostep could re-test."
         ],
-        "outreachAllowed": false
+        "outreachAllowed": false,
+        "assessment": {
+          "technicalProof": {
+            "status": "NOT_TESTABLE",
+            "summary": "The report names no public page that could be re-tested."
+          },
+          "businessRelevance": {
+            "level": "none",
+            "why": "No company association was checked or found."
+          },
+          "buyingIntent": {
+            "level": "none",
+            "evidence": [],
+            "note": "No statement of demand in the report."
+          }
+        }
       },
       {
         "issue": {
@@ -638,7 +885,24 @@
           "Author's company not checked: the issue was already ruled out.",
           "No public page in the report that Olostep could re-test."
         ],
-        "outreachAllowed": false
+        "outreachAllowed": false,
+        "assessment": {
+          "technicalProof": {
+            "status": "NOT_TESTABLE",
+            "summary": "The report names no public page that could be re-tested."
+          },
+          "businessRelevance": {
+            "level": "none",
+            "why": "No company association was checked or found."
+          },
+          "buyingIntent": {
+            "level": "indirect",
+            "evidence": [
+              "https://github.com/tavily-ai/tavily-mcp/issues/248"
+            ],
+            "note": "Reported pain or cost friction. Not the same as wanting to switch."
+          }
+        }
       },
       {
         "issue": {
@@ -675,7 +939,22 @@
           "Author's company not checked: the issue was already ruled out.",
           "No public page in the report that Olostep could re-test."
         ],
-        "outreachAllowed": false
+        "outreachAllowed": false,
+        "assessment": {
+          "technicalProof": {
+            "status": "NOT_TESTABLE",
+            "summary": "The report names no public page that could be re-tested."
+          },
+          "businessRelevance": {
+            "level": "none",
+            "why": "No company association was checked or found."
+          },
+          "buyingIntent": {
+            "level": "none",
+            "evidence": [],
+            "note": "No statement of demand in the report."
+          }
+        }
       },
       {
         "issue": {
@@ -712,7 +991,22 @@
           "Author's company not checked: the issue was already ruled out.",
           "No public page in the report that Olostep could re-test."
         ],
-        "outreachAllowed": false
+        "outreachAllowed": false,
+        "assessment": {
+          "technicalProof": {
+            "status": "NOT_TESTABLE",
+            "summary": "The report names no public page that could be re-tested."
+          },
+          "businessRelevance": {
+            "level": "none",
+            "why": "No company association was checked or found."
+          },
+          "buyingIntent": {
+            "level": "none",
+            "evidence": [],
+            "note": "No statement of demand in the report."
+          }
+        }
       },
       {
         "issue": {
@@ -749,7 +1043,24 @@
           "Author's company not checked: the issue was already ruled out.",
           "No public page in the report that Olostep could re-test."
         ],
-        "outreachAllowed": false
+        "outreachAllowed": false,
+        "assessment": {
+          "technicalProof": {
+            "status": "NOT_TESTABLE",
+            "summary": "The report names no public page that could be re-tested."
+          },
+          "businessRelevance": {
+            "level": "none",
+            "why": "No company association was checked or found."
+          },
+          "buyingIntent": {
+            "level": "indirect",
+            "evidence": [
+              "https://github.com/exa-labs/exa-py/issues/281"
+            ],
+            "note": "Reported pain or cost friction. Not the same as wanting to switch."
+          }
+        }
       },
       {
         "issue": {
@@ -789,7 +1100,24 @@
           "Author's company not checked: the issue was already ruled out.",
           "No public page in the report that Olostep could re-test."
         ],
-        "outreachAllowed": false
+        "outreachAllowed": false,
+        "assessment": {
+          "technicalProof": {
+            "status": "NOT_TESTABLE",
+            "summary": "The report names no public page that could be re-tested."
+          },
+          "businessRelevance": {
+            "level": "none",
+            "why": "No company association was checked or found."
+          },
+          "buyingIntent": {
+            "level": "indirect",
+            "evidence": [
+              "https://github.com/exa-labs/exa-mcp-server/issues/483"
+            ],
+            "note": "Reported pain or cost friction. Not the same as wanting to switch."
+          }
+        }
       },
       {
         "issue": {
@@ -826,7 +1154,24 @@
           "Author's company not checked: the issue was already ruled out.",
           "No public page in the report that Olostep could re-test."
         ],
-        "outreachAllowed": false
+        "outreachAllowed": false,
+        "assessment": {
+          "technicalProof": {
+            "status": "NOT_TESTABLE",
+            "summary": "The report names no public page that could be re-tested."
+          },
+          "businessRelevance": {
+            "level": "none",
+            "why": "No company association was checked or found."
+          },
+          "buyingIntent": {
+            "level": "indirect",
+            "evidence": [
+              "https://github.com/exa-labs/exa-mcp-server/issues/475"
+            ],
+            "note": "Reported pain or cost friction. Not the same as wanting to switch."
+          }
+        }
       },
       {
         "issue": {
@@ -863,7 +1208,22 @@
           "Author's company not checked: the issue was already ruled out.",
           "No public page in the report that Olostep could re-test."
         ],
-        "outreachAllowed": false
+        "outreachAllowed": false,
+        "assessment": {
+          "technicalProof": {
+            "status": "NOT_TESTABLE",
+            "summary": "The report names no public page that could be re-tested."
+          },
+          "businessRelevance": {
+            "level": "none",
+            "why": "No company association was checked or found."
+          },
+          "buyingIntent": {
+            "level": "none",
+            "evidence": [],
+            "note": "No statement of demand in the report."
+          }
+        }
       },
       {
         "issue": {
@@ -900,7 +1260,24 @@
           "Author's company not checked: the issue was already ruled out.",
           "No public page in the report that Olostep could re-test."
         ],
-        "outreachAllowed": false
+        "outreachAllowed": false,
+        "assessment": {
+          "technicalProof": {
+            "status": "NOT_TESTABLE",
+            "summary": "The report names no public page that could be re-tested."
+          },
+          "businessRelevance": {
+            "level": "none",
+            "why": "No company association was checked or found."
+          },
+          "buyingIntent": {
+            "level": "indirect",
+            "evidence": [
+              "https://github.com/jina-ai/reader/issues/1255"
+            ],
+            "note": "Reported pain or cost friction. Not the same as wanting to switch."
+          }
+        }
       },
       {
         "issue": {
@@ -937,7 +1314,24 @@
           "The author's public profile names no company, so this is not a sales lead.",
           "Re-test not run: the issue was already ruled out."
         ],
-        "outreachAllowed": false
+        "outreachAllowed": false,
+        "assessment": {
+          "technicalProof": {
+            "status": "NOT_RUN",
+            "summary": "Re-test not run."
+          },
+          "businessRelevance": {
+            "level": "none",
+            "why": "The author's public profile names no company."
+          },
+          "buyingIntent": {
+            "level": "indirect",
+            "evidence": [
+              "https://github.com/jina-ai/reader/issues/1273"
+            ],
+            "note": "Reported pain or cost friction. Not the same as wanting to switch."
+          }
+        }
       }
     ],
     "searches": [

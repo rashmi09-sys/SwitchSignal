@@ -6,7 +6,7 @@
     "id": "scrape_synthetic",
     "url_to_scrape": "https://pricepulse.test/",
     "result": {
-      "html_content": "<html><head><title>PricePulse | Competitor price monitoring for e-commerce</title><meta name=\"description\" content=\"Price intelligence for retailers and marketplaces.\"></head><body><nav><a href=\"https://pricepulse.test/products\">https://pricepulse.test/products</a></nav><h1>Know every competitor price change</h1></body></html>",
+      "html_content": "<html><head><title>PricePulse | Competitor price monitoring for e-commerce</title><meta name=\"description\" content=\"Price intelligence for retailers and marketplaces.\"></head><body><nav></nav><h1>Know every competitor price change</h1></body></html>",
       "markdown_content": null,
       "page_metadata": {
         "status_code": 200

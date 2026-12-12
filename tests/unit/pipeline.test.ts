@@ -12,13 +12,13 @@ import { importCsv, queueMetrics, rankedQueue, runQueue } from '../../src/lib/jo
 import { generateOutreach, validateDraft, factsFor, sentenceLibrary, subjectLibrary, PROOF_LINK } from '../../src/lib/outreach/generate.ts'
 import { approve, exportData, publicView, revoke } from '../../src/lib/proof/page.ts'
 import { outreachAllowed } from '../../src/lib/qualification/qualify.ts'
-import { SYNTHETIC } from '../helpers/sites.ts'
+import { SAMPLE_CATALOGS, SAMPLE_JOB_BOARDS, SYNTHETIC } from '../helpers/sites.ts'
 
 function deps(over: Partial<PipelineDeps> = {}, budget = { maxPerRun: 100, maxPerProspect: 20 }) {
   const store = new MemoryStore()
   const ledger = new CreditLedger(budget, (e) => store.appendCreditEvent(e))
   const client = new OlostepClient({ apiKey: 'replay', ledger, runId: 'run_t', fetcher: replayFetcher(SYNTHETIC), sleep: async () => {} })
-  return { client, store, llm: null, selection: { sampleJobBoards: [], sampleCatalogs: [] }, now: () => new Date('2026-12-12T07:00:00Z'), ...over } satisfies PipelineDeps
+  return { client, store, llm: null, selection: { sampleJobBoards: SAMPLE_JOB_BOARDS, sampleCatalogs: SAMPLE_CATALOGS }, now: () => new Date('2026-12-12T07:00:00Z'), ...over } satisfies PipelineDeps
 }
 
 async function run(url: string, d = deps()) {

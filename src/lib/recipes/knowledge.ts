@@ -26,6 +26,9 @@ export function canonicalUrl(u: string): string | null {
 }
 
 /** Pick up to five distinct same-site article pages, preferring deeper paths under the docs root. */
+/** Pages a customer-facing agent answers from: what is offered, where, when, and common questions. */
+export const BUSINESS_FACTS_PATH = /\/(services?|what-we-do|faqs?|frequently-asked|about(-us)?|contact(-us)?|service-areas?|areas?-we-serve|locations?|hours|pricing|rates|listings|buy|sell|rent|financing|how-it-works)(\/|$)/i
+
 export function selectArticleUrls(root: string, urls: string[], limit = MAX_PAGES): string[] {
   const rootCanon = canonicalUrl(root)
   const out: string[] = []
@@ -33,10 +36,11 @@ export function selectArticleUrls(root: string, urls: string[], limit = MAX_PAGE
   const scored = urls
     .map((u) => canonicalUrl(u))
     .filter((u): u is string => !!u && sameSite(u, root) && !SKIP_PATH.test(new URL(u).pathname) && !LOCALE_PATH.test(new URL(u).pathname))
-    .map((u) => ({ u, depth: new URL(u).pathname.split('/').filter(Boolean).length, underRoot: rootCanon ? u.startsWith(rootCanon) : false, docs: isDocs(u) }))
+    .map((u) => ({ u, depth: new URL(u).pathname.split('/').filter(Boolean).length, underRoot: rootCanon ? u.startsWith(rootCanon) : false, docs: isDocs(u), facts: BUSINESS_FACTS_PATH.test(new URL(u).pathname) }))
     .filter((x) => x.depth >= 1 || (x.docs && x.u !== rootCanon))
-    // Documentation first (a docs subdomain the homepage never linked to still counts), then pages under the root.
-    .sort((a, b) => Number(b.docs) - Number(a.docs) || Number(b.underRoot) - Number(a.underRoot) || a.depth - b.depth || a.u.localeCompare(b.u))
+    // Documentation first (a docs subdomain the homepage never linked to still counts), then business-facts pages
+    // (services, FAQ, service areas; what a customer's calling agent needs), then pages under the root.
+    .sort((a, b) => Number(b.docs) - Number(a.docs) || Number(b.facts) - Number(a.facts) || Number(b.underRoot) - Number(a.underRoot) || a.depth - b.depth || a.u.localeCompare(b.u))
   for (const { u } of scored) {
     if (seen.has(u)) continue
     seen.add(u)

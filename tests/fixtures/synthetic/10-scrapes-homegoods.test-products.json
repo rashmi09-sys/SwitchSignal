@@ -1,10 +1,10 @@
 {
   "label": "synthetic",
   "endpoint": "scrapes",
-  "url": "https://pricepulse.test/products",
+  "url": "https://homegoods.test/products",
   "response": {
     "id": "scrape_synthetic",
-    "url_to_scrape": "https://pricepulse.test/products",
+    "url_to_scrape": "https://homegoods.test/products",
     "result": {
       "html_content": "<html><body><ol>\n      <li><article class=\"product_pod\"><h3><a href=\"/p/lamp\" title=\"Brass Desk Lamp\">Brass Desk...</a></h3><div class=\"product_price\"><p class=\"price_color\">£1,299.00</p><p class=\"availability\">In stock</p></div></article></li>\n      <li><article class=\"product_pod\"><h3><a href=\"/p/chair\" title=\"Oak Reading Chair\">Oak Read...</a></h3><div class=\"product_price\"><p class=\"price_color\">Â£249.50</p><p class=\"availability\">In stock</p></div></article></li>\n      <li><article class=\"product_pod\"><h3><a href=\"/p/rug\" title=\"Wool Rug\">Wool Rug</a></h3><div class=\"product_price\"><p class=\"price_color\">£89.99</p><p class=\"availability\">Out of stock</p></div></article></li>\n      <li><article class=\"product_pod\"><h3><a href=\"/p/set\" title=\"Bundle Set\">Bundle Set</a></h3><div class=\"product_price\"><p class=\"price_color\">£10 – £20</p></div></article></li>\n    </ol></body></html>",
       "markdown_content": null,

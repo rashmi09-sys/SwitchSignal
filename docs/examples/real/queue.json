@@ -10,24 +10,24 @@
       "unique": 5,
       "duplicatesRemoved": 0,
       "researched": 5,
-      "proofAttempted": 3,
-      "proofVerified": 1,
+      "proofAttempted": 2,
+      "proofVerified": 0,
       "proofPartial": 2,
       "proofFailed": 0,
-      "skipped": 2,
-      "qualified": 1,
-      "outreachDrafts": 4,
+      "skipped": 3,
+      "qualified": 0,
+      "outreachDrafts": 0,
       "recipeCounts": {
-        "knowledge": 3,
+        "knowledge": 2,
         "jobs": 0,
         "pricing": 0
       },
       "credits": {
         "actual": 0,
-        "estimatedUnreported": 15,
+        "estimatedUnreported": 9,
         "unknownCalls": 0,
         "ambiguousCalls": 0,
-        "calls": 15,
+        "calls": 9,
         "cacheHits": 0,
         "complete": false
       },
@@ -37,7 +37,7 @@
     },
     "items": [
       {
-        "id": "o_3dc13cae161d4ee49a12",
+        "id": "o_8d001b71d7934e1b927b",
         "company": {
           "name": "Rezora IO",
           "domain": "rezora.io",
@@ -45,16 +45,16 @@
           "source": "yc-oss tag \"ai-assistant\" row 5",
           "rank": 4
         },
-        "state": "READY_FOR_REVIEW",
+        "state": "RECIPE_SELECTED",
         "score": {
-          "total": 8,
-          "eligible": true,
+          "total": 6,
+          "eligible": false,
           "dimensions": [
             {
               "id": "icp_relevance",
               "max": 3,
               "score": 1,
-              "why": "Selected knowledge because the site describes itself with \"Voice Agent\"."
+              "why": "It sells an AI agent (\"AI Voice Agent\") to real estate and home services businesses. Its agents need each customer's own facts (services, areas, hours, FAQs), so a customer's public website turned into source-linked knowledge is the sample that would matter. Waiting for: A public website of a real estate business. Provide one in SWITCHSIGNAL_CUSTOMER_SITES or approve finding one with an Olostep search."
             },
             {
               "id": "evidence_strength",
@@ -77,8 +77,8 @@
             {
               "id": "proof_quality",
               "max": 3,
-              "score": 2,
-              "why": "VERIFIED: 4 source-linked knowledge records from 4 pages"
+              "score": 0,
+              "why": "No proof run"
             },
             {
               "id": "company_association",
@@ -88,12 +88,20 @@
             }
           ]
         },
-        "rejection": null,
-        "proofPageToken": "Uk0PfZg9QJG7xh62OITxyhat0cu8mFbr",
-        "summary": "4 source-linked knowledge records from 4 pages"
+        "rejection": {
+          "reason": "needs_customer_sample",
+          "explanation": "The sample that would matter to this company needs a public website from one of its customers. None is configured, so no credits were spent on a weaker sample. A public website of a real estate business. Provide one in SWITCHSIGNAL_CUSTOMER_SITES or approve finding one with an Olostep search."
+        },
+        "proofPageToken": null,
+        "summary": "The sample that would matter to this company needs a public website from one of its customers. None is configured, so no credits were spent on a weaker sample. A public website of a real estate business. Provide one in SWITCHSIGNAL_CUSTOMER_SITES or approve finding one with an Olostep search.",
+        "assessment": {
+          "technicalProof": "NOT_RUN",
+          "businessRelevance": "strong",
+          "buyingIntent": "none"
+        }
       },
       {
-        "id": "o_ab0eed77b0af4ae5ac96",
+        "id": "o_2fa6141d59c949f78bea",
         "company": {
           "name": "Sisyphus Labs",
           "domain": "sisyphuslabs.ai",
@@ -110,7 +118,7 @@
               "id": "icp_relevance",
               "max": 3,
               "score": 1,
-              "why": "Selected knowledge because the site describes itself with \"builds agents\"."
+              "why": "Source-linked knowledge from pages it knows well, so it can judge the quality directly. (moderate relevance: It builds AI agents or knowledge products (\"builds agents\") that need clean, source-linked web content. A structured, cited dataset is close to its input, but without a known customer use the value is general.)"
             },
             {
               "id": "evidence_strength",
@@ -149,10 +157,15 @@
           "explanation": "The sample would not show anything the company could use. Only 1 rows passed verification; a sample needs at least 3. No outreach."
         },
         "proofPageToken": null,
-        "summary": "The sample would not show anything the company could use. Only 1 rows passed verification; a sample needs at least 3. No outreach."
+        "summary": "The sample would not show anything the company could use. Only 1 rows passed verification; a sample needs at least 3. No outreach.",
+        "assessment": {
+          "technicalProof": "PARTIAL",
+          "businessRelevance": "moderate",
+          "buyingIntent": "none"
+        }
       },
       {
-        "id": "o_284eb4dd95ab45318f9f",
+        "id": "o_2e9ac9871e7c4281be0a",
         "company": {
           "name": "Luminary",
           "domain": "meetluminary.ai",
@@ -169,7 +182,7 @@
               "id": "icp_relevance",
               "max": 3,
               "score": 1,
-              "why": "Selected knowledge because the site describes itself with \"Coordinate agents\"."
+              "why": "Source-linked knowledge from pages it knows well, so it can judge the quality directly. (moderate relevance: It builds AI agents or knowledge products (\"Coordinate agents\") that need clean, source-linked web content. A structured, cited dataset is close to its input, but without a known customer use the value is general.)"
             },
             {
               "id": "evidence_strength",
@@ -208,10 +221,15 @@
           "explanation": "The sample would not show anything the company could use. Only 1 rows passed verification; a sample needs at least 3. No outreach."
         },
         "proofPageToken": null,
-        "summary": "The sample would not show anything the company could use. Only 1 rows passed verification; a sample needs at least 3. No outreach."
+        "summary": "The sample would not show anything the company could use. Only 1 rows passed verification; a sample needs at least 3. No outreach.",
+        "assessment": {
+          "technicalProof": "PARTIAL",
+          "businessRelevance": "moderate",
+          "buyingIntent": "none"
+        }
       },
       {
-        "id": "o_daa13c072dd946b4a4f0",
+        "id": "o_505e40524c514d49a751",
         "company": {
           "name": "Opsis",
           "domain": "opsis.app",
@@ -228,7 +246,7 @@
               "id": "icp_relevance",
               "max": 3,
               "score": 0,
-              "why": "Nothing on the homepage matches a supported use case (AI and knowledge products, recruiting, or e-commerce intelligence)."
+              "why": "Nothing on the homepage matches a use case where a web-data sample would matter to this company."
             },
             {
               "id": "evidence_strength",
@@ -267,10 +285,15 @@
           "explanation": "Nothing on the company's site matches a use case Olostep serves in this tool."
         },
         "proofPageToken": null,
-        "summary": "Nothing on the company's site matches a use case Olostep serves in this tool."
+        "summary": "Nothing on the company's site matches a use case Olostep serves in this tool.",
+        "assessment": {
+          "technicalProof": "NOT_RUN",
+          "businessRelevance": "none",
+          "buyingIntent": "none"
+        }
       },
       {
-        "id": "o_495965cac28a423ea5d1",
+        "id": "o_703ca40b75c04e668358",
         "company": {
           "name": "Vexo",
           "domain": "vexoai.com",
@@ -287,7 +310,7 @@
               "id": "icp_relevance",
               "max": 3,
               "score": 0,
-              "why": "Nothing on the homepage matches a supported use case (AI and knowledge products, recruiting, or e-commerce intelligence)."
+              "why": "Nothing on the homepage matches a use case where a web-data sample would matter to this company."
             },
             {
               "id": "evidence_strength",
@@ -326,7 +349,12 @@
           "explanation": "Nothing on the company's site matches a use case Olostep serves in this tool."
         },
         "proofPageToken": null,
-        "summary": "Nothing on the company's site matches a use case Olostep serves in this tool."
+        "summary": "Nothing on the company's site matches a use case Olostep serves in this tool.",
+        "assessment": {
+          "technicalProof": "NOT_RUN",
+          "businessRelevance": "none",
+          "buyingIntent": "none"
+        }
       }
     ]
   }

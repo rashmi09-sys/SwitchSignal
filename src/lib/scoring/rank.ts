@@ -46,9 +46,29 @@ function recency(s: Signal | null, now: Date): ScoreDimension {
   return { id: 'signal_recency', max: 2, score: days <= 30 ? 2 : days <= 120 ? 1 : 0, why: `Signal is ${Math.round(days)} days old` }
 }
 
-/** Eligible first, then by total. Ineligible opportunities can never rank above eligible ones. */
+const TECH: Record<string, number> = { VERIFIED: 3, PARTIAL: 2, INSUFFICIENT_EVIDENCE: 1, FAILED: 0, NOT_RUN: 0 }
+const REL: Record<string, number> = { strong: 3, moderate: 2, weak: 1, none: 0 }
+const INTENT: Record<string, number> = { explicit: 2, indirect: 1, none: 0 }
+
+/**
+ * Ordered by separate keys, never a blended number: eligible first, then business relevance, technical proof and
+ * buying intent, in that order. `score.total` only breaks exact ties and is for display.
+ * Records from before Phase 2C have no assessment and sort as if every dimension were unknown (0).
+ */
 export function rank(opps: Opportunity[]): Opportunity[] {
-  return [...opps].sort((a, b) => Number(b.score?.eligible ?? false) - Number(a.score?.eligible ?? false) || (b.score?.total ?? 0) - (a.score?.total ?? 0))
+  const key = (o: Opportunity) => [
+    Number(o.score?.eligible ?? false),
+    REL[o.assessment?.businessRelevance.level ?? 'none'] ?? 0,
+    TECH[o.assessment?.technicalProof.status ?? o.proof?.status ?? 'NOT_RUN'] ?? 0,
+    INTENT[o.assessment?.buyingIntent.level ?? 'none'] ?? 0,
+    o.score?.total ?? 0,
+  ]
+  return [...opps].sort((a, b) => {
+    const ka = key(a)
+    const kb = key(b)
+    for (let i = 0; i < ka.length; i++) if (kb[i]! !== ka[i]!) return kb[i]! - ka[i]!
+    return 0
+  })
 }
 
 export function explain(o: Opportunity): OpportunityExplanation {
@@ -59,7 +79,9 @@ export function explain(o: Opportunity): OpportunityExplanation {
     whyThisProblem: o.selection?.rationale ?? 'No supported use case identified',
     whyNow: o.signals.length ? `Public signal dated ${o.signals[0]!.publishedAt ?? 'unknown'}` : 'No time-sensitive signal. This is a product-fit opportunity, not evidence of buying intent.',
     whatWeProved: o.proof?.status === 'VERIFIED' ? `${o.proof.summary}. Example: ${sample ? JSON.stringify(Object.fromEntries(Object.entries(sample).slice(0, 3))) : 'n/a'}` : (o.proof?.summary ?? 'Nothing yet'),
-    whatIsUncertain: 'Whether the company needs this data now, who owns the decision, and whether they already have a provider.',
+    whatIsUncertain: o.assessment
+      ? `Business relevance: ${o.assessment.businessRelevance.level}. Buying intent: ${o.assessment.buyingIntent.level} (${o.assessment.buyingIntent.note}) Who owns the decision and whether they already have a provider are unknown.`
+      : 'Whether the company needs this data now, who owns the decision, and whether they already have a provider.',
     nextStep: gate.allowed ? 'Review the proof page and drafts, then decide whether to send.' : `Do not reach out. ${o.rejection?.explanation ?? gate.reason}`,
   }
 }

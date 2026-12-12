@@ -24,7 +24,21 @@ Extraction and verification are plain code, not an LLM. Olostep fetches the page
 
 `node src/cli.ts competitors github firecrawl/firecrawl --query "scrape empty" --max 4`
 
-Olostep reads GitHub's issue search page, each issue, and the author's public profile, then re-runs the reported public page through Olostep. Every issue gets an observation, an interpretation and an action, and a decision with all its reasons. A lead qualifies only if the issue is open, recently active, has no fix in progress, the author's profile names a company, and the Olostep re-test worked. Across 7 competitor repositories (Firecrawl, Crawl4AI, Crawlee, Tavily, Exa, Jina Reader), 161 issues were screened and 24 examined in full; **none qualified**, and every record says why (see `docs/STATUS.md`). The real Mode B run on five YC companies produced one verified opportunity (Rezora IO) with grounded drafts.
+Olostep reads GitHub's issue search page, each issue, and the author's public profile, then re-runs the reported public page through Olostep. Every issue gets an observation, an interpretation and an action, and a decision with all its reasons. A lead qualifies only if the issue is open, recently active, has no fix in progress, the author's profile names a company, and the Olostep re-test worked. Across 7 competitor repositories (Firecrawl, Crawl4AI, Crawlee, Tavily, Exa, Jina Reader), 161 issues were screened and 24 examined in full; **none qualified**, and every record says why (see `docs/STATUS.md`). On five real YC companies, Mode B's one technically verified proof (Rezora IO's own docs) was later judged commercially weak (see below).
+
+## Three questions, never one score
+
+Before any proof runs, SwitchSignal decides what would matter to the company (`src/lib/research/relevance.ts`). Each opportunity then carries three separate answers:
+
+1. **Technical proof**: did extraction work?
+2. **Business relevance**: why would this company care?
+3. **Buying intent**: is there public evidence of demand? Product fit alone counts as none.
+
+Outreach needs a verified proof **and** strong or moderate relevance. Example from a real run: Rezora IO sells AI calling agents to real-estate and home-services businesses. A clean copy of its own docs verified technically but is commercially weak. The sample that would matter is one of *its customers'* websites turned into knowledge its calling agent can answer from. Without such a site configured, the run stops before spending:
+
+```bash
+node src/cli.ts prospect https://rezora.io --customer-site "real estate=https://<a public brokerage site>"
+```
 
 ## The three proof recipes
 
@@ -42,7 +56,7 @@ Needs Node 22.18 or later (TypeScript runs natively, no build step).
 
 ```sh
 npm install
-npm test                 # 102 tests: 81 new + the starter's 21
+npm test                 # 110 tests: 89 new + the starter's 21
 npm run typecheck
 
 # Offline demo on synthetic .test sites. Spends nothing.
@@ -74,6 +88,8 @@ node src/cli.ts proof export <token> --format csv --out sample.csv
 - A chargeable POST that times out or returns 5xx is **never retried**, because it may already have run. GETs, 429s and Olostep's documented `scrape_poll_timeout` are retried with backoff, at most twice.
 - Identical requests are served from a local cache (`.cache/`, 24 hours by default).
 - Replay runs store data in a separate `data-replay/` folder, so synthetic numbers never mix with real ones.
+- Batches are recorded before they are submitted (`src/lib/olostep/batches.ts`). The same URL set returns the existing batch; URLs in an unfinished batch, or one whose submission lost its connection, cannot be submitted again until a person checks Developer > Logs and runs `batch resolve`. Olostep bills batches on completion, so an unchanged balance proves nothing.
+- No credits are spent on a weak proof when a relevant one needs input (`needs_customer_sample`).
 
 Worst case per prospect is about 7 credits: 1 homepage scrape, plus 1 map and 5 page scrapes for the knowledge recipe. That's an estimate until live runs report actual costs.
 
@@ -116,4 +132,4 @@ docs/                     Status, API contract, original starter README
 
 ## Status
 
-See [docs/STATUS.md](docs/STATUS.md) for what is live-verified, what is offline-tested and what is still to build. In short: all three recipes and Mode A have run on real pages captured through Olostep's connected tool, but our REST client has not yet made a live call, and the YC directory is replaced by the yc-oss export.
+See [docs/STATUS.md](docs/STATUS.md) for what is live-verified, what is offline-tested and what is still to build. In short: all three recipes and Mode A have run on real pages captured through Olostep's connected tool, but our REST client has not yet made a live call, and the YC directory is replaced by the yc-oss export. To make that first live call on a Mac, follow [docs/LOCAL_SETUP_MAC.md](docs/LOCAL_SETUP_MAC.md).

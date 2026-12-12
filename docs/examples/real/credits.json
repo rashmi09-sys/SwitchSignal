@@ -9,10 +9,17 @@
     "budget": 100,
     "dashboard": {
       "before": 4961,
-      "after": 4879,
-      "checkedAt": "2026-12-12T15:05:00Z"
+      "after": 4875,
+      "checkedAt": "2026-12-12T15:30:00Z",
+      "source": "Olostep dashboard balance plus Developer > Logs (olostep.com/dashboard/logs)"
     },
     "requests": [
+      {
+        "what": "Discovery batch batch_10qt0zwmybej (12 search pages). The connection dropped before its id came back, and it was wrongly recorded as not run. Developer > Logs shows it ran at 20:09 IST; its 12 pages were then submitted again as batch_5cw7rwazb46g.",
+        "requests": 12,
+        "estimated": 12,
+        "duplicate": true
+      },
       {
         "what": "Mode A issue searches, 12 pages across 7 repos (batch_5cw7rwazb46g)",
         "requests": 12,
@@ -54,7 +61,7 @@
         "estimated": 5
       },
       {
-        "what": "Mode A round 2 searches, 4 pages (batch_nmnhhg74o6sv)",
+        "what": "Mode A round 2 searches, 4 pages (batch_nmnhhg74o6sv). Still running at the end of Phase 2B; completed and billed afterwards. Results retrieved in Phase 2C: one new candidate (firecrawl #4712), not fetched.",
         "requests": 4,
         "estimated": 4
       },
@@ -69,23 +76,23 @@
         "estimated": 1
       }
     ],
-    "notRun": [
-      {
-        "what": "First discovery batch: the connection dropped before a batch id came back. Dashboard unchanged afterwards; it did not run."
-      },
-      {
-        "what": "batch_nmnhhg74o6sv (4 round-2 searches): still in progress at the end of the phase, never retrieved. It may bill when it completes."
-      }
-    ],
+    "notRun": [],
     "totals": {
-      "requests": 70,
-      "estimated": 70,
-      "actual": 82,
-      "unexplained": 12,
-      "explanation": "82 per the dashboard (4,961 -> 4,879). 70 are itemized above. The other 12 are not explained by completed requests; candidates are the pending round-2 batch and render-wait pages costing more than 1 credit. Not confirmed."
+      "requests": 86,
+      "estimated": 86,
+      "actual": 86,
+      "unexplained": 0,
+      "duplicateCredits": 23,
+      "explanation": "86 per the dashboard (4,961 -> 4,875), all matched to requests in Developer > Logs. 23 of them paid for work done twice: 12 for the dropped discovery batch that had in fact run, and 11 for pages resubmitted from a batch that looked stuck."
     },
     "lessons": [
-      "Olostep bills a batch when it completes, not when it is created. An unchanged balance does not mean a slow batch will not run; wait for a terminal status before resubmitting."
-    ]
+      "Olostep bills a batch when it completes, not when it is created. An unchanged balance does not mean a batch did not run.",
+      "A dropped connection on a batch POST is an unknown outcome, not a failure. Check Developer > Logs before resubmitting.",
+      "Phase 2C: src/lib/olostep/batches.ts records every submission before the POST and refuses to resubmit URLs that belong to an unfinished or unknown batch. Both incidents are regression tests in tests/unit/batches.test.ts."
+    ],
+    "phase2c": {
+      "creditsSpent": 0,
+      "note": "No Olostep calls were made in Phase 2C. Batch status and reconciliation used the dashboard only."
+    }
   }
 }

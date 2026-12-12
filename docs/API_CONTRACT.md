@@ -19,6 +19,16 @@ All types live in `src/types/index.ts`. Request schemas, response views and mapp
 
 Opportunity states: `DISCOVERED → RESEARCHING → RECIPE_SELECTED → PROOF_RUNNING → VERIFIED → READY_FOR_REVIEW`, with exits to `PARTIAL`, `REJECTED`, `INSUFFICIENT_EVIDENCE` and `ERROR`. Illegal transitions throw (`src/lib/qualification/qualify.ts`).
 
+### Phase 2C additions (additive only; no existing field changed or removed)
+
+- `OpportunityView.assessment: OpportunityAssessment | null`: `technicalProof { status, summary }`, `businessRelevance { level, segment, servesVerticals, why, evidence, chosen, alternatives }`, `buyingIntent { level, evidence, note }`. Null for records created before Phase 2C.
+- `QueueView.items[].assessment?: { technicalProof, businessRelevance, buyingIntent } | null`: the three levels only, for list badges.
+- `CompetitorSignalView.assessment`: the Mode A version of the same three answers.
+- New rejection reasons: `needs_customer_sample` (the relevant proof needs a sample site; nothing was spent) and `weak_business_relevance` (the proof worked but is not something the company would care about).
+- `RECIPE_SELECTED` can now be the last state of a run when `needs_customer_sample` is set. Show `assessment.businessRelevance.chosen.needs` as the action to take.
+
+Show the three answers side by side. **Do not add them into one number**; there is deliberately no combined field. `score.total` remains for display and tie-breaking only; the queue order already reflects eligibility → relevance → technical proof → intent.
+
 The UI should show for each opportunity: why this company, why this problem, why now, what we proved, what is uncertain and the next step (`Opportunity.explanation`), plus every check and every dropped row with its reason.
 
 ## Example responses (generated, not hand-written)
@@ -30,7 +40,8 @@ The UI should show for each opportunity: why this company, why this problem, why
 | `docs/examples/real/dashboard.json` | `GET /api/dashboard` (`toDashboardView`) | Prospect outcomes, signal counts by competitor, rejection reasons, credits |
 | `docs/examples/real/queue.json` | `GET /api/queue` | Ranked Mode B queue with metrics |
 | `docs/examples/real/opportunities.json` | `GET /api/opportunities/:id` | Five real companies: timeline, proof, checks, dropped rows, executions, drafts, explanation |
-| `docs/examples/real/proof-page-draft.json` | internal proof view (`toProofDraftView`) | Rezora IO proof page before approval. Public route is 404 until approved |
+| `docs/examples/real/opportunity-weak-proof.json` | `GET /api/opportunities/:id` | Rezora IO with the weak own-docs proof forced: technical VERIFIED, relevance weak, no outreach |
+| (proof page draft) | internal proof view (`toProofDraftView`) | No real prospect reaches a proof page since Phase 2C. The shape is covered by `tests/unit/contracts.test.ts` on the synthetic path |
 | `docs/examples/real/competitor-signals.json` | `GET /api/competitors/runs/:id` | All 161 issues with screening reasons, 24 full examinations |
 | `docs/examples/real/credits.json` | `GET /api/credits` | Dashboard-confirmed spend with itemized requests |
 | `docs/examples/synthetic/*.json` | same shapes | Invented `.test` sites, including a verified jobs and pricing path |

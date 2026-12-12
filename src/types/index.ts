@@ -36,6 +36,8 @@ export type RejectionReason =
   | 'no_measurable_value'
   | 'test_fixture_not_a_prospect'
   | 'invalid_url'
+  | 'needs_customer_sample'
+  | 'weak_business_relevance'
 
 export interface Rejection {
   reason: RejectionReason
@@ -146,6 +148,44 @@ export interface RecipeSelection {
   rationale: string
   method: 'deterministic' | 'llm'
   scores: Record<RecipeId, number>
+}
+
+// ---------- Assessment: three separate questions, never one score ----------
+
+export type RelevanceLevel = 'strong' | 'moderate' | 'weak' | 'none'
+export type IntentLevel = 'explicit' | 'indirect' | 'none'
+
+/** Who the prospect is commercially, read from its own site. */
+export type Segment = 'vertical_ai_agent' | 'agent_or_knowledge_platform' | 'recruiting_platform' | 'ecommerce_intelligence' | 'unsupported'
+
+/** One way to prove value, and how much it would matter to this prospect. */
+export interface ProofPlan {
+  recipe: RecipeId
+  /** Whose pages the sample is built from. */
+  target: 'customer_site' | 'own_docs' | 'own_site' | 'employer_boards' | 'own_board' | 'competitor_catalogs' | 'own_catalog'
+  targets: string[]
+  relevance: RelevanceLevel
+  rationale: string
+  /** Set when the plan cannot run yet, e.g. no sample customer site for this vertical. */
+  needs: string | null
+}
+
+export interface OpportunityAssessment {
+  /** 1. Did extraction work? Set only after a proof runs. */
+  technicalProof: { status: ProofStatus | 'NOT_RUN'; summary: string }
+  /** 2. Why would this company care about the sample? */
+  businessRelevance: {
+    level: RelevanceLevel
+    segment: Segment
+    servesVerticals: string[]
+    why: string
+    /** Phrases copied from the prospect's site. */
+    evidence: string[]
+    chosen: ProofPlan | null
+    alternatives: ProofPlan[]
+  }
+  /** 3. Is there evidence of actual demand? Product fit alone is 'none'. */
+  buyingIntent: { level: IntentLevel; evidence: string[]; note: string }
 }
 
 // ---------- Proof ----------
@@ -262,6 +302,8 @@ export interface Opportunity {
   score: { total: number; dimensions: ScoreDimension[]; eligible: boolean } | null
   explanation: OpportunityExplanation | null
   proofPageToken: string | null
+  /** Technical proof, business relevance and buying intent, kept apart. Added in Phase 2C; optional for older records. */
+  assessment?: OpportunityAssessment | null
 }
 
 // ---------- Signals (Mode A) ----------

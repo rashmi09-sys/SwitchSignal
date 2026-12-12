@@ -1,4 +1,4 @@
-# Status (updated 2026-12-12, ~20:40 IST, Phase 2B)
+# Status (updated 2026-12-12, Phase 2C)
 
 Labels: **Live-captured** (real page fetched through the Olostep connected tool, saved, parsed by our code) · **Offline tested** · **Implemented, unverified** · **Partial** · **Blocked** · **Not started**
 
@@ -18,9 +18,50 @@ Important distinction: every live result below came through the **Olostep MCP co
 | REST client, credit reservation, budgets | Offline tested | Concurrency regression tests pass; no live REST call |
 | Outreach (constrained generation) | Offline tested | |
 | LLM providers | Implemented, unverified | No model credentials |
-| Batch orchestration | Partial | Client methods only |
+| Batch orchestration and duplicate guard | Offline tested | `src/lib/olostep/batches.ts`: every submission recorded before the POST; same URL set reuses the batch; URLs in an unfinished or unknown batch cannot be resubmitted. Both live incidents are regression tests. Not yet used by a live run |
+| Business relevance assessment | Offline tested on real captures | `src/lib/research/relevance.ts`; runs before recipe selection, costs nothing |
 | Supabase | Partial | Schema only |
 | Frontend | Not started | |
+
+## Phase 2C results (no credits spent)
+
+### Three separate questions, no combined score
+
+Every opportunity now carries an `assessment` with three independent answers:
+
+1. **Technical proof**: did extraction work? (`VERIFIED`, `PARTIAL`, `INSUFFICIENT_EVIDENCE`, `FAILED`, `NOT_RUN`)
+2. **Business relevance**: why would this company care? (`strong`, `moderate`, `weak`, `none`, with the segment, the verticals it serves, the reason, and the copied phrases it rests on)
+3. **Buying intent**: is there evidence of demand? (`explicit`, `indirect`, `none`; product fit alone is `none`)
+
+They are not added together. Outreach needs a VERIFIED proof **and** strong or moderate relevance. Ranking sorts by eligibility, then relevance, then technical proof, then intent; `score.total` only breaks exact ties.
+
+Relevance is decided **before** a proof runs, so credits go to the sample the company would care about:
+
+| Segment (from the prospect's own site) | Strong proof | Weak proof |
+|---|---|---|
+| Vertical AI agent (voice, calling, receptionist, support) serving named verticals | A **customer's** public site in that vertical turned into source-linked knowledge (services, FAQ, service areas first) | Its own docs |
+| Agent / knowledge / RAG platform | (moderate) source-linked knowledge from its own docs | |
+| Recruiting platform | Other employers' boards (configured) | Its own careers board |
+| E-commerce intelligence | Stores in its customers' market (configured) | Its own catalog |
+
+If the strong proof needs a sample site that is not configured, the run stops at `RECIPE_SELECTED` with reason `needs_customer_sample` and spends nothing. `--allow-weak-proof` runs the weaker one, which can be technically VERIFIED and still gets no outreach (`weak_business_relevance`).
+
+### Effect on the real Phase 2B captures (replayed)
+
+| Company | Technical | Relevance | Intent | Outcome now |
+|---|---|---|---|---|
+| Rezora IO | NOT_RUN | **strong**: AI voice agent for real estate and home services; needs a real-estate business site | none | Waits at RECIPE_SELECTED for a customer site. Forced own-docs proof: VERIFIED but weak, no outreach |
+| Sisyphus Labs | PARTIAL | moderate | none | PARTIAL, no outreach |
+| Luminary | PARTIAL | moderate | none | PARTIAL, no outreach |
+| Opsis, Vexo | NOT_RUN | none | none | REJECTED before any proof |
+
+Mode A, the 24 examined issues: technical NOT_TESTABLE 16, NOT_RUN 8; relevance none 24; intent indirect 17, none 7. Real pain is common; a named company behind it is not.
+
+### Batches and credits
+
+- Round-2 batch `batch_nmnhhg74o6sv` completed and billed 4. One new candidate (firecrawl #4712); not fetched.
+- Phase 2B is fully reconciled from Developer > Logs: **86 credits** (4,961 → 4,875), 0 unexplained. The "dropped" discovery batch `batch_10qt0zwmybej` had in fact run (12). 23 credits paid for duplicate work. Details in `docs/examples/credits-ledger.json`.
+- Duplicate submissions are now blocked in code (above). CLI: `batch list`, `batch status <id>`, `batch resolve`.
 
 ## Phase 2B results
 
@@ -32,7 +73,7 @@ Source: yc-oss `tags/ai-assistant.json` (172 companies, read in full). Rule: Act
 
 | Company | Outcome | Why |
 |---|---|---|
-| Rezora IO | **READY_FOR_REVIEW** | Knowledge proof VERIFIED: 4 records from docs.rezora.io (found by the site map; the homepage never linked it). 4 outreach drafts pass every grounding check |
+| Rezora IO | READY_FOR_REVIEW in 2B; **superseded in 2C** (see above) | Knowledge proof VERIFIED: 4 records from docs.rezora.io (found by the site map; the homepage never linked it). Technically sound, commercially weak: its own docs |
 | Sisyphus Labs | PARTIAL | Only a homepage (other pages are translations). 1 record; no outreach |
 | Luminary | PARTIAL | Only a homepage and a waitlist. 1 record; no outreach |
 | Opsis | REJECTED | Autocomplete app: no supported use case on its site |
@@ -72,7 +113,10 @@ Search: open Firecrawl issues matching "scrape empty", 21 results. Four examined
 ## Credits
 
 ### Phase 2B
-Dashboard: 4,961 → 4,879 = **82 credits** (budget 100). 70 are itemized in `docs/examples/credits-ledger.json`. 11 pages were paid twice: a batch looked stuck and unbilled, was partly resubmitted, then completed and billed. Lesson recorded: Olostep bills batches on completion. 12 credits are not explained by completed requests (a round-2 batch was still pending; render waits may cost more). Not confirmed.
+Dashboard: 4,961 → 4,875 = **86 credits** (budget 100), every credit matched to a request in Developer > Logs. 23 paid for duplicate work: 12 for a discovery batch recorded as not run after its connection dropped (it ran), 11 for pages resubmitted from a batch that looked stuck. Both cases are now blocked in code.
+
+### Phase 2C
+0 credits.
 
 ### Phase 2A
 
@@ -85,6 +129,6 @@ Two of this round's requests returned no usable data (api.github.com JSON, twice
 
 ## Next integration steps
 
-1. Allow `api.olostep.com` in the workspace network settings (or run locally) so the REST client makes its first live call.
-2. Capture one yc-oss tag file (`tags/ai.json`) to confirm record fields, then import 5 prospects and run a 5-company live queue.
-3. Mode A: widen the query (for example "blocked", "403", "cloudflare") and add a second competitor repo; expect few qualified leads.
+1. Run the REST client locally (`docs/LOCAL_SETUP_MAC.md`): `credits` first (free), then one prospect with a low limit. First live REST call.
+2. Choose one public real-estate business website for Rezora's customer-site proof (or approve an Olostep search to find one), then run `prospect https://rezora.io --customer-site "real estate=<url>"`. Estimate: 1 homepage + 1 map + up to 5 pages = 7 credits.
+3. Frontend on top of `docs/API_CONTRACT.md` (not started, as instructed).

@@ -1,0 +1,18 @@
+{
+  "label": "captured",
+  "endpoint": "scrapes",
+  "url": "https://ai-sdk.dev/docs/advanced/caching",
+  "provenance": "Captured live 2026-12-12 ~14:05 IST via the Olostep MCP scrape_website tool (markdown, first 6,000 characters returned). Sanitized: the shared navigation block, the article heading and its opening paragraphs, and the shared footer lines copied verbatim from the capture; code samples and the long site footer removed.",
+  "response": {
+    "id": null,
+    "url_to_scrape": "https://ai-sdk.dev/docs/advanced/caching",
+    "result": {
+      "html_content": null,
+      "markdown_content": "Search…`⌘K`Ask AIAsk AI [GitHub repository](https://github.com/vercel/ai)\n\nSearch…`⌘K`\n\n[Docs](/docs)\n\nv7Latest documentation\n\nAdvanced\n\n- [Overview](/docs/advanced)\n- [Prompt Engineering](/docs/advanced/prompt-engineering)\n- [Stopping Streams](/docs/advanced/stopping-streams)\n- [Backpressure](/docs/advanced/backpressure)\n- [Caching](/docs/advanced/caching)\n- [Multiple Streamables](/docs/advanced/multiple-streamables)\n- [Rate Limiting](/docs/advanced/rate-limiting)\n- [Rendering UI with Language Models](/docs/advanced/rendering-ui-with-language-models)\n- [Language Models as Routers](/docs/advanced/model-as-router)\n- [Multistep Interfaces](/docs/advanced/multistep-interfaces)\n- [Sequential Generations](/docs/advanced/sequential-generations)\n- [Vercel Deployment Guide](/docs/advanced/vercel-deployment-guide)\n- [Secure URL Fetching](/docs/advanced/secure-url-fetching)\n\n[Advanced](/docs/advanced)\n\nMenu\n\n# Caching\n\nCopy for LLMView MarkdownAsk AI about this page\n\nDepending on the type of application you're building, you may want to cache the responses you receive from your AI provider, at least temporarily.\n\n## [Using Language Model Middleware (Recommended)](#using-language-model-middleware-recommended)\n\nThe recommended approach to caching responses is using [language model middleware](/docs/ai-sdk-core/middleware) and the [`simulateReadableStream`](/docs/reference/ai-sdk-core/simulate-readable-stream) function.\n\nDeploy and Scale AI Apps with Vercel\n\nDeliver AI experiences globally with one push.\n",
+      "page_metadata": {
+        "status_code": 200
+      }
+    },
+    "credits_consumed": null
+  }
+}

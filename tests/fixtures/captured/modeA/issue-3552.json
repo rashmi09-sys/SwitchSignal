@@ -1,0 +1,18 @@
+{
+  "label": "captured",
+  "endpoint": "scrapes",
+  "url": "https://github.com/firecrawl/firecrawl/issues/3552",
+  "provenance": "Captured live 2026-12-12 ~14:10 IST via the Olostep MCP scrape_website tool (markdown). Sanitized: title, state, author line, opening date and the first part of the body kept verbatim; the long URL table and comments removed. Author handles, display names and location replaced with placeholders before committing.",
+  "response": {
+    "id": null,
+    "url_to_scrape": "https://github.com/firecrawl/firecrawl/issues/3552",
+    "result": {
+      "html_content": null,
+      "markdown_content": "\\[Bug\\] firecrawl agent fails with \"Refusal: Error: Agent reached max credits\" on every SPA careers URL, regardless of model or credit cap #3552\n================================================================================================================================================\n\nOpen\n\nOpen\n\nDescription\n-----------\n\n[author-3552](https://github.com/author-3552)\n\nopened [on May 18, 2026](https://github.com/firecrawl/firecrawl/issues/3552#issue-4466307107)\n\nIssue body actions\n\nDescribe the Bug\n----------------\n\n`firecrawl agent` (via firecrawl-cli v1.10.0) fails consistently with `Refusal: Error: Agent reached max credits` on every SPA-based careers page I've tested. Failure happens in ~60s regardless of model (`spark-1-mini` or `spark-1-pro`) or `--max-credits` value (35, 50, 60, 100).\n\nThe credit accounting appears to over-consume far faster than reasonable for a single SPA — 100 credits exhausted in 60 seconds with no extraction output written.\n\nTo Reproduce\n------------\n\nSingle-target reproduction (smallest case):\n\nfirecrawl agent \\\\\n  \"Extract open Account Executive Advertising Solutions Engineer roles. Return JSON.\" \\\\\n  --urls \"https://jobs.smartrecruiters.com/Magnite\" \\\\\n\n15/15 calls failed identically. ~900 credits consumed across the batch with zero output written.\n",
+      "page_metadata": {
+        "status_code": 200
+      }
+    },
+    "credits_consumed": null
+  }
+}

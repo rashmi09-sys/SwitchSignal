@@ -1,0 +1,18 @@
+{
+  "label": "captured",
+  "endpoint": "scrapes",
+  "url": "https://github.com/firecrawl/firecrawl/issues/5956",
+  "provenance": "Captured live 2026-12-12 ~14:10 IST via the Olostep MCP scrape_website tool (markdown). Sanitized: title, state, linked PR, author, date and the first body paragraphs kept verbatim. Author handles, display names and location replaced with placeholders before committing.",
+  "response": {
+    "id": null,
+    "url_to_scrape": "https://github.com/firecrawl/firecrawl/issues/5956",
+    "result": {
+      "html_content": null,
+      "markdown_content": "firecrawl-local: sites that content-negotiate on text/markdown return 404 (e.g. react.dev), with no retry or cloud fallback #5956\n=================================================================================================================================\n\nOpen\n\n[#5960](https://github.com/firecrawl/firecrawl/pull/5960)\n\nOpen\n\nDescription\n-----------\n\n[author-5956](https://github.com/author-5956)\n\nopened [on Nov 21, 2026](https://github.com/firecrawl/firecrawl/issues/5956#issue-6533132047)\n\nIssue body actions\n\n**Version:** firecrawl-local 0.1.1 (crates.io), `serve` mode, `FIRECRAWL_CLOUD=auto`\n\n**What happens**\n\n`POST /v2/scrape {\"url\":\"https://react.dev/\"}` returns `success: true` with the site's \"Not Found\" page (`metadata.statusCode: 404`, ~200 chars of markdown). The page is fine in a browser and through Firecrawl Cloud.\n\nActivity\n--------\n",
+      "page_metadata": {
+        "status_code": 200
+      }
+    },
+    "credits_consumed": null
+  }
+}

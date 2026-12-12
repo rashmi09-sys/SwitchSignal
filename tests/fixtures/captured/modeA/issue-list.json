@@ -1,0 +1,18 @@
+{
+  "label": "captured",
+  "endpoint": "scrapes",
+  "url": "https://github.com/firecrawl/firecrawl/issues?q=is%3Aissue%20state%3Aopen%20sort%3Aupdated-desc%20scrape%20empty",
+  "provenance": "Captured live 2026-12-12 ~14:10 IST via the Olostep MCP scrape_website tool (markdown). Sanitized: 5 of the 21 result entries kept verbatim. Author handles, display names and location replaced with placeholders before committing.",
+  "response": {
+    "id": null,
+    "url_to_scrape": "https://github.com/firecrawl/firecrawl/issues?q=is%3Aissue%20state%3Aopen%20sort%3Aupdated-desc%20scrape%20empty",
+    "result": {
+      "html_content": null,
+      "markdown_content": "Issues\n------\n\n*   [\n    \n    Open\n    \n    21 (21)](/firecrawl/firecrawl/issues?q=is%3Aissue+state%3Aopen+sort%3Aupdated-desc+scrape+empty)\n\n*   ### [\\[Bug\\] firecrawl agent fails with \"Refusal: Error: Agent reached max credits\" on every SPA careers URL, regardless of model or credit cap](https://github.com/firecrawl/firecrawl/issues/3552)\n    \n    firecrawl/firecrawl#3552 · Filter by author author-3552 opened on May 18, 2026 · Updated on Oct 10, 2026\n    \n*   ### [firecrawl-local: sites that content-negotiate on text/markdown return 404 (e.g. react.dev), with no retry or cloud fallback](https://github.com/firecrawl/firecrawl/issues/5956)\n    \n    firecrawl/firecrawl#5956 · Filter by author author-5956 opened on Nov 21, 2026 · Updated on Nov 21, 2026\n    \n*   ### [PDF tables: empty cells are dropped and values shift left under the wrong headers (firecrawl-local 0.1.1)](https://github.com/firecrawl/firecrawl/issues/5860)\n    \n    firecrawl/firecrawl#5860 · Filter by author author-5860 opened on Nov 19, 2026 · Updated on Nov 19, 2026\n    \n*   ### [Firecrawl JSON extraction returns unsupported release metadata alongside HTTP 404](https://github.com/firecrawl/firecrawl/issues/5717)\n    \n    firecrawl/firecrawl#5717 · Filter by author author-5717 opened on Nov 12, 2026 · Updated on Nov 12, 2026\n    \n*   ### [\\[Self-Host\\] Self-hosted Kubernetes: Search returns empty results with intermittent Google HTTP 429](https://github.com/firecrawl/firecrawl/issues/5472)\n    \n    self-host\n    \n    firecrawl/firecrawl#5472 · Filter by author gowtham418p-rgb opened on Oct 30, 2026 · Updated on Oct 30, 2026\n    ",
+      "page_metadata": {
+        "status_code": 200
+      }
+    },
+    "credits_consumed": null
+  }
+}

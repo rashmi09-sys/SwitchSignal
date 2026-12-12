@@ -1,0 +1,18 @@
+{
+  "label": "captured",
+  "endpoint": "scrapes",
+  "url": "https://ai-sdk.dev/docs/advanced/backpressure",
+  "provenance": "Captured live 2026-12-12 ~14:05 IST via the Olostep MCP scrape_website tool (markdown, first 6,000 characters returned). Sanitized: the shared navigation block, the article heading and its opening paragraphs, and the shared footer lines copied verbatim from the capture; code samples and the long site footer removed.",
+  "response": {
+    "id": null,
+    "url_to_scrape": "https://ai-sdk.dev/docs/advanced/backpressure",
+    "result": {
+      "html_content": null,
+      "markdown_content": "Search…`⌘K`Ask AIAsk AI [GitHub repository](https://github.com/vercel/ai)\n\nSearch…`⌘K`\n\n[Docs](/docs)\n\nv7Latest documentation\n\nAdvanced\n\n- [Overview](/docs/advanced)\n- [Prompt Engineering](/docs/advanced/prompt-engineering)\n- [Stopping Streams](/docs/advanced/stopping-streams)\n- [Backpressure](/docs/advanced/backpressure)\n- [Caching](/docs/advanced/caching)\n- [Multiple Streamables](/docs/advanced/multiple-streamables)\n- [Rate Limiting](/docs/advanced/rate-limiting)\n- [Rendering UI with Language Models](/docs/advanced/rendering-ui-with-language-models)\n- [Language Models as Routers](/docs/advanced/model-as-router)\n- [Multistep Interfaces](/docs/advanced/multistep-interfaces)\n- [Sequential Generations](/docs/advanced/sequential-generations)\n- [Vercel Deployment Guide](/docs/advanced/vercel-deployment-guide)\n- [Secure URL Fetching](/docs/advanced/secure-url-fetching)\n\n[Advanced](/docs/advanced)\n\nMenu\n\n# Backpressure\n\nCopy for LLMView MarkdownAsk AI about this page\n\nThis page focuses on understanding back-pressure and cancellation when working with streams. You do not need to know this information to use the AI SDK, but for those interested, it offers a deeper dive on why and how the SDK optimally streams responses.\n\nIn the following sections, we'll explore back-pressure and cancellation in the context of a simple example program. We'll discuss the issues that can arise from an eager approach and demonstrate how a lazy approach can resolve them.\n\nDeploy and Scale AI Apps with Vercel\n\nDeliver AI experiences globally with one push.\n",
+      "page_metadata": {
+        "status_code": 200
+      }
+    },
+    "credits_consumed": null
+  }
+}

@@ -84,13 +84,16 @@ function categoryOf(url: string): string {
 
 export function extractKnowledge(captures: SourceCapture[]): KnowledgeRow[] {
   const rows: KnowledgeRow[] = []
-  for (const c of captures) {
-    if (!validCapture(c) || !c.markdown) continue
-    const paras = proseParagraphs(c.markdown)
+  const valid = captures.filter((c) => validCapture(c) && !!c.markdown)
+  // Paragraphs that appear on more than one captured page are site chrome (live docs, 2026-12-12), not content.
+  const seenOn = new Map<string, number>()
+  for (const c of valid) for (const p of new Set(proseParagraphs(c.markdown!))) seenOn.set(p, (seenOn.get(p) ?? 0) + 1)
+  for (const c of valid) {
+    const paras = proseParagraphs(c.markdown!).filter((p) => valid.length < 2 || (seenOn.get(p) ?? 0) < 2)
     const excerpt = paras.map(verbatimExcerpt).find((x): x is string => !!x)
     if (!excerpt) continue
     rows.push({
-      title: titleOf(c.markdown, c.url),
+      title: titleOf(c.markdown!, c.url),
       category: categoryOf(c.url),
       sourceUrl: c.url,
       content: paras.join('\n\n').slice(0, 1200),

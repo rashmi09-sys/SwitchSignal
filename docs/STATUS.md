@@ -1,46 +1,52 @@
-# Status (updated 2026-12-12, 14:00 IST)
+# Status (updated 2026-12-12, ~14:35 IST)
 
-Labels: **Live verified** · **Offline tested** (synthetic or captured fixtures, mocked transport) · **Implemented, unverified** · **Partial** · **Blocked** · **Not started**
+Labels: **Live-captured** (real page fetched through the Olostep connected tool, saved, parsed by our code) · **Offline tested** · **Implemented, unverified** · **Partial** · **Blocked** · **Not started**
 
-Mocked tests show the code behaves as designed. They do not show that the live Olostep API behaves the same way. "Captured" fixtures are real Olostep responses saved and trimmed; parsing them is real evidence for the parsers, not for the HTTP client.
+Important distinction: every live result below came through the **Olostep MCP connected tool**. Our own REST client (`src/lib/olostep/client.ts`) has still **never made a live call**, because this workspace's network blocks `api.olostep.com`. The parsers, verification, qualification and Mode A logic have run on real Olostep responses; the HTTP layer has only run against mocks and replays.
 
-| Feature | Status | Notes |
+| Feature | Status | Evidence |
 |---|---|---|
-| Olostep client (GET/POST, timeouts, bounded retries, 402 halt, 429 backoff, schema validation, cache) | Offline tested | The workspace network blocks api.olostep.com, so no REST call has been made from this code yet. Live captures came through the Olostep MCP tool. |
-| Credit reservation (reserve, execute, settle), charge outcomes, budgets | Offline tested | Fixes the concurrent overspend found in review: with a budget of 1, two simultaneous calls now send one. Ambiguous POSTs stay counted. |
-| Jobs recipe: Greenhouse | **Live verified (parser)** | Parsed the live Anthropic board: titles, locations, links, department heading; strips the "New" badge and leading spaces; "Remote-Friendly" kept as stated. |
-| Jobs recipe: Lever | Partial | Live board (Spotify) had no open roles, so the row structure is still unconfirmed. Empty board handled as insufficient evidence. |
-| Pricing recipe | **Live verified (parser)** | All 20 cards on the live Books to Scrape page extract and verify. Product link and availability are now checked against the same card (regression for the review finding). Real e-commerce sites are untested. |
-| Knowledge recipe | Offline tested | Needs a live map + scrape on a real docs site. Title, category and content now checked against the page too. |
-| Outreach | Offline tested | Rebuilt as constrained generation: sentences come only from a verified-fact library, LLM picks ids only. The fabricated "your entire team has already approved the migration" draft is rejected. |
-| Verification engine, qualification, ranking, proof page contract, CSV queue | Offline tested | |
+| Knowledge recipe | **Live-captured** | Map of ai-sdk.dev/docs → our selector picked 5 pages → 5/5 records verified, shared navigation filtered out |
+| Jobs: Greenhouse | **Live-captured** | Anthropic board: 7/7 sample rows verified ("New" badge stripped, department from heading) |
+| Jobs: Lever | **Live-captured** | Palantir board: 309/309 postings extract and verify; department from the group heading, on-site/hybrid as stated |
+| Pricing: real e-commerce | **Live-captured** | Shopify store (Death Wish Coffee): 24/24 cards verify after two fixes found live (repeated identical price, hidden quick-shop variant prices) |
+| Pricing: test storefront | **Live-captured** | Books to Scrape: 20/20 |
+| Mode A discovery, classification, freshness, resolution, company association, re-test, qualification | **Live-captured** | Firecrawl issue search (21 matches) → 4 issues examined end to end, 2 author profiles, 1 re-test; replayed in tests |
+| Prospect source: YC directory | **Blocked** | Renders 0 companies without JavaScript, with and without a 6 s wait (2 attempts) |
+| Prospect source: yc-oss | **Partial** | meta.json read live: 6,415 companies, "AI" tag 1,919, updated 2026-12-11. Tag file records not captured yet |
+| Backend contracts for frontend | Offline tested | `src/lib/api/contracts.ts`, `docs/API_CONTRACT.md` |
+| REST client, credit reservation, budgets | Offline tested | Concurrency regression tests pass; no live REST call |
+| Outreach (constrained generation) | Offline tested | |
 | LLM providers | Implemented, unverified | No model credentials |
-| Mode A: GitHub signals | Partial | Classification and honest labels done. Fetching issues not started. |
-| Batch orchestration | Partial | Client methods done; queue still runs one company at a time. |
-| Supabase storage | Partial | Schema written, adapter not started. |
-| YC directory as prospect source | **Blocked** | Live capture shows "Browse 0 of the top artificial intelligence startups": the list renders with JavaScript. Options below. |
+| Batch orchestration | Partial | Client methods only |
+| Supabase | Partial | Schema only |
 | Frontend | Not started | |
 
-## Live Olostep requests so far
+## Mode A result (honest)
 
-| Time (IST) | Request | Result | Estimated | Actual |
-|---|---|---|---|---|
-| ~12:45 | scrape `jobs.lever.co/spotify` (markdown) | 200, no open roles | 1 | 1 |
-| 13:41 | scrape `job-boards.greenhouse.io/anthropic` (html) | 200, "718 jobs" with ~50 rendered | 1 | 1 |
-| 13:41 | scrape `books.toscrape.com` (html) | 200, 20 product cards | 1 | 1 |
-| 13:41 | scrape YC AI directory (markdown) | 200, no companies rendered | 1 | 1 |
+Search: open Firecrawl issues matching "scrape empty", 21 results. Four examined in full, plus #6199 read manually.
 
-Actual comes from the Olostep dashboard: 4,989 before, 4,985 after. The MCP tool does not return `credits_consumed`, so per-request actuals are inferred from the total (4 requests, 4 credits).
+| Issue | What it reports | Our check | Decision |
+|---|---|---|---|
+| #3552 | Firecrawl Cloud agent burns its credit cap on SPA careers pages with no output | Re-tested the reported SmartRecruiters page with Olostep: rendered (status 200), but the board currently lists no jobs, so **inconclusive**. Author profile names no company | Rejected: no company association; proof inconclusive |
+| #5956 | Self-hosted firecrawl-local returns react.dev's 404 page | Olostep returned the real React homepage (manual re-test). But: self-hosted, Cloud works per the author, fix PR #5960 open | Rejected: fix in progress, self-hosted |
+| #5860 | Self-hosted PDF tables shift cells | No public URL to re-test; fix PR #5880 open | Rejected |
+| #5717 | JSON extraction invents fields on an api.github.com 404 | Not re-testable by us: Olostep itself returned empty content for api.github.com JSON in two live attempts | Rejected (counts against Olostep, recorded) |
+| #6199 | Self-hosted search timeout | Self-hosted, PRs #6216/#6307 linked, no URL | Rejected (examined manually, not in the automated run) |
 
-## YC directory: options (each needs approval to test, about 1 credit)
+**5 genuine public signals, 0 qualified leads.** None was fabricated or upgraded. Main reasons: most Firecrawl issues come from self-hosted users or SDK code, fixes are often already linked, and authors rarely name a company on their profile.
 
-1. Scrape again with `wait_before_scraping` (a few seconds) so the JavaScript list renders, then count company links.
-2. Use Olostep `actions` to scroll, since the list loads more companies as you scroll.
-3. Choose a different public, server-rendered source and document it the same way.
+## Credits
+
+| Round | Requests | Estimated | Actual |
+|---|---|---|---|
+| Earlier (Spotify, Greenhouse, Books, YC) | 4 | 4 | 4 (dashboard: 4,989 → 4,985) |
+| This round | 24 | 24 (1 per scrape/map; map cost undocumented) | Not yet confirmed: the browser was unreachable. Expected dashboard balance: 4,961 |
+
+Two of this round's requests returned no usable data (api.github.com JSON, twice) and one hit a wrong guessed path on yc-oss.
 
 ## Next integration steps
 
-1. Allow `api.olostep.com` in this workspace's network settings, or run locally with a key, so the REST client gets one live call.
-2. One live knowledge run on a real docs site (about 7 credits).
-3. Pick the prospect source (YC with rendering, or another).
-4. A 5-company live queue before any 50-company run.
+1. Allow `api.olostep.com` in the workspace network settings (or run locally) so the REST client makes its first live call.
+2. Capture one yc-oss tag file (`tags/ai.json`) to confirm record fields, then import 5 prospects and run a 5-company live queue.
+3. Mode A: widen the query (for example "blocked", "403", "cloudflare") and add a second competitor repo; expect few qualified leads.

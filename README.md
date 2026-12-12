@@ -20,6 +20,12 @@ Every call goes through one client (`src/lib/olostep/client.ts`) that logs the e
 
 Extraction and verification are plain code, not an LLM. Olostep fetches the pages, and deterministic parsers turn them into rows that can be checked against the page they came from.
 
+## Mode A: competitor pain discovery
+
+`node src/cli.ts competitors github firecrawl/firecrawl --query "scrape empty" --max 4`
+
+Olostep reads GitHub's issue search page, each issue, and the author's public profile, then re-runs the reported public page through Olostep. Every issue gets an observation, an interpretation and an action, and a decision with all its reasons. A lead qualifies only if the issue is open, recently active, has no fix in progress, the author's profile names a company, and the Olostep re-test worked. On the live Firecrawl run, 5 genuine signals produced **0 qualified leads**, and the tool says why for each (see `docs/STATUS.md`).
+
 ## The three proof recipes
 
 | Recipe | For | Sample produced | What verification checks |
@@ -36,7 +42,7 @@ Needs Node 22.18 or later (TypeScript runs natively, no build step).
 
 ```sh
 npm install
-npm test                 # 83 tests: 62 new + the starter's 21
+npm test                 # 97 tests: 76 new + the starter's 21
 npm run typecheck
 
 # Offline demo on synthetic .test sites. Spends nothing.
@@ -110,4 +116,4 @@ docs/                     Status, API contract, original starter README
 
 ## Status
 
-See [docs/STATUS.md](docs/STATUS.md) for what is live-verified, what is offline-tested and what is still to build. In short: the jobs and pricing parsers are now confirmed on live pages captured through Olostep, but **no full live end-to-end run has happened yet**, and the YC directory can't be used as a source without JavaScript rendering.
+See [docs/STATUS.md](docs/STATUS.md) for what is live-verified, what is offline-tested and what is still to build. In short: all three recipes and Mode A have run on real pages captured through Olostep's connected tool, but our REST client has not yet made a live call, and the YC directory is replaced by the yc-oss export.

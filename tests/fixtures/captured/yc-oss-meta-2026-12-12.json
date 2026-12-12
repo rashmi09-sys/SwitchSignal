@@ -1,0 +1,18 @@
+{
+  "label": "captured",
+  "endpoint": "scrapes",
+  "url": "https://yc-oss.github.io/api/meta.json",
+  "provenance": "Captured live 2026-12-12 ~14:25 IST via the Olostep MCP scrape_website tool (markdown; 67,186 characters total). Sanitized: last_updated, the 'all' count and two tag entries kept verbatim, including Olostep's markdown escaping of underscores; the remaining tags removed so the JSON stays valid.",
+  "response": {
+    "id": null,
+    "url_to_scrape": "https://yc-oss.github.io/api/meta.json",
+    "result": {
+      "html_content": null,
+      "markdown_content": "{\n  \"last\\_updated\": \"2026-12-11T12:53:20.034Z\",\n  \"readme\": \"https://github.com/yc-oss/api\",\n  \"companies\": {\n    \"all\": {\n      \"name\": \"All launched companies\",\n      \"count\": 6415,\n      \"api\": \"https://yc-oss.github.io/api/companies/all.json\"\n    }\n  },\n  \"tags\": {\n    \"ai\": {\n      \"name\": \"AI\",\n      \"count\": 1919,\n      \"api\": \"https://yc-oss.github.io/api/tags/ai.json\"\n    },\n    \"ai-assistant\": {\n      \"name\": \"AI Assistant\",\n      \"count\": 172,\n      \"api\": \"https://yc-oss.github.io/api/tags/ai-assistant.json\"\n    }\n  }\n}",
+      "page_metadata": {
+        "status_code": 200
+      }
+    },
+    "credits_consumed": null
+  }
+}

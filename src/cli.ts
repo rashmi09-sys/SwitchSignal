@@ -13,6 +13,7 @@ import { estimateProspectCredits, makeProspect, runProspect } from './lib/pipeli
 import { importCsv, queueMetrics, rankedQueue, runQueue } from './lib/jobs/queue.ts'
 import { approve, exportData, revoke } from './lib/proof/page.ts'
 import type { Opportunity } from './types/index.ts'
+import { runModeA } from './lib/signals/modeA.ts'
 
 const HELP = `SwitchSignal CLI. Prove it before you pitch it.
 
@@ -23,6 +24,8 @@ const HELP = `SwitchSignal CLI. Prove it before you pitch it.
   queue import <file.csv> --source <label>
   queue run [--limit N] [--replay <dir>]
   queue report [--json]               Ranked queue and metrics from stored records only
+  competitors github <owner/repo> [--query "words"] [--max N] [--replay <dir>]
+                                      Mode A: find public complaint signals, re-test, qualify
   proof approve <token> --by <name>   Mark a proof page shareable (nothing is sent)
   proof revoke <token>
   proof export <token> --format json|csv [--out file]
@@ -51,7 +54,7 @@ function setup(args: string[]) {
     fetcher,
   })
   if (replay) console.error(`[replay] Serving saved responses from ${replay}. No credits are spent and results are not live evidence.`)
-  return { store, client, ledger, deps: { client, store, llm: llmFromEnv(), selection: selectionConfigFromEnv(), allowTestFixtures: args.includes('--allow-fixture') } }
+  return { dataDir, store, client, ledger, deps: { client, store, llm: llmFromEnv(), selection: selectionConfigFromEnv(), allowTestFixtures: args.includes('--allow-fixture') } }
 }
 
 function printOpportunity(o: Opportunity) {
@@ -129,6 +132,24 @@ async function main(argv: string[]) {
     console.log(JSON.stringify(m, null, 2))
     ranked.forEach((o, i) => console.log(`${String(i + 1).padStart(2)}. ${o.score?.eligible ? 'READY ' : '      '}${o.prospect.domain.padEnd(30)} ${o.state.padEnd(22)} score ${o.score?.total ?? '-'}  ${o.rejection?.explanation ?? o.proof?.summary ?? ''}`))
     return
+  }
+
+  if (cmd === 'competitors' && sub === 'github') {
+    const repo = rest[0]
+    if (!repo || !/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new Error('Usage: competitors github <owner/repo>')
+    const { client, ledger, dataDir } = setup(rest)
+    const run = await runModeA({ client, repo, query: flag(rest, '--query') ?? '', maxIssues: Number(flag(rest, '--max') ?? 3) })
+    const out = join(dataDir, `modeA-${repo.replace('/', '-')}-${run.startedAt.slice(0, 19).replace(/:/g, '')}.json`)
+    writeFileSync(out, JSON.stringify(run, null, 2))
+    console.log(`${run.totalMatching ?? '?'} open issues match. Examined ${run.counts.examined}: ${run.counts.qualified} qualified, ${run.counts.reviewOnly} for review, ${run.counts.rejected} rejected. ${run.counts.proofsRun} re-tests run.`)
+    for (const r of run.examined) {
+      console.log(`\n#${r.issue.number} ${r.issue.title}\n  ${r.decision}  ${r.signal?.category ?? ''}  author ${r.issue.author}  updated ${r.issue.updatedAt?.slice(0, 10) ?? '?'}`)
+      console.log(r.test?.ourTest ? `  Re-test: ${r.test.outcome}. ${r.test.observedResult}` : '  Re-test: not run')
+      for (const why of r.reasons) console.log(`  - ${why}`)
+    }
+    for (const n of run.notes) console.log(`Note: ${n}`)
+    printCredits(ledger.summary(), !!flag(rest, '--replay'))
+    return console.log(`\nFull record: ${out}`)
   }
 
   if (cmd === 'proof') {

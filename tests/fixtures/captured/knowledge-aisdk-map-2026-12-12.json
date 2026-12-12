@@ -1,0 +1,25 @@
+{
+  "label": "captured",
+  "endpoint": "maps",
+  "url": "https://ai-sdk.dev/docs",
+  "provenance": "Captured live 2026-12-12 via the Olostep MCP create_map tool (top_n 40, include /docs/**). First 12 of 40 URLs kept, in order.",
+  "response": {
+    "id": "map_lhokkloxw0",
+    "urls_count": 40,
+    "urls": [
+      "https://elements.ai-sdk.dev/docs/vercel-ai-frontend",
+      "https://v4.ai-sdk.dev/docs/getting-started/expo",
+      "https://ai-sdk.dev/docs/ai-sdk-core/batch",
+      "https://ai-sdk.dev/docs/getting-started/tanstack-start",
+      "https://ai-sdk.dev/docs/reference/ai-sdk-ui/direct-chat-transport",
+      "https://ai-sdk.dev/docs/ai-sdk-ui/overview",
+      "https://ai-sdk.dev/docs/advanced/backpressure",
+      "https://ai-sdk.dev/docs/advanced/caching",
+      "https://ai-sdk.dev/docs/advanced",
+      "https://ai-sdk.dev/docs/advanced/model-as-router",
+      "https://ai-sdk.dev/docs/advanced/multiple-streamables",
+      "https://ai-sdk.dev/docs/agents/overview"
+    ],
+    "credits_consumed": null
+  }
+}

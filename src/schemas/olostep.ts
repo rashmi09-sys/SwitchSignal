@@ -5,7 +5,7 @@ import { z } from 'zod'
 
 export const scrapeResponse = z
   .object({
-    id: z.string().optional(),
+    id: z.string().nullable().optional(),
     url_to_scrape: z.string().optional(),
     result: z
       .object({
@@ -28,7 +28,7 @@ export type ScrapeResponse = z.infer<typeof scrapeResponse>
 
 export const mapResponse = z
   .object({
-    id: z.string().optional(),
+    id: z.string().nullable().optional(),
     urls_count: z.number().optional(),
     urls: z.array(z.string()),
     cursor: z.string().nullable().optional(),

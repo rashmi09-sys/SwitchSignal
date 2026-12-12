@@ -1,0 +1,18 @@
+{
+  "label": "captured",
+  "endpoint": "scrapes",
+  "url": "https://github.com/author-5956",
+  "provenance": "Captured live 2026-12-12 ~14:10 IST via the Olostep MCP scrape_website tool (markdown). Sanitized: name header, follower line and profile details kept verbatim. A location and local time are listed; no company or organization link. Author handles, display names and location replaced with placeholders before committing.",
+  "response": {
+    "id": null,
+    "url_to_scrape": "https://github.com/author-5956",
+    "result": {
+      "html_content": null,
+      "markdown_content": "Author B author-5956\n==========================\n\n[Follow](/login?return_to=https%3A%2F%2Fgithub.com%2Fauthor-5956)\n\n[2 followers](https://github.com/author-5956?tab=followers) · [7 following](https://github.com/author-5956?tab=following)\n\n*   Placeholder Town\n*   08:25 (UTC)\n\n[Achievements](/author-5956?tab=achievements)\n------------------------------------------\n",
+      "page_metadata": {
+        "status_code": 200
+      }
+    },
+    "credits_consumed": null
+  }
+}

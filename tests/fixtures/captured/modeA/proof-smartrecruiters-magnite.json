@@ -1,0 +1,18 @@
+{
+  "label": "captured",
+  "endpoint": "scrapes",
+  "url": "https://jobs.smartrecruiters.com/Magnite",
+  "provenance": "Captured live 2026-12-12 ~14:10 IST via the Olostep MCP scrape_website tool (markdown). Olostep re-test for issue #3552 (wait_before_scraping 4000 ms). Sanitized: browser-support notice removed. Author handles, display names and location replaced with placeholders before committing.",
+  "response": {
+    "id": null,
+    "url_to_scrape": "https://jobs.smartrecruiters.com/Magnite",
+    "result": {
+      "html_content": null,
+      "markdown_content": "Careers at Magnite\n\n[Skip hero section](#st-main)\n\nCareers at Magnite\n------------------\n\n[Skip openings section](#st-footer)\n\nSearch job openings, e.g. \"manager\"Search job openings, e.g. \"manager\"[Clear search results](/Magnite)\n\nJobs at Magnite\n---------------\n\n*   Browse by:\n*   Location\n\nNo job postings are currently available.",
+      "page_metadata": {
+        "status_code": 200
+      }
+    },
+    "credits_consumed": null
+  }
+}

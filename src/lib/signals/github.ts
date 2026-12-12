@@ -21,8 +21,8 @@ export interface IssueInput {
 
 const RULES: Array<{ category: SignalCategory; re: RegExp }> = [
   { category: 'A_explicit_switching_intent', re: /\b(alternative to|alternatives?\b|switch(ing)? (away|from|to)|migrat(e|ing) (away|from|off)|replac(e|ing) (it|firecrawl)|moving (away|off))/i },
-  { category: 'C_commercial_friction', re: /\b(pric(e|ing)|too expensive|cost(s|ly)?|credits? (ran out|burn|usage)|billing|charged|quota|rate limit(ed)?|429)\b/i },
-  { category: 'B_active_technical_pain', re: /\b(empty (result|markdown|content|response)|missing (content|data|text|table|cells?)|blocked|403|captcha|cloudflare|timeout|timed out|hang(s|ing)?|stuck|fails? to (scrape|crawl|extract)|wrong (output|data)|broken|inconsistent|truncat(ed|es)|pdf (extraction|parsing))\b/i },
+  { category: 'C_commercial_friction', re: /\b(pric(e|ing)|too expensive|cost(s|ly)?|credits? (ran out|burn|usage|exhausted|consumed)|max(imum)? credits|over-?consum\w*|billing|charged|quota|rate limit(ed)?|429)\b/i },
+  { category: 'B_active_technical_pain', re: /\b(empty (result|markdown|content|response|cells?)|missing (content|data|text|table|cells?)|blocked|403|404|not found|captcha|cloudflare|timeout|timed out|hang(s|ing)?|stuck|fails? (to (scrape|crawl|extract)|consistently)|no (extraction )?output|wrong (output|data|column|headers?)|shift(s|ed)? left|dropped|broken|inconsistent|truncat(ed|es)|pdf (extraction|parsing|tables?))\b/i },
 ]
 
 const PAIN_TESTABLE = /\b(scrape|crawl|extract|markdown|html|pdf|table|page|website|url)\b/i
@@ -41,7 +41,9 @@ export function classifyIssue(issue: IssueInput, now = new Date()): Signal {
   const matched = RULES.filter((r) => r.re.test(text))
   const category: SignalCategory = matched[0]?.category ?? (PAIN_TESTABLE.test(text) ? 'D_potential_fit' : 'E_insufficient_evidence')
   const urls = testableUrls(issue.body)
-  const testable = category === 'B_active_technical_pain' && urls.length > 0
+  // Testable when the report describes a technical or cost problem on a public page we can fetch ourselves.
+  const describesFailure = RULES.some((r) => r.category === 'B_active_technical_pain' && r.re.test(text))
+  const testable = (category === 'B_active_technical_pain' || category === 'C_commercial_friction' || describesFailure) && urls.length > 0
   const ageDays = issue.updatedAt ? (now.getTime() - Date.parse(issue.updatedAt)) / 86_400_000 : null
   const stillRelevant = issue.state === 'closed' ? false : ageDays === null ? null : ageDays <= 180
   const firstLine = issue.body.split('\n').map((l) => l.trim()).find((l) => l.length > 20) ?? issue.title

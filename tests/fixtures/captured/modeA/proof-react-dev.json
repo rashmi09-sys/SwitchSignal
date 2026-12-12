@@ -1,0 +1,18 @@
+{
+  "label": "captured",
+  "endpoint": "scrapes",
+  "url": "https://react.dev/",
+  "provenance": "Captured live 2026-12-12 ~14:10 IST via the Olostep MCP scrape_website tool (markdown). Olostep re-test for issue #5956. The live response was 16,994 characters of markdown with status 200; the first part is kept verbatim. Author handles, display names and location replaced with placeholders before committing.",
+  "response": {
+    "id": null,
+    "url_to_scrape": "https://react.dev/",
+    "result": {
+      "html_content": null,
+      "markdown_content": "[React](/)\n\n[v 19.3](/versions)\n\n[Learn](/learn)\n\n[Reference](/reference/react)\n\n# React\n\nThe library for web and native user interfaces\n\n[Learn React](/learn) [API Reference](/reference/react)\n\n## Create user interfaces from components\n\nReact lets you build user interfaces out of individual pieces called components. Create your own React components like `Thumbnail`, `LikeButton`, and `Video`. Then combine them into entire screens, pages, and apps.\n",
+      "page_metadata": {
+        "status_code": 200
+      }
+    },
+    "credits_consumed": null
+  }
+}

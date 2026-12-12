@@ -1,0 +1,18 @@
+{
+  "label": "captured",
+  "endpoint": "scrapes",
+  "url": "https://github.com/firecrawl/firecrawl/issues/5860",
+  "provenance": "Captured live 2026-12-12 ~14:10 IST via the Olostep MCP scrape_website tool (markdown). Sanitized: title, state, linked PR, author, date and summary kept verbatim. Author handles, display names and location replaced with placeholders before committing.",
+  "response": {
+    "id": null,
+    "url_to_scrape": "https://github.com/firecrawl/firecrawl/issues/5860",
+    "result": {
+      "html_content": null,
+      "markdown_content": "PDF tables: empty cells are dropped and values shift left under the wrong headers (firecrawl-local 0.1.1) #5860\n===============================================================================================================\n\nOpen\n\n[#5880](https://github.com/firecrawl/firecrawl/pull/5880)\n\nOpen\n\nDescription\n-----------\n\n[author-5860](https://github.com/author-5860)\n\nopened [on Nov 19, 2026](https://github.com/firecrawl/firecrawl/issues/5860#issue-6485148386)\n\nIssue body actions\n\nSummary\n-------\n\nWhen a PDF table has empty cells, Firecrawl Local's markdown output drops the empty cells and shifts the remaining values left. The header row stays intact, so every shifted value sits under the wrong column header.\n\nVersion\n-------\n\n*   `firecrawl-local` 0.1.1, built from `apps/local` at commit `1510bc4`\n\nActivity\n--------\n",
+      "page_metadata": {
+        "status_code": 200
+      }
+    },
+    "credits_consumed": null
+  }
+}

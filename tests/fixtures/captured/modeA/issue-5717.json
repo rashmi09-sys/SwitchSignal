@@ -1,0 +1,18 @@
+{
+  "label": "captured",
+  "endpoint": "scrapes",
+  "url": "https://github.com/firecrawl/firecrawl/issues/5717",
+  "provenance": "Captured live 2026-12-12 ~14:10 IST via the Olostep MCP scrape_website tool (markdown). Sanitized: title, state, author, date and first body paragraphs kept verbatim. Author handles, display names and location replaced with placeholders before committing.",
+  "response": {
+    "id": null,
+    "url_to_scrape": "https://github.com/firecrawl/firecrawl/issues/5717",
+    "result": {
+      "html_content": null,
+      "markdown_content": "Firecrawl JSON extraction returns unsupported release metadata alongside HTTP 404 #5717\n=======================================================================================\n\nOpen\n\nOpen\n\nDescription\n-----------\n\n[author-5717](https://github.com/author-5717)\n\nopened [on Nov 12, 2026](https://github.com/firecrawl/firecrawl/issues/5717#issue-6343949618)\n\nIssue body actions\n\nObserved November 11, 2026 through the connected firecrawl\\_scrape tool. The backend/model version was not exposed.\n\nA JSON-format scrape of [https://api.github.com/repos/Ground-Zerro/HydraRoute/releases/latest](https://api.github.com/repos/Ground-Zerro/HydraRoute/releases/latest) requested release metadata. maxAge was 0. The schema allowed a version string but supplied no default value.\n",
+      "page_metadata": {
+        "status_code": 200
+      }
+    },
+    "credits_consumed": null
+  }
+}

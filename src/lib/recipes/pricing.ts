@@ -2,7 +2,7 @@ import * as cheerio from 'cheerio'
 import type { AnyNode, Element } from 'domhandler'
 import type { PriceRow, RowIssue, SourceCapture } from '../../types/index.ts'
 import { parsePrice, priceTokens } from '../verification/price.ts'
-import { textOf } from './dom.ts'
+import { isPurchaseWidget, textOf } from './dom.ts'
 import { scrapeCapture, isFatal } from './capture.ts'
 import { MAX_ROWS, commonChecks, statusFor, validCapture, type Recipe } from './types.ts'
 
@@ -10,8 +10,16 @@ type $T = cheerio.CheerioAPI
 
 const CARD_HINT = /product|card|item|pod|thumbnail|tile|listing|grid-cell/i
 
+/**
+ * Price tokens in a card, with identical repeats collapsed. Live Shopify themes (Dawn, 2026-12-12) render the
+ * same price in both a "regular" and a "sale" element; that is one price. Two different amounts stay ambiguous.
+ */
+export function distinctPrices(text: string): string[] {
+  return [...new Set(priceTokens(text).map((p) => p.trim()))]
+}
+
 function ownText(_$: $T, el: AnyNode): string {
-  return textOf(el)
+  return textOf(el, isPurchaseWidget)
 }
 
 /** Product name for a card: full title attribute first, then headings, then link text. */
@@ -31,9 +39,8 @@ function cardTitle($: $T, el: Element): { title: string | null; href: string | n
 export function findCards($: $T): Element[] {
   const qualifies = (el: Element) => {
     const text = ownText($, el)
-    if (text.length > 1200) return false
-    const prices = priceTokens(text)
-    return prices.length === 1 && cardTitle($, el).title !== null
+    if (text.length > 1500) return false
+    return distinctPrices(text).length === 1 && cardTitle($, el).title !== null
   }
   const candidates = $('article, li, div, section').toArray().filter((el) => {
     const cls = ($(el).attr('class') ?? '') + ' ' + ($(el).attr('itemtype') ?? '')
@@ -58,7 +65,7 @@ const AVAILABILITY = /\b(in stock|out of stock|sold out|available|unavailable|pr
 export function cardFields($: $T, el: Element, base: string) {
   const { title, href } = cardTitle($, el)
   const text = ownText($, el)
-  const prices = priceTokens(text)
+  const prices = distinctPrices(text)
   const avail = AVAILABILITY.exec(text)
   return { product: title, prices, productUrl: resolve(href, base), availability: avail ? avail[1]! : null }
 }

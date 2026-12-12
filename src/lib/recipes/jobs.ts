@@ -67,7 +67,8 @@ function rowFromBlock($: cheerio.CheerioAPI, el: Element, provider: BoardProvide
     href = a.attr('href')
     title = t(b.find('[data-qa="posting-name"]').first().text() || a.find('h5').first().text())
     location = t(b.find('.sort-by-location, .location').first().text())
-    team = t(b.find('.sort-by-team, .department').first().text())
+    // Live board (Palantir, 2026-12-12): the department is the group heading above the postings.
+    team = t(b.find('.sort-by-team, .department').first().text()) || t(b.closest('.postings-group').find('.posting-category-title').first().text())
     commitment = t(b.find('.sort-by-commitment, .commitment').first().text())
     workplace = t(b.find('.workplaceTypes').first().text())
   } else {
@@ -154,7 +155,9 @@ export function verifyJobs(candidates: JobRow[], captures: SourceCapture[]) {
     if (r.employmentType && !text.includes(r.employmentType)) return fail('fabricated_field', `Employment type "${r.employmentType}" is not shown in the listing`)
     if (r.department) {
       // Department may sit in the listing itself (Lever) or in the section heading above it (Greenhouse).
-      const section = t($(blocks[0]!).closest('.job-posts--table--department').find('h3').first().text())
+      const section =
+        t($(blocks[0]!).closest('.job-posts--table--department').find('h3').first().text()) ||
+        t($(blocks[0]!).closest('.postings-group').find('.posting-category-title').first().text())
       if (!text.includes(r.department) && section !== r.department) return fail('fabricated_field', `Department "${r.department}" is not shown for this listing`)
     }
     if (r.company !== boardCompany(c.url)) return fail('fabricated_field', `Company "${r.company}" does not match the board`)

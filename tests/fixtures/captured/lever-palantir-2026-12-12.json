@@ -1,0 +1,18 @@
+{
+  "label": "captured",
+  "endpoint": "scrapes",
+  "url": "https://jobs.lever.co/palantir",
+  "provenance": "Captured live 2026-12-12 ~14:00 IST via the Olostep MCP scrape_website tool (html; 309 postings in 21 groups on the live page). Sanitized: first department group (\"Administrative\", 3 postings) kept verbatim; filters, scripts and other groups removed. Public job board, no personal data.",
+  "response": {
+    "id": null,
+    "url_to_scrape": "https://jobs.lever.co/palantir",
+    "result": {
+      "html_content": "<!DOCTYPE html><html><head><title>Palantir Technologies</title></head><body><div class=\"postings-wrapper\"><div class=\"postings-group\"><div class=\"posting-category-title large-category-label\">Administrative</div><div class=\"horizontal-line\"></div><div class=\"posting\" data-qa-posting-id=\"ac978161-6f46-4f6b-ad9e-a258e642751c\"><div class=\"posting-apply\" data-qa=\"btn-apply\"><a href=\"https://jobs.lever.co/palantir/ac978161-6f46-4f6b-ad9e-a258e642751c\" class=\"posting-btn-submit template-btn-submit black\">Apply</a></div><a class=\"posting-title\" href=\"https://jobs.lever.co/palantir/ac978161-6f46-4f6b-ad9e-a258e642751c\"><h5 data-qa=\"posting-name\">Administrative Business Partner</h5><div class=\"posting-categories\"><span href=\"#\" class=\"display-inline-block small-category-label workplaceTypes\">On-site&nbsp;—&nbsp;</span><span href=\"#\" class=\"sort-by-commitment posting-category small-category-label commitment\">Full-time</span><span href=\"#\" class=\"sort-by-location posting-category small-category-label location\">London, United Kingdom</span></div></a></div><div class=\"posting\" data-qa-posting-id=\"6ed76ce8-4156-4b60-b120-403538bd66cd\"><div class=\"posting-apply\" data-qa=\"btn-apply\"><a href=\"https://jobs.lever.co/palantir/6ed76ce8-4156-4b60-b120-403538bd66cd\" class=\"posting-btn-submit template-btn-submit black\">Apply</a></div><a class=\"posting-title\" href=\"https://jobs.lever.co/palantir/6ed76ce8-4156-4b60-b120-403538bd66cd\"><h5 data-qa=\"posting-name\">Administrative Business Partner</h5><div class=\"posting-categories\"><span href=\"#\" class=\"display-inline-block small-category-label workplaceTypes\">Hybrid&nbsp;—&nbsp;</span><span href=\"#\" class=\"sort-by-commitment posting-category small-category-label commitment\">Full-time</span><span href=\"#\" class=\"sort-by-location posting-category small-category-label location\">Singapore, Singapore</span></div></a></div><div class=\"posting\" data-qa-posting-id=\"f163223b-db5d-4c6d-b73f-0a2eaf85583f\"><div class=\"posting-apply\" data-qa=\"btn-apply\"><a href=\"https://jobs.lever.co/palantir/f163223b-db5d-4c6d-b73f-0a2eaf85583f\" class=\"posting-btn-submit template-btn-submit black\">Apply</a></div><a class=\"posting-title\" href=\"https://jobs.lever.co/palantir/f163223b-db5d-4c6d-b73f-0a2eaf85583f\"><h5 data-qa=\"posting-name\">Commercial Administrative Business Partner</h5><div class=\"posting-categories\"><span href=\"#\" class=\"display-inline-block small-category-label workplaceTypes\">Hybrid&nbsp;—&nbsp;</span><span href=\"#\" class=\"sort-by-commitment posting-category small-category-label commitment\">Full-time</span><span href=\"#\" class=\"sort-by-location posting-category small-category-label location\">New York, NY</span></div></a></div></div></div></body></html>",
+      "markdown_content": null,
+      "page_metadata": {
+        "status_code": 200
+      }
+    },
+    "credits_consumed": null
+  }
+}

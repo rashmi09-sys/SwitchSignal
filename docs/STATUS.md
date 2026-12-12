@@ -41,7 +41,7 @@ Search: open Firecrawl issues matching "scrape empty", 21 results. Four examined
 | Round | Requests | Estimated | Actual |
 |---|---|---|---|
 | Earlier (Spotify, Greenhouse, Books, YC) | 4 | 4 | 4 (dashboard: 4,989 → 4,985) |
-| This round | 24 | 24 (1 per scrape/map; map cost undocumented) | Not yet confirmed: the browser was unreachable. Expected dashboard balance: 4,961 |
+| This round | 24 | 24 (1 per scrape/map; map cost undocumented) | 24 (dashboard: 4,985 → 4,961). Map also cost 1 credit |
 
 Two of this round's requests returned no usable data (api.github.com JSON, twice) and one hit a wrong guessed path on yc-oss.
 

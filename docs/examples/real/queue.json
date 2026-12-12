@@ -1,0 +1,333 @@
+{
+  "_meta": {
+    "source": "real-captures",
+    "what": "Ranked Monday-morning queue with metrics. Credit figures here are replay estimates; see credits.json for the dashboard-confirmed spend.",
+    "captured": "2026-12-12 through the Olostep connected tool (MCP), replayed through this codebase. Not a live REST run."
+  },
+  "data": {
+    "metrics": {
+      "discovered": 5,
+      "unique": 5,
+      "duplicatesRemoved": 0,
+      "researched": 5,
+      "proofAttempted": 3,
+      "proofVerified": 1,
+      "proofPartial": 2,
+      "proofFailed": 0,
+      "skipped": 2,
+      "qualified": 1,
+      "outreachDrafts": 4,
+      "recipeCounts": {
+        "knowledge": 3,
+        "jobs": 0,
+        "pricing": 0
+      },
+      "credits": {
+        "actual": 0,
+        "estimatedUnreported": 15,
+        "unknownCalls": 0,
+        "ambiguousCalls": 0,
+        "calls": 15,
+        "cacheHits": 0,
+        "complete": false
+      },
+      "creditsPerVerifiedProof": null,
+      "creditsPerQualifiedOpportunity": null,
+      "executionMs": 0
+    },
+    "items": [
+      {
+        "id": "o_3dc13cae161d4ee49a12",
+        "company": {
+          "name": "Rezora IO",
+          "domain": "rezora.io",
+          "website": "https://rezora.io/",
+          "source": "yc-oss tag \"ai-assistant\" row 5",
+          "rank": 4
+        },
+        "state": "READY_FOR_REVIEW",
+        "score": {
+          "total": 8,
+          "eligible": true,
+          "dimensions": [
+            {
+              "id": "icp_relevance",
+              "max": 3,
+              "score": 1,
+              "why": "Selected knowledge because the site describes itself with \"Voice Agent\"."
+            },
+            {
+              "id": "evidence_strength",
+              "max": 3,
+              "score": 3,
+              "why": "10 phrases copied from the company's own site"
+            },
+            {
+              "id": "signal_recency",
+              "max": 2,
+              "score": 0,
+              "why": "No dated signal"
+            },
+            {
+              "id": "explicit_intent",
+              "max": 3,
+              "score": 0,
+              "why": "No buying signal. This is product fit only."
+            },
+            {
+              "id": "proof_quality",
+              "max": 3,
+              "score": 2,
+              "why": "VERIFIED: 4 source-linked knowledge records from 4 pages"
+            },
+            {
+              "id": "company_association",
+              "max": 2,
+              "score": 2,
+              "why": "Company supplied by yc-oss tag \"ai-assistant\" row 5"
+            }
+          ]
+        },
+        "rejection": null,
+        "proofPageToken": "Uk0PfZg9QJG7xh62OITxyhat0cu8mFbr",
+        "summary": "4 source-linked knowledge records from 4 pages"
+      },
+      {
+        "id": "o_ab0eed77b0af4ae5ac96",
+        "company": {
+          "name": "Sisyphus Labs",
+          "domain": "sisyphuslabs.ai",
+          "website": "https://sisyphuslabs.ai/",
+          "source": "yc-oss tag \"ai-assistant\" row 2",
+          "rank": 1
+        },
+        "state": "PARTIAL",
+        "score": {
+          "total": 7,
+          "eligible": false,
+          "dimensions": [
+            {
+              "id": "icp_relevance",
+              "max": 3,
+              "score": 1,
+              "why": "Selected knowledge because the site describes itself with \"builds agents\"."
+            },
+            {
+              "id": "evidence_strength",
+              "max": 3,
+              "score": 3,
+              "why": "7 phrases copied from the company's own site"
+            },
+            {
+              "id": "signal_recency",
+              "max": 2,
+              "score": 0,
+              "why": "No dated signal"
+            },
+            {
+              "id": "explicit_intent",
+              "max": 3,
+              "score": 0,
+              "why": "No buying signal. This is product fit only."
+            },
+            {
+              "id": "proof_quality",
+              "max": 3,
+              "score": 1,
+              "why": "PARTIAL: 1 source-linked knowledge records from 1 pages"
+            },
+            {
+              "id": "company_association",
+              "max": 2,
+              "score": 2,
+              "why": "Company supplied by yc-oss tag \"ai-assistant\" row 2"
+            }
+          ]
+        },
+        "rejection": {
+          "reason": "no_measurable_value",
+          "explanation": "The sample would not show anything the company could use. Only 1 rows passed verification; a sample needs at least 3. No outreach."
+        },
+        "proofPageToken": null,
+        "summary": "The sample would not show anything the company could use. Only 1 rows passed verification; a sample needs at least 3. No outreach."
+      },
+      {
+        "id": "o_284eb4dd95ab45318f9f",
+        "company": {
+          "name": "Luminary",
+          "domain": "meetluminary.ai",
+          "website": "https://meetluminary.ai/",
+          "source": "yc-oss tag \"ai-assistant\" row 4",
+          "rank": 3
+        },
+        "state": "PARTIAL",
+        "score": {
+          "total": 7,
+          "eligible": false,
+          "dimensions": [
+            {
+              "id": "icp_relevance",
+              "max": 3,
+              "score": 1,
+              "why": "Selected knowledge because the site describes itself with \"Coordinate agents\"."
+            },
+            {
+              "id": "evidence_strength",
+              "max": 3,
+              "score": 3,
+              "why": "10 phrases copied from the company's own site"
+            },
+            {
+              "id": "signal_recency",
+              "max": 2,
+              "score": 0,
+              "why": "No dated signal"
+            },
+            {
+              "id": "explicit_intent",
+              "max": 3,
+              "score": 0,
+              "why": "No buying signal. This is product fit only."
+            },
+            {
+              "id": "proof_quality",
+              "max": 3,
+              "score": 1,
+              "why": "PARTIAL: 1 source-linked knowledge records from 1 pages"
+            },
+            {
+              "id": "company_association",
+              "max": 2,
+              "score": 2,
+              "why": "Company supplied by yc-oss tag \"ai-assistant\" row 4"
+            }
+          ]
+        },
+        "rejection": {
+          "reason": "no_measurable_value",
+          "explanation": "The sample would not show anything the company could use. Only 1 rows passed verification; a sample needs at least 3. No outreach."
+        },
+        "proofPageToken": null,
+        "summary": "The sample would not show anything the company could use. Only 1 rows passed verification; a sample needs at least 3. No outreach."
+      },
+      {
+        "id": "o_daa13c072dd946b4a4f0",
+        "company": {
+          "name": "Opsis",
+          "domain": "opsis.app",
+          "website": "https://opsis.app/",
+          "source": "yc-oss tag \"ai-assistant\" row 3",
+          "rank": 2
+        },
+        "state": "REJECTED",
+        "score": {
+          "total": 5,
+          "eligible": false,
+          "dimensions": [
+            {
+              "id": "icp_relevance",
+              "max": 3,
+              "score": 0,
+              "why": "Nothing on the homepage matches a supported use case (AI and knowledge products, recruiting, or e-commerce intelligence)."
+            },
+            {
+              "id": "evidence_strength",
+              "max": 3,
+              "score": 3,
+              "why": "10 phrases copied from the company's own site"
+            },
+            {
+              "id": "signal_recency",
+              "max": 2,
+              "score": 0,
+              "why": "No dated signal"
+            },
+            {
+              "id": "explicit_intent",
+              "max": 3,
+              "score": 0,
+              "why": "No buying signal. This is product fit only."
+            },
+            {
+              "id": "proof_quality",
+              "max": 3,
+              "score": 0,
+              "why": "No proof run"
+            },
+            {
+              "id": "company_association",
+              "max": 2,
+              "score": 2,
+              "why": "Company supplied by yc-oss tag \"ai-assistant\" row 3"
+            }
+          ]
+        },
+        "rejection": {
+          "reason": "irrelevant_industry",
+          "explanation": "Nothing on the company's site matches a use case Olostep serves in this tool."
+        },
+        "proofPageToken": null,
+        "summary": "Nothing on the company's site matches a use case Olostep serves in this tool."
+      },
+      {
+        "id": "o_495965cac28a423ea5d1",
+        "company": {
+          "name": "Vexo",
+          "domain": "vexoai.com",
+          "website": "https://www.vexoai.com/",
+          "source": "yc-oss tag \"ai-assistant\" row 6",
+          "rank": 5
+        },
+        "state": "REJECTED",
+        "score": {
+          "total": 5,
+          "eligible": false,
+          "dimensions": [
+            {
+              "id": "icp_relevance",
+              "max": 3,
+              "score": 0,
+              "why": "Nothing on the homepage matches a supported use case (AI and knowledge products, recruiting, or e-commerce intelligence)."
+            },
+            {
+              "id": "evidence_strength",
+              "max": 3,
+              "score": 3,
+              "why": "10 phrases copied from the company's own site"
+            },
+            {
+              "id": "signal_recency",
+              "max": 2,
+              "score": 0,
+              "why": "No dated signal"
+            },
+            {
+              "id": "explicit_intent",
+              "max": 3,
+              "score": 0,
+              "why": "No buying signal. This is product fit only."
+            },
+            {
+              "id": "proof_quality",
+              "max": 3,
+              "score": 0,
+              "why": "No proof run"
+            },
+            {
+              "id": "company_association",
+              "max": 2,
+              "score": 2,
+              "why": "Company supplied by yc-oss tag \"ai-assistant\" row 6"
+            }
+          ]
+        },
+        "rejection": {
+          "reason": "irrelevant_industry",
+          "explanation": "Nothing on the company's site matches a use case Olostep serves in this tool."
+        },
+        "proofPageToken": null,
+        "summary": "Nothing on the company's site matches a use case Olostep serves in this tool."
+      }
+    ]
+  }
+}

@@ -55,3 +55,27 @@ export function prospectsFromTag(markdown: string, tag: string, limit: number, n
   })
   return { prospects, skipped }
 }
+
+export interface YcOssRecord {
+  name?: string
+  website?: string
+  status?: string
+  batch?: string
+  launched_at?: number
+  one_liner?: string
+  team_size?: number
+  url?: string
+}
+
+/**
+ * The documented selection rule for a benchmark sample: Active companies with a website, newest launch
+ * first (ties by name), first `n`. Deterministic for a given capture, so anyone can reproduce the list.
+ */
+export function selectNewestActive(rows: YcOssRecord[], n: number): YcOssRecord[] {
+  return rows
+    .filter((r) => r.status === 'Active' && !!r.website)
+    .sort((a, b) => (b.launched_at ?? 0) - (a.launched_at ?? 0) || (a.name ?? '').localeCompare(b.name ?? ''))
+    .slice(0, n)
+}
+
+export const SELECTION_RULE = 'yc-oss tag file, status Active with a website, sorted by launched_at descending then name, first N'

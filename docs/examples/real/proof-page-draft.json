@@ -1,0 +1,96 @@
+{
+  "_meta": {
+    "source": "real-captures",
+    "what": "Proof page for Rezora IO as the team sees it before approval. The public route returns 404 until a named person approves it. The token is regenerated on every build.",
+    "captured": "2026-12-12 through the Olostep connected tool (MCP), replayed through this codebase. Not a live REST run."
+  },
+  "data": {
+    "company": "Rezora IO",
+    "useCase": "Structured website knowledge for ai agents, assistants, knowledge platforms, documentation products and ai search",
+    "evidence": [
+      "Rezora IO | AI Voice Agent for Real Estate & Home Services",
+      "Rezora IO is an AI voice agent for real estate and home services, backed by Y Combinator. It answers calls, follows up, qualifies leads and books appointments.",
+      "AI phone agents that answer your calls and call your leads",
+      "One agent for incoming calls, one for new leads"
+    ],
+    "sampleWork": "a source-linked knowledge dataset built from public documentation pages. 4 source-linked knowledge records from 4 pages.",
+    "preview": [
+      {
+        "title": "Welcome to Rezora IO",
+        "category": "general",
+        "sourceUrl": "https://docs.rezora.io",
+        "excerpt": "A starting point for setting up Rezora and understanding the main customer workflow.",
+        "content": "Search...Ctrl K\n\nNavigationGet started Welcome to Rezora IO\n\nA starting point for setting up Rezora and understanding the main customer workflow.\n\nRezora IO helps you create AI calling agents, organize contacts, launch campaigns, and review call outcomes from one workspace.",
+        "extractedAt": "2026-12-12T15:00:00.000Z"
+      },
+      {
+        "title": "Quickstart",
+        "category": "getting started",
+        "sourceUrl": "https://docs.rezora.io/getting-started/quickstart",
+        "excerpt": "Use this guide to understand the basic sequence for preparing Rezora before your first AI calling campaign.",
+        "content": "Quickstart - Rezora IO\n\nQuickstart\n\nA short setup path for getting from a new account to a ready campaign.\n\nUse this guide to understand the basic sequence for preparing Rezora before your first AI calling campaign.",
+        "extractedAt": "2026-12-12T15:00:00.000Z"
+      },
+      {
+        "title": "Zapier",
+        "category": "integrations",
+        "sourceUrl": "https://docs.rezora.io/integrations/zapier",
+        "excerpt": "Connect Rezora to thousands of apps and trigger AI calls from your existing workflows.",
+        "content": "Zapier - Rezora IO\n\nIntegrations\n\nZapier\n\nIntegrations\n\nConnect Rezora to thousands of apps and trigger AI calls from your existing workflows.\n\nZapier connects Rezora with CRMs, spreadsheets, forms, databases, and other tools without custom code. Use it when you want another app to send contacts into Rezora, or when you want Rezora call activity to update another system automatically.\n\nWith Zapier, you can build workflows that move contact and call data between Rezora and the tools your team already uses.\n\nBefore creating a Zap, make sure you have:\n\nIn Zapier, create a Zap and search for Rezora. When Zapier asks you to connect your account, sign in with your Rezora login and approve access.\n\nRezora connects to Zapier through a secure login flow. You do not need to create API keys or copy tokens into Zapier. If your Rezora connection expires or is removed, reconnect Rezora from the Zap editor before turning the Zap back on.\n\nA Zap has two main parts:\n\nRezora can be used on either side of the workflow. Another app can trigger Rezora to create a contact or add someone to a campaign, and Rezora can trigger another app when call activity is completed.\n\nUse Rezora as the trigger app when",
+        "extractedAt": "2026-12-12T15:00:00.000Z"
+      },
+      {
+        "title": "Campaigns",
+        "category": "using rezora",
+        "sourceUrl": "https://docs.rezora.io/using-rezora/campaigns",
+        "excerpt": "Campaigns connect an AI agent, contact group, schedule, calling rules, and phone number into a launchable calling workflow.",
+        "content": "Campaigns - Rezora IO\n\nCampaigns\n\nHow Rezora users create, manage, and review calling campaigns.\n\nCampaigns connect an AI agent, contact group, schedule, calling rules, and phone number into a launchable calling workflow.",
+        "extractedAt": "2026-12-12T15:00:00.000Z"
+      }
+    ],
+    "validation": [
+      {
+        "id": "sources_captured",
+        "passed": true,
+        "detail": "5 of 5 source pages captured with a timestamp"
+      },
+      {
+        "id": "min_rows",
+        "passed": true,
+        "detail": "4 verified rows of 4 extracted (minimum 3)"
+      },
+      {
+        "id": "verbatim_excerpts",
+        "passed": true,
+        "detail": "Every excerpt copied word for word from its source page"
+      },
+      {
+        "id": "no_boilerplate",
+        "passed": true,
+        "detail": "No passage repeated across pages"
+      }
+    ],
+    "sourceUrls": [
+      "https://docs.rezora.io",
+      "https://docs.rezora.io/getting-started/quickstart",
+      "https://docs.rezora.io/integrations/zapier",
+      "https://docs.rezora.io/using-rezora/appointments",
+      "https://docs.rezora.io/using-rezora/campaigns"
+    ],
+    "executedAt": "2026-12-12T15:00:00.000Z",
+    "downloads": {
+      "json": "/proof/Uk0PfZg9QJG7xh62OITxyhat0cu8mFbr/data.json",
+      "csv": "/proof/Uk0PfZg9QJG7xh62OITxyhat0cu8mFbr/data.csv"
+    },
+    "reproducibleCode": {
+      "curl": "curl -s -X POST https://api.olostep.com/v1/maps \\\n  -H \"Authorization: Bearer $OLOSTEP_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\":\"https://rezora.io/\",\"top_n\":40}'\n\ncurl -s -X POST https://api.olostep.com/v1/scrapes \\\n  -H \"Authorization: Bearer $OLOSTEP_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url_to_scrape\":\"https://docs.rezora.io\",\"formats\":[\"markdown\"]}'\n\ncurl -s -X POST https://api.olostep.com/v1/scrapes \\\n  -H \"Authorization: Bearer $OLOSTEP_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url_to_scrape\":\"https://docs.rezora.io/getting-started/quickstart\",\"formats\":[\"markdown\"]}'\n\ncurl -s -X POST https://api.olostep.com/v1/scrapes \\\n  -H \"Authorization: Bearer $OLOSTEP_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url_to_scrape\":\"https://docs.rezora.io/integrations/zapier\",\"formats\":[\"markdown\"]}'\n\ncurl -s -X POST https://api.olostep.com/v1/scrapes \\\n  -H \"Authorization: Bearer $OLOSTEP_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url_to_scrape\":\"https://docs.rezora.io/using-rezora/appointments\",\"formats\":[\"markdown\"]}'\n\ncurl -s -X POST https://api.olostep.com/v1/scrapes \\\n  -H \"Authorization: Bearer $OLOSTEP_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url_to_scrape\":\"https://docs.rezora.io/using-rezora/campaigns\",\"formats\":[\"markdown\"]}'",
+      "node": "// Node 18+. Set OLOSTEP_API_KEY in your environment first.\nconst requests = [\n  {\n    \"method\": \"POST\",\n    \"path\": \"/v1/maps\",\n    \"body\": {\n      \"url\": \"https://rezora.io/\",\n      \"top_n\": 40\n    }\n  },\n  {\n    \"method\": \"POST\",\n    \"path\": \"/v1/scrapes\",\n    \"body\": {\n      \"url_to_scrape\": \"https://docs.rezora.io\",\n      \"formats\": [\n        \"markdown\"\n      ]\n    }\n  },\n  {\n    \"method\": \"POST\",\n    \"path\": \"/v1/scrapes\",\n    \"body\": {\n      \"url_to_scrape\": \"https://docs.rezora.io/getting-started/quickstart\",\n      \"formats\": [\n        \"markdown\"\n      ]\n    }\n  },\n  {\n    \"method\": \"POST\",\n    \"path\": \"/v1/scrapes\",\n    \"body\": {\n      \"url_to_scrape\": \"https://docs.rezora.io/integrations/zapier\",\n      \"formats\": [\n        \"markdown\"\n      ]\n    }\n  },\n  {\n    \"method\": \"POST\",\n    \"path\": \"/v1/scrapes\",\n    \"body\": {\n      \"url_to_scrape\": \"https://docs.rezora.io/using-rezora/appointments\",\n      \"formats\": [\n        \"markdown\"\n      ]\n    }\n  },\n  {\n    \"method\": \"POST\",\n    \"path\": \"/v1/scrapes\",\n    \"body\": {\n      \"url_to_scrape\": \"https://docs.rezora.io/using-rezora/campaigns\",\n      \"formats\": [\n        \"markdown\"\n      ]\n    }\n  }\n]\nfor (const r of requests) {\n  const res = await fetch('https://api.olostep.com' + r.path, {\n    method: r.method,\n    headers: { Authorization: 'Bearer ' + process.env.OLOSTEP_API_KEY, 'Content-Type': 'application/json' },\n    body: r.body ? JSON.stringify(r.body) : undefined,\n  })\n  console.log(r.path, res.status, (await res.json()).credits_consumed)\n}\n"
+    },
+    "cta": {
+      "label": "Run this yourself with Olostep",
+      "url": "https://www.olostep.com"
+    },
+    "token": "Uk0PfZg9QJG7xh62OITxyhat0cu8mFbr",
+    "status": "draft"
+  }
+}

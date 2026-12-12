@@ -1,0 +1,18 @@
+{
+ "label": "captured",
+ "endpoint": "scrapes",
+ "url": "https://docs.rezora.io",
+ "provenance": "Captured live 2026-12-12 ~20:15 IST via Olostep batch scraping (connected tool). Homepages in html (batch_mfix5trntfvc); docs and homepage markdown (batch_rkk6lez3kvc7). Unmodified. Email addresses removed.",
+ "response": {
+  "id": null,
+  "url_to_scrape": "https://docs.rezora.io",
+  "result": {
+   "html_content": null,
+   "markdown_content": "> ## Documentation Index\n>\n> Fetch the complete documentation index at: [/llms.txt](/llms.txt)\n>\n> Use this file to discover all available pages before exploring further.\n\n[Rezora IO home page![light logo](https://mintcdn.com/rezoraio/MLJjtvaeeh4_WxRL/assets/brand/rezora-logo-light.svg?fit=max&auto=format&n=MLJjtvaeeh4_WxRL&q=85&s=0d7c7e9587507a06ac71cf08d00232e3)![dark logo](https://mintcdn.com/rezoraio/MLJjtvaeeh4_WxRL/assets/brand/rezora-logo-dark.svg?fit=max&auto=format&n=MLJjtvaeeh4_WxRL&q=85&s=d63c0a257c4c65b61df85e9194b3707b)](https://rezora.io)\n\nSearch...Ctrl K\n\nSearch...\n\nNavigationGet started Welcome to Rezora IO\n\n[Docs](/) [API Reference](/api-reference/agents/get-agent) [Changelog](/changelog)\n\n### Get started\n\n- [Welcome to Rezora IO](/)\n- [Quickstart](/getting-started/quickstart)\n- [Dashboard](/getting-started/dashboard)\n\n### Core workflow\n\n- [AI Agents](/using-rezora/ai-agents)\n- [Contacts](/using-rezora/contacts)\n- [Campaigns](/using-rezora/campaigns)\n- [Call History](/using-rezora/call-history)\n- [Appointments](/using-rezora/appointments)\n\n### Integrations\n\n- [Cal.com](/integrations/cal-com)\n- [Zapier](/integrations/zapier)\n\n### Account\n\n- [Settings](/account/settings)\n- [Billing and Credits](/account/billing-and-credits)\n\nGet started\n\n# Welcome to Rezora IO\n\nA starting point for setting up Rezora and understanding the main customer workflow.\n\nRezora IO helps you create AI calling agents, organize contacts, launch campaigns, and review call outcomes from one workspace.\n\n- Review the main dashboard and campaign status.\n- Create agents and contact groups before launching campaigns.\n- Track call history, appointments, billing, and account settings.\n\n[Quickstart Next: Quickstart](/getting-started/quickstart)\n\n[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=rezoraio)",
+   "page_metadata": {
+    "status_code": 200
+   }
+  },
+  "credits_consumed": null
+ }
+}

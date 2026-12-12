@@ -1,0 +1,18 @@
+{
+ "label": "captured",
+ "endpoint": "scrapes",
+ "url": "https://docs.rezora.io/using-rezora/campaigns",
+ "provenance": "Captured live 2026-12-12 ~20:15 IST via Olostep batch scraping (connected tool). Homepages in html (batch_mfix5trntfvc); docs and homepage markdown (batch_rkk6lez3kvc7). Unmodified. Email addresses removed.",
+ "response": {
+  "id": null,
+  "url_to_scrape": "https://docs.rezora.io/using-rezora/campaigns",
+  "result": {
+   "html_content": null,
+   "markdown_content": "Campaigns - Rezora IO  \n\n> Documentation Index\n> -------------------\n> \n> Fetch the complete documentation index at: [/llms.txt](/llms.txt)\n> \n> Use this file to discover all available pages before exploring further.\n\n[Rezora IO home page![light logo](https://mintcdn.com/rezoraio/MLJjtvaeeh4_WxRL/assets/brand/rezora-logo-light.svg?fit=max&auto=format&n=MLJjtvaeeh4_WxRL&q=85&s=0d7c7e9587507a06ac71cf08d00232e3)![dark logo](https://mintcdn.com/rezoraio/MLJjtvaeeh4_WxRL/assets/brand/rezora-logo-dark.svg?fit=max&auto=format&n=MLJjtvaeeh4_WxRL&q=85&s=d63c0a257c4c65b61df85e9194b3707b)](https://rezora.io)\n\nSearch...\n\n⌘K\n\nSearch...\n\nNavigation\n\nCore workflow\n\nCampaigns\n\n[Docs\n\n](/)[API Reference\n\n](/api-reference/agents/get-agent)[Changelog\n\n](/changelog)\n\nCore workflow\n\nCampaigns\n=========\n\nHow Rezora users create, manage, and review calling campaigns.\n\nCampaigns connect an AI agent, contact group, schedule, calling rules, and phone number into a launchable calling workflow.\n\n*   Create campaigns with the campaign wizard.\n*   Select an agent, contact group, calling rules, and phone number.\n*   Pause, resume, or delete campaigns from the campaign list.\n*   Open campaign details, retry status, schedules, and completed campaign reports.",
+   "page_metadata": {
+    "status_code": 200
+   }
+  },
+  "credits_consumed": null
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "label": "captured",
+ "endpoint": "scrapes",
+ "url": "https://docs.rezora.io/getting-started/quickstart",
+ "provenance": "Captured live 2026-12-12 ~20:15 IST via Olostep batch scraping (connected tool). Homepages in html (batch_mfix5trntfvc); docs and homepage markdown (batch_rkk6lez3kvc7). Unmodified. Email addresses removed.",
+ "response": {
+  "id": null,
+  "url_to_scrape": "https://docs.rezora.io/getting-started/quickstart",
+  "result": {
+   "html_content": null,
+   "markdown_content": "Quickstart - Rezora IO  \n\n> Documentation Index\n> -------------------\n> \n> Fetch the complete documentation index at: [/llms.txt](/llms.txt)\n> \n> Use this file to discover all available pages before exploring further.\n\n[Rezora IO home page![light logo](https://mintcdn.com/rezoraio/MLJjtvaeeh4_WxRL/assets/brand/rezora-logo-light.svg?fit=max&auto=format&n=MLJjtvaeeh4_WxRL&q=85&s=0d7c7e9587507a06ac71cf08d00232e3)![dark logo](https://mintcdn.com/rezoraio/MLJjtvaeeh4_WxRL/assets/brand/rezora-logo-dark.svg?fit=max&auto=format&n=MLJjtvaeeh4_WxRL&q=85&s=d63c0a257c4c65b61df85e9194b3707b)](https://rezora.io)\n\nSearch...\n\n⌘K\n\nSearch...\n\nNavigation\n\nGet started\n\nQuickstart\n\n[Docs\n\n](/)[API Reference\n\n](/api-reference/agents/get-agent)[Changelog\n\n](/changelog)\n\nGet started\n\nQuickstart\n==========\n\nA short setup path for getting from a new account to a ready campaign.\n\nUse this guide to understand the basic sequence for preparing Rezora before your first AI calling campaign.\n\n*   Confirm your profile and company details.\n*   Create or choose an AI agent.\n*   Import contacts into a contact group.\n*   Create a campaign, choose calling rules, and review before launch.",
+   "page_metadata": {
+    "status_code": 200
+   }
+  },
+  "credits_consumed": null
+ }
+}

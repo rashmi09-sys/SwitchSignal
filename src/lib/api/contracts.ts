@@ -51,6 +51,8 @@ export interface OpportunityView {
   score: null | { total: number; eligible: boolean; dimensions: Array<{ id: string; score: number; max: number; why: string }> }
   explanation: Opportunity['explanation']
   proofPageToken: string | null
+  /** Proof execution history: each Olostep operation the proof ran, without raw request bodies. */
+  executions: Array<{ method: 'GET' | 'POST'; endpoint: string; target: string | null }>
 }
 
 export function toOpportunityView(o: Opportunity): OpportunityView {
@@ -79,6 +81,10 @@ export function toOpportunityView(o: Opportunity): OpportunityView {
     score: o.score && { total: o.score.total, eligible: o.score.eligible, dimensions: o.score.dimensions },
     explanation: o.explanation,
     proofPageToken: o.proofPageToken,
+    executions: (o.proof?.requests ?? []).map((r) => {
+      const b = (r.body ?? {}) as { url_to_scrape?: string; url?: string }
+      return { method: r.method, endpoint: r.path, target: b.url_to_scrape ?? b.url ?? null }
+    }),
   }
 }
 
@@ -161,4 +167,52 @@ export interface CreditsView {
   /** From GET /user/credits/info when the REST API is reachable; otherwise null with the reason. */
   account: { remaining: number; asOf: string } | { remaining: null; reason: string }
   session: CreditSummary
+}
+
+// ---------- Dashboard ----------
+
+export interface DashboardView {
+  prospects: { total: number; verified: number; partial: number; rejected: number; insufficient: number; errors: number; readyForReview: number; outreachDrafts: number }
+  signals: { listed: number; screenedOut: number; examined: number; qualified: number; reviewOnly: number; rejected: number; byCompetitor: Record<string, { listed: number; examined: number; qualified: number }> }
+  rejectionReasons: Array<{ reason: string; count: number }>
+  credits: { session: CreditSummary; account: CreditsView['account'] }
+}
+
+export function toDashboardView(opps: Opportunity[], run: { screened: Array<{ issue: { url: string } }>; examined: CompetitorOpportunity[]; counts: { listed: number; screenedOut: number; examined: number; qualified: number; reviewOnly: number; rejected: number } } | null, credits: DashboardView['credits']): DashboardView {
+  const st = (s: Opportunity['state']) => opps.filter((o) => o.state === s).length
+  const reasons = new Map<string, number>()
+  for (const o of opps) if (o.rejection) reasons.set(o.rejection.reason, (reasons.get(o.rejection.reason) ?? 0) + 1)
+  const byCompetitor: DashboardView['signals']['byCompetitor'] = {}
+  const repoOf = (u: string) => u.replace('https://github.com/', '').split('/').slice(0, 2).join('/')
+  for (const s of run?.screened ?? []) {
+    const k = repoOf(s.issue.url)
+    byCompetitor[k] ??= { listed: 0, examined: 0, qualified: 0 }
+    byCompetitor[k].listed++
+  }
+  for (const e of run?.examined ?? []) {
+    const k = repoOf(e.issue.url)
+    byCompetitor[k] ??= { listed: 0, examined: 0, qualified: 0 }
+    byCompetitor[k].examined++
+    if (e.decision === 'QUALIFIED') byCompetitor[k].qualified++
+  }
+  return {
+    prospects: {
+      total: opps.length,
+      verified: opps.filter((o) => o.proof?.status === 'VERIFIED').length,
+      partial: st('PARTIAL'),
+      rejected: st('REJECTED'),
+      insufficient: st('INSUFFICIENT_EVIDENCE'),
+      errors: st('ERROR'),
+      readyForReview: st('READY_FOR_REVIEW'),
+      outreachDrafts: opps.reduce((n, o) => n + (o.outreach?.drafts.length ?? 0), 0),
+    },
+    signals: { listed: run?.counts.listed ?? 0, screenedOut: run?.counts.screenedOut ?? 0, examined: run?.counts.examined ?? 0, qualified: run?.counts.qualified ?? 0, reviewOnly: run?.counts.reviewOnly ?? 0, rejected: run?.counts.rejected ?? 0, byCompetitor },
+    rejectionReasons: [...reasons].map(([reason, count]) => ({ reason, count })).sort((a, b) => b.count - a.count),
+    credits,
+  }
+}
+
+/** Proof page as the team sees it before approval (internal). The public route stays 404 until approved. */
+export function toProofDraftView(page: ProofPage | undefined): (ProofPage['content'] & { token: string; status: ProofPage['status'] }) | null {
+  return page ? { ...page.content, token: page.token, status: page.status } : null
 }

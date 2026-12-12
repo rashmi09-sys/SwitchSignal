@@ -73,7 +73,14 @@ test('signals: classification keeps observation, interpretation and action apart
   assert.equal(closed.stillRelevant, false)
   const vague = classifyIssue({ ...base, title: 'Question', body: 'How do I set the API key?' }, now)
   assert.equal(vague.category, 'E_insufficient_evidence')
-  assert.deepEqual(testableUrls('see https://github.com/x and http://localhost:3000 and https://ok.test/page.'), ['https://ok.test/page'])
+  // Live patterns (2026-12-12): proxy-wrapped targets, promotional references, truncated URLs.
+  const body = [
+    'curl -i "https://r.jina.ai/http://ok.test/page" returned HTTP 200 with an empty Markdown body',
+    'If you want to see how other projects handled the same problems, [the audits](https://ref.test/audits/) show it.',
+    'Scraping https://github.com/x and http://localhost:3000 fails',
+    'Scraping URL "https://www.site.test/..." loops forever',
+  ].join('\n')
+  assert.deepEqual(testableUrls(body), ['http://ok.test/page'])
 })
 
 test('signals: a complaint test never claims we reproduced the competitor failure', () => {

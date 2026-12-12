@@ -1,0 +1,16 @@
+{
+ "label": "captured",
+ "endpoint": "maps",
+ "url": "https://meetluminary.ai/",
+ "provenance": "Captured live 2026-12-12 via the Olostep connected tool create_map (top_n 40). Unmodified.",
+ "response": {
+  "id": null,
+  "urls_count": 3,
+  "urls": [
+   "https://meetluminary.ai/",
+   "https://meetluminary.ai/waitlist/",
+   "https://meetluminary.ai/waitlist"
+  ],
+  "credits_consumed": null
+ }
+}

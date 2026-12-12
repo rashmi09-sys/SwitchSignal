@@ -2,8 +2,7 @@ import type { ComplaintTest, Signal } from '../../types/index.ts'
 import type { OlostepClient } from '../olostep/client.ts'
 import { OlostepError } from '../olostep/errors.ts'
 import { isFatal } from '../recipes/capture.ts'
-import { checkPublicUrl } from '../security/url.ts'
-import { classifyIssue, complaintTest } from './github.ts'
+import { classifyIssue, complaintTest, failureUrls } from './github.ts'
 
 /**
  * Mode A: competitor pain discovery from public GitHub issues, fetched through Olostep.
@@ -58,6 +57,8 @@ export interface CompetitorOpportunity {
   reasons: string[]
   outreachAllowed: boolean
   capturedAt: string
+  /** How the issue was chosen for a full read: by the screening rules or manually. */
+  triage?: string
 }
 
 export interface ModeARun {
@@ -138,14 +139,30 @@ export function parseProfile(markdown: string, login: string): AuthorProfile {
   const org = /\[@([A-Za-z0-9-]+)\]\((?:https:\/\/github\.com)?\/([A-Za-z0-9-]+)\)/.exec(markdown)
   const atItem = /^\*\s+@([A-Za-z0-9-]+)\s*$/m.exec(markdown)
   const site = /^\*\s+\[?(https?:\/\/[^\s\])]+)/m.exec(markdown)
-  const company = org?.[1] ?? atItem?.[1] ?? null
+  const website = site?.[1] ?? null
+  // A company's own account: the login equals its website's domain name (live: PodWarden -> podwarden.com).
+  let ownSite: string | null = null
+  if (website) {
+    try {
+      const host = new URL(website).hostname.replace(/^www\./, '')
+      if (host.split('.')[0]!.toLowerCase() === login.toLowerCase()) ownSite = host
+    } catch {
+      /* not a URL */
+    }
+  }
+  const company = org?.[1] ?? atItem?.[1] ?? ownSite
+  const companyEvidence = org?.[1] || atItem?.[1]
+    ? `Organization link @${company} on https://github.com/${login}`
+    : ownSite
+      ? `The account ${login} lists its own website ${ownSite} (account name matches the domain)`
+      : null
   return {
     login,
     url: `https://github.com/${login}`,
     name: nameLine?.[1]?.replace(/^#+\s*/, '').trim() ?? null,
     company,
-    companyEvidence: company ? `Organization link @${company} on https://github.com/${login}` : null,
-    website: site?.[1] ?? null,
+    companyEvidence,
+    website,
   }
 }
 
@@ -187,48 +204,15 @@ export async function runModeA(o: ModeAOptions): Promise<ModeARun> {
   const { items, total } = parseIssueList(list.result.markdown_content ?? '', o.repo)
   if (!items.length) notes.push('The issue search page returned no parsable issues.')
   const examined: CompetitorOpportunity[] = []
-  let proofsRun = 0
 
+  let proofsRun = 0
   for (const issue of items.slice(0, o.maxIssues)) {
-    const rec: CompetitorOpportunity = { issue, page: null, profile: null, signal: null, test: null, decision: 'REJECTED', reasons: [], outreachAllowed: false, capturedAt: now().toISOString() }
-    examined.push(rec)
-    try {
-      const p = await o.client.scrape({ url_to_scrape: issue.url, formats: ['markdown'] }, { prospectId: 'modeA' })
-      rec.page = parseIssuePage(p.result.markdown_content ?? '', issue.url)
-      rec.signal = classifyIssue(
-        { url: issue.url, title: rec.page.title || issue.title, body: rec.page.body, state: rec.page.state === 'closed' ? 'closed' : 'open', createdAt: rec.page.openedAt ?? issue.openedAt, updatedAt: issue.updatedAt, capturedAt: rec.capturedAt },
-        now(),
-      )
-      const cheapRejections = preProfileRejections(rec, now())
-      // Only spend on a profile when nothing else has already ruled the issue out.
-      const worthProfiling = rec.signal.technicallyTestable || rec.signal.category === 'A_explicit_switching_intent'
-      if (!cheapRejections.length && worthProfiling && (rec.page.author ?? issue.author)) {
-        const login = rec.page.author ?? issue.author
-        const prof = await o.client.scrape({ url_to_scrape: `https://github.com/${login}`, formats: ['markdown'] }, { prospectId: 'modeA' })
-        rec.profile = parseProfile(prof.result.markdown_content ?? '', login)
-        if (rec.profile.company) {
-          rec.signal.companyAssociation = { company: rec.profile.company, evidence: rec.profile.companyEvidence }
-          rec.signal.identityConfidence = 'probable'
-        }
-      }
-      // Re-test only testable, open, unresolved issues.
-      const url = rec.signal.technicallyTestable ? firstTestableUrl(rec.page.body) : null
-      if (url && !cheapRejections.length) {
-        const r = await o.client.scrape({ url_to_scrape: url, formats: ['markdown'] }, { prospectId: 'modeA' })
-        proofsRun++
-        const a = assessReTest(r.result.markdown_content ?? null, r.result.page_metadata?.status_code ?? null)
-        rec.test = complaintTest(rec.signal, { ran: `Olostep scrape of ${url} (markdown) on ${now().toISOString().slice(0, 10)}`, observed: a.observed, outcome: a.outcome })
-      } else {
-        rec.test = complaintTest(rec.signal, null)
-      }
-      qualify(rec, now())
-    } catch (e) {
-      if (isFatal(e)) {
-        notes.push(`Stopped: ${(e as Error).message}`)
-        rec.reasons.push(`Not finished: ${(e as Error).message}`)
-        break
-      }
-      rec.reasons.push(`Could not read the issue: ${e instanceof OlostepError ? e.message : String(e)}`)
+    const r = await examineIssue(o.client, issue, now)
+    examined.push(r.record)
+    proofsRun += r.proofRan ? 1 : 0
+    if (r.fatal) {
+      notes.push(r.fatal)
+      break
     }
   }
   const count = (d: ModeADecision) => examined.filter((x) => x.decision === d).length
@@ -245,13 +229,118 @@ export async function runModeA(o: ModeAOptions): Promise<ModeARun> {
   }
 }
 
-function firstTestableUrl(body: string): string | null {
-  const urls = (body.match(/https?:\/\/[^\s)>\]"'`\\]+/g) ?? []).map((u) => u.replace(/[.,;:]+$/, ''))
-  for (const u of urls) {
-    const c = checkPublicUrl(u)
-    if (c.ok && !/(^|\.)github(usercontent)?\.com$|(^|\.)firecrawl\.dev$/.test(c.url.hostname)) return c.url.toString()
+/** Issue page -> classification -> (profile) -> (Olostep re-test) -> qualification, for one issue. */
+export async function examineIssue(client: OlostepClient, issue: IssueListItem, now: () => Date, triage = 'rules'): Promise<{ record: CompetitorOpportunity; proofRan: boolean; fatal: string | null }> {
+  const rec: CompetitorOpportunity = { issue, page: null, profile: null, signal: null, test: null, decision: 'REJECTED', reasons: [], outreachAllowed: false, capturedAt: now().toISOString(), triage }
+  let proofRan = false
+  try {
+    const p = await client.scrape({ url_to_scrape: issue.url, formats: ['markdown'] }, { prospectId: 'modeA' })
+    rec.page = parseIssuePage(p.result.markdown_content ?? '', issue.url)
+    rec.signal = classifyIssue(
+      { url: issue.url, title: rec.page.title || issue.title, body: rec.page.body, state: rec.page.state === 'closed' ? 'closed' : 'open', createdAt: rec.page.openedAt ?? issue.openedAt, updatedAt: issue.updatedAt, capturedAt: rec.capturedAt },
+      now(),
+    )
+    const cheapRejections = preProfileRejections(rec, now())
+    const worthProfiling = rec.signal.technicallyTestable || rec.signal.category === 'A_explicit_switching_intent'
+    const login = rec.page.author ?? issue.author
+    // Only spend on a profile when nothing else has already ruled the issue out.
+    if (!cheapRejections.length && worthProfiling && login) {
+      const prof = await client.scrape({ url_to_scrape: `https://github.com/${login}`, formats: ['markdown'] }, { prospectId: 'modeA' })
+      rec.profile = parseProfile(prof.result.markdown_content ?? '', login)
+      if (rec.profile.company) {
+        rec.signal.companyAssociation = { company: rec.profile.company, evidence: rec.profile.companyEvidence }
+        rec.signal.identityConfidence = 'probable'
+      }
+    }
+    // Re-test only when the author is tied to a company: a re-test cannot rescue a lead with no one to contact.
+    const url = rec.signal.technicallyTestable ? firstTestableUrl(rec.page.body) : null
+    if (url && !cheapRejections.length && rec.signal.identityConfidence !== 'none') {
+      const r = await client.scrape({ url_to_scrape: url, formats: ['markdown'] }, { prospectId: 'modeA' })
+      proofRan = true
+      const a = assessReTest(r.result.markdown_content ?? null, r.result.page_metadata?.status_code ?? null)
+      rec.test = complaintTest(rec.signal, { ran: `Olostep scrape of ${url} (markdown) on ${now().toISOString().slice(0, 10)}`, observed: a.observed, outcome: a.outcome })
+    } else {
+      rec.test = complaintTest(rec.signal, null)
+    }
+    qualify(rec, now())
+    return { record: rec, proofRan, fatal: null }
+  } catch (e) {
+    if (isFatal(e)) {
+      rec.reasons.push(`Not finished: ${(e as Error).message}`)
+      return { record: rec, proofRan, fatal: `Stopped: ${(e as Error).message}` }
+    }
+    rec.reasons.push(`Could not read the issue: ${e instanceof OlostepError ? e.message : String(e)}`)
+    return { record: rec, proofRan, fatal: null }
   }
-  return null
+}
+
+export interface MultiRun {
+  startedAt: string
+  finishedAt: string
+  searches: Array<{ repo: string; query: string; listUrl: string; totalMatching: number | null; listed: number }>
+  /** Every unique issue seen, with the screening outcome. Screened-out issues keep their reason. */
+  screened: Array<{ issue: IssueListItem; fetched: boolean; reason: string | null }>
+  examined: CompetitorOpportunity[]
+  counts: { listed: number; screenedOut: number; examined: number; qualified: number; reviewOnly: number; rejected: number; proofsRun: number }
+  notes: string[]
+}
+
+/** Several competitors at once: search -> screen -> examine. `extra` issues are examined even if screening would skip them (labelled). */
+export async function runModeAMulti(o: { client: OlostepClient; searches: Array<{ repo: string; query: string }>; maxExamined: number; extra?: string[]; now?: () => Date }): Promise<MultiRun> {
+  const now = o.now ?? (() => new Date())
+  const startedAt = now().toISOString()
+  const searches: MultiRun['searches'] = []
+  const all = new Map<string, IssueListItem>()
+  const notes: string[] = []
+  for (const q of o.searches) {
+    const listUrl = issueSearchUrl(q.repo, q.query)
+    try {
+      const list = await o.client.scrape({ url_to_scrape: listUrl, formats: ['markdown'], wait_before_scraping: 3000 }, { prospectId: 'modeA' })
+      const { items, total } = parseIssueList(list.result.markdown_content ?? '', q.repo)
+      searches.push({ ...q, listUrl, totalMatching: total, listed: items.length })
+      for (const i of items) if (!all.has(i.url)) all.set(i.url, i)
+    } catch (e) {
+      if (isFatal(e)) throw e
+      notes.push(`Search ${q.repo} "${q.query}" failed: ${(e as Error).message}`)
+      searches.push({ ...q, listUrl, totalMatching: null, listed: 0 })
+    }
+  }
+  const screened: MultiRun['screened'] = []
+  const toExamine: Array<{ issue: IssueListItem; triage: string }> = []
+  const extra = new Set(o.extra ?? [])
+  for (const i of all.values()) {
+    const s = screenIssue(i, now())
+    const forced = extra.has(i.url)
+    screened.push({ issue: i, fetched: s.fetch || forced, reason: s.fetch ? null : (s as { reason: string }).reason })
+    if (s.fetch) toExamine.push({ issue: i, triage: 'rules' })
+    else if (forced) toExamine.push({ issue: i, triage: `manual (rules said: ${(s as { reason: string }).reason})` })
+  }
+  const examined: CompetitorOpportunity[] = []
+  let proofsRun = 0
+  for (const { issue, triage } of toExamine.slice(0, o.maxExamined)) {
+    const r = await examineIssue(o.client, issue, now, triage)
+    examined.push(r.record)
+    proofsRun += r.proofRan ? 1 : 0
+    if (r.fatal) {
+      notes.push(r.fatal)
+      break
+    }
+  }
+  if (toExamine.length > o.maxExamined) notes.push(`${toExamine.length - o.maxExamined} screened-in issues not examined (limit ${o.maxExamined}).`)
+  const count = (d: ModeADecision) => examined.filter((x) => x.decision === d).length
+  return {
+    startedAt,
+    finishedAt: now().toISOString(),
+    searches,
+    screened,
+    examined,
+    counts: { listed: all.size, screenedOut: screened.filter((x) => !x.fetched).length, examined: examined.length, qualified: count('QUALIFIED'), reviewOnly: count('REVIEW_ONLY'), rejected: count('REJECTED'), proofsRun },
+    notes,
+  }
+}
+
+function firstTestableUrl(body: string): string | null {
+  return failureUrls(body)[0] ?? null
 }
 
 function preProfileRejections(rec: CompetitorOpportunity, now: Date): string[] {
@@ -280,4 +369,29 @@ export function qualify(rec: CompetitorOpportunity, now: Date): void {
   const hard = reasons.some((x) => /closed|fix is already|No activity|not a sales lead|does not describe|not checked/.test(x))
   rec.outreachAllowed = reasons.length === 0
   rec.decision = rec.outreachAllowed ? 'QUALIFIED' : hard ? 'REJECTED' : 'REVIEW_ONLY'
+}
+
+// ---------- Multi-competitor screening (Phase 2B) ----------
+
+const SPAM_OR_LISTING = /\b(listed on|listing on|claim \/ update|badge|config generator|setup guide for|trust registry|security assessment|opentrustbench|monetization support|token metering|tool definitions over time|1-click)\b|@[a-z0-9.-]+\.[a-z]{2,}/i
+const WEB_DATA_PROBLEM = /\b(extract\w*|scrap\w*|crawl\w*|fetch\w*|blocked|anti-?bot|cloudflare|empty (markdown|results?|content)|missing|pdf|office document|credits?|token usage|payment required|402|pric\w*|time(d)? ?out|never return|stale cache|malformed|javascript|spa\b|dynamic)\b/i
+
+const SELF_HOSTED_TITLE = /\[self-host\]|self-?hosted|firecrawl-local|\bserve:|\bdocker\b|kubernetes|nuq-?worker|playwright-service|egress proxy|ALLOW_PRIVATE_IP/i
+const FEATURE_OR_INTERNAL = /^\s*\[feat\]|\bfeature( request)?\b|^\s*(rfc|proposal)\b|\bconfig option\b|\bdump\(\)|load\(\)|\bsdk\b.*\b(timeout|silently|types?)\b|getCrawlStatus|tryFetchSitemapLinks|robots\.txt|liveness|readiness|inputSchema|outputSchema|authorization surfaces|tool descriptions?|py\.typed/i
+
+export type ScreenOutcome = { fetch: true } | { fetch: false; reason: string }
+
+/**
+ * Cheap, deterministic triage from the issue list alone, before spending a credit on the issue page.
+ * Never promotes anything: it only decides which issues are worth reading in full.
+ */
+export function screenIssue(i: IssueListItem, now: Date): ScreenOutcome {
+  const title = i.title.trim()
+  const updated = i.updatedAt ? Date.parse(i.updatedAt) : NaN
+  if (Number.isFinite(updated) && (now.getTime() - updated) / 86_400_000 > FRESH_DAYS) return { fetch: false, reason: `No activity for more than ${FRESH_DAYS} days.` }
+  if (title.replace(/\[[^\]]*\]/g, '').trim().length < 8 || SPAM_OR_LISTING.test(title)) return { fetch: false, reason: 'Spam, empty title or a directory/listing request, not a customer problem.' }
+  if (SELF_HOSTED_TITLE.test(title)) return { fetch: false, reason: 'Self-hosted or local deployment issue: a maintainer fix, not a provider switch, is the likely path.' }
+  if (FEATURE_OR_INTERNAL.test(title)) return { fetch: false, reason: 'Feature request, proposal or library-internal bug, not a reported failure to get data.' }
+  if (!WEB_DATA_PROBLEM.test(title)) return { fetch: false, reason: 'Not about getting data from the web (SDK, docs, typing or tooling).' }
+  return { fetch: true }
 }

@@ -1,0 +1,2159 @@
+{
+  "_meta": {
+    "source": "real-captures",
+    "what": "Mode A across 7 competitor repositories: every listed issue with its screening outcome, and full examinations",
+    "captured": "2026-12-12 through the Olostep connected tool (MCP), replayed through this codebase. Not a live REST run."
+  },
+  "data": {
+    "competitorRepo": "multiple",
+    "query": "see searches",
+    "listUrl": "",
+    "startedAt": "2026-12-12T15:00:00.000Z",
+    "finishedAt": "2026-12-12T15:00:00.000Z",
+    "totalMatching": null,
+    "counts": {
+      "examined": 24,
+      "qualified": 0,
+      "reviewOnly": 0,
+      "rejected": 24,
+      "proofsRun": 0
+    },
+    "notes": [],
+    "signals": [
+      {
+        "issue": {
+          "number": 6199,
+          "title": "v2 search: the request `timeout` does not reach the result scrapes, which fall back to 300 s",
+          "url": "https://github.com/firecrawl/firecrawl/issues/6199",
+          "author": "author-058",
+          "openedAt": "2026-12-03T00:00:00.000Z",
+          "updatedAt": "2026-12-03T00:00:00.000Z"
+        },
+        "category": "B_active_technical_pain",
+        "observation": "A public issue titled \"v2 search: the request `timeout` does not reach the result scrapes, which fall back to 300 s\" was opened 2026-12-03T00:00:00.000Z and is open.",
+        "interpretation": "The author reports a technical problem. A complaint is not evidence that they want to switch.",
+        "action": "Do not contact. No public link between this author and a company.",
+        "selfHosted": true,
+        "linkedFixes": [
+          "https://github.com/firecrawl/firecrawl/pull/6307",
+          "https://github.com/firecrawl/firecrawl/pull/6216"
+        ],
+        "company": {
+          "name": null,
+          "evidence": null,
+          "confidence": "none"
+        },
+        "retest": {
+          "ran": null,
+          "outcome": "INCONCLUSIVE",
+          "observed": null,
+          "limitations": [
+            "We did not run the competitor. Their failure is as reported by the issue author, not reproduced by us.",
+            "One successful run on one page does not show Olostep is better in general.",
+            "The author is not linked to any company, so this is not a sales lead."
+          ]
+        },
+        "decision": "REJECTED",
+        "reasons": [
+          "A fix is already in progress (https://github.com/firecrawl/firecrawl/pull/6307, https://github.com/firecrawl/firecrawl/pull/6216).",
+          "The author runs the self-hosted version. A fix from the maintainers, not a new provider, is the likely path.",
+          "Author's company not checked: the issue was already ruled out.",
+          "Re-test not run: the issue was already ruled out."
+        ],
+        "outreachAllowed": false
+      },
+      {
+        "issue": {
+          "number": 5759,
+          "title": "[Bug] PDF scrape returns only page headers for a text-layer PDF (auto and OCR modes)",
+          "url": "https://github.com/firecrawl/firecrawl/issues/5759",
+          "author": "author-078",
+          "openedAt": "2026-11-16T00:00:00.000Z",
+          "updatedAt": "2026-11-20T00:00:00.000Z"
+        },
+        "category": "D_potential_fit",
+        "observation": "A public issue titled \"[Bug] PDF scrape returns only page headers for a text-layer PDF (auto and OCR modes)\" was opened 2026-11-16T00:00:00.000Z and is open.",
+        "interpretation": "Not enough to act on.",
+        "action": "Do not contact. No public link between this author and a company.",
+        "selfHosted": false,
+        "linkedFixes": [
+          "https://github.com/firecrawl/firecrawl/pull/6107"
+        ],
+        "company": {
+          "name": null,
+          "evidence": null,
+          "confidence": "none"
+        },
+        "retest": {
+          "ran": null,
+          "outcome": "UNSUPPORTED",
+          "observed": null,
+          "limitations": [
+            "We did not run the competitor. Their failure is as reported by the issue author, not reproduced by us.",
+            "One successful run on one page does not show Olostep is better in general.",
+            "The author is not linked to any company, so this is not a sales lead."
+          ]
+        },
+        "decision": "REJECTED",
+        "reasons": [
+          "A fix is already in progress (https://github.com/firecrawl/firecrawl/pull/6107).",
+          "Author's company not checked: the issue was already ruled out.",
+          "No public page in the report that Olostep could re-test."
+        ],
+        "outreachAllowed": false
+      },
+      {
+        "issue": {
+          "number": 5468,
+          "title": "[Bug] `GET /v2/agent/{id}` sometimes has no `creditsUsed` on the first `completed` response",
+          "url": "https://github.com/firecrawl/firecrawl/issues/5468",
+          "author": "author-079",
+          "openedAt": "2026-10-30T00:00:00.000Z",
+          "updatedAt": "2026-10-30T00:00:00.000Z"
+        },
+        "category": "C_commercial_friction",
+        "observation": "A public issue titled \"[Bug] `GET /v2/agent/{id}` sometimes has no `creditsUsed` on the first `completed` response\" was opened 2026-10-30T00:00:00.000Z and is open.",
+        "interpretation": "The author mentions cost or limits. This may or may not affect a buying decision.",
+        "action": "Do not contact. No public link between this author and a company.",
+        "selfHosted": false,
+        "linkedFixes": [
+          "https://github.com/firecrawl/firecrawl/pull/5476"
+        ],
+        "company": {
+          "name": null,
+          "evidence": null,
+          "confidence": "none"
+        },
+        "retest": {
+          "ran": null,
+          "outcome": "UNSUPPORTED",
+          "observed": null,
+          "limitations": [
+            "We did not run the competitor. Their failure is as reported by the issue author, not reproduced by us.",
+            "One successful run on one page does not show Olostep is better in general.",
+            "The author is not linked to any company, so this is not a sales lead."
+          ]
+        },
+        "decision": "REJECTED",
+        "reasons": [
+          "A fix is already in progress (https://github.com/firecrawl/firecrawl/pull/5476).",
+          "Author's company not checked: the issue was already ruled out.",
+          "No public page in the report that Olostep could re-test."
+        ],
+        "outreachAllowed": false
+      },
+      {
+        "issue": {
+          "number": 3552,
+          "title": "[Bug] firecrawl agent fails with \"Refusal: Error: Agent reached max credits\" on every SPA careers URL, regardless of model or credit cap",
+          "url": "https://github.com/firecrawl/firecrawl/issues/3552",
+          "author": "author-080",
+          "openedAt": "2026-05-18T00:00:00.000Z",
+          "updatedAt": "2026-10-10T00:00:00.000Z"
+        },
+        "category": "C_commercial_friction",
+        "observation": "A public issue titled \"[Bug] firecrawl agent fails with \"Refusal: Error: Agent reached max credits\" on every SPA careers URL, regardless of model or credit cap\" was opened 2026-05-18T00:00:00.000Z and is open.",
+        "interpretation": "The author mentions cost or limits. This may or may not affect a buying decision.",
+        "action": "Do not contact. No public link between this author and a company.",
+        "selfHosted": false,
+        "linkedFixes": [],
+        "company": {
+          "name": null,
+          "evidence": null,
+          "confidence": "none"
+        },
+        "retest": {
+          "ran": null,
+          "outcome": "INCONCLUSIVE",
+          "observed": null,
+          "limitations": [
+            "We did not run the competitor. Their failure is as reported by the issue author, not reproduced by us.",
+            "One successful run on one page does not show Olostep is better in general.",
+            "The author is not linked to any company, so this is not a sales lead."
+          ]
+        },
+        "decision": "REJECTED",
+        "reasons": [
+          "The author's public profile names no company, so this is not a sales lead.",
+          "Re-test not run: the issue was already ruled out."
+        ],
+        "outreachAllowed": false
+      },
+      {
+        "issue": {
+          "number": 5963,
+          "title": "firecrawl-local: Cloudflare challenge interstitial accepted as content after browser render (403 + cf-mitigated ignored), so FIRECRAWL_CLOUD=auto never hands off",
+          "url": "https://github.com/firecrawl/firecrawl/issues/5963",
+          "author": "author-100",
+          "openedAt": "2026-11-22T00:00:00.000Z",
+          "updatedAt": "2026-11-22T00:00:00.000Z"
+        },
+        "category": "B_active_technical_pain",
+        "observation": "A public issue titled \"firecrawl-local: Cloudflare challenge interstitial accepted as content after browser render (403 + cf-mitigated ignored), so FIRECRAWL_CLOUD=auto never hands off\" was opened 2026-11-22T00:00:00.000Z and is open.",
+        "interpretation": "The author reports a technical problem. A complaint is not evidence that they want to switch.",
+        "action": "Do not contact. No public link between this author and a company.",
+        "selfHosted": true,
+        "linkedFixes": [
+          "https://github.com/firecrawl/firecrawl/pull/5965"
+        ],
+        "company": {
+          "name": null,
+          "evidence": null,
+          "confidence": "none"
+        },
+        "retest": {
+          "ran": null,
+          "outcome": "INCONCLUSIVE",
+          "observed": null,
+          "limitations": [
+            "We did not run the competitor. Their failure is as reported by the issue author, not reproduced by us.",
+            "One successful run on one page does not show Olostep is better in general.",
+            "The author is not linked to any company, so this is not a sales lead."
+          ]
+        },
+        "decision": "REJECTED",
+        "reasons": [
+          "A fix is already in progress (https://github.com/firecrawl/firecrawl/pull/5965).",
+          "The author runs the self-hosted version. A fix from the maintainers, not a new provider, is the likely path.",
+          "Author's company not checked: the issue was already ruled out.",
+          "Re-test not run: the issue was already ruled out."
+        ],
+        "outreachAllowed": false
+      },
+      {
+        "issue": {
+          "number": 4348,
+          "title": "[Bug] Anti-bot waterfall loops forever on blocked URLs (ResearchGate) — no terminal state, job hangs until timeout",
+          "url": "https://github.com/firecrawl/firecrawl/issues/4348",
+          "author": "author-105",
+          "openedAt": "2026-08-19T00:00:00.000Z",
+          "updatedAt": "2026-09-18T00:00:00.000Z"
+        },
+        "category": "B_active_technical_pain",
+        "observation": "A public issue titled \"[Bug] Anti-bot waterfall loops forever on blocked URLs (ResearchGate) — no terminal state, job hangs until timeout\" was opened 2026-08-19T00:00:00.000Z and is open.",
+        "interpretation": "The author reports a technical problem. A complaint is not evidence that they want to switch.",
+        "action": "Do not contact. No public link between this author and a company.",
+        "selfHosted": true,
+        "linkedFixes": [],
+        "company": {
+          "name": null,
+          "evidence": null,
+          "confidence": "none"
+        },
+        "retest": {
+          "ran": null,
+          "outcome": "INCONCLUSIVE",
+          "observed": null,
+          "limitations": [
+            "We did not run the competitor. Their failure is as reported by the issue author, not reproduced by us.",
+            "One successful run on one page does not show Olostep is better in general.",
+            "The author is not linked to any company, so this is not a sales lead."
+          ]
+        },
+        "decision": "REJECTED",
+        "reasons": [
+          "The author runs the self-hosted version. A fix from the maintainers, not a new provider, is the likely path.",
+          "The author's public profile names no company, so this is not a sales lead.",
+          "Re-test not run: the issue was already ruled out."
+        ],
+        "outreachAllowed": false
+      },
+      {
+        "issue": {
+          "number": 815,
+          "title": "firecrawl_scrape: structuredContent fails outputSchema (additionalProperties) on some pages",
+          "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/815",
+          "author": "author-108",
+          "openedAt": "2026-12-10T00:00:00.000Z",
+          "updatedAt": "2026-12-10T00:00:00.000Z"
+        },
+        "category": "D_potential_fit",
+        "observation": "A public issue titled \"firecrawl_scrape: structuredContent fails outputSchema (additionalProperties) on some pages\" was opened 2026-12-10T00:00:00.000Z and is open.",
+        "interpretation": "Not enough to act on.",
+        "action": "Do not contact. No public link between this author and a company.",
+        "selfHosted": false,
+        "linkedFixes": [],
+        "company": {
+          "name": null,
+          "evidence": null,
+          "confidence": "none"
+        },
+        "retest": {
+          "ran": null,
+          "outcome": "UNSUPPORTED",
+          "observed": null,
+          "limitations": [
+            "We did not run the competitor. Their failure is as reported by the issue author, not reproduced by us.",
+            "One successful run on one page does not show Olostep is better in general.",
+            "The author is not linked to any company, so this is not a sales lead."
+          ]
+        },
+        "decision": "REJECTED",
+        "reasons": [
+          "Author's company not checked: the issue was already ruled out.",
+          "No public page in the report that Olostep could re-test."
+        ],
+        "outreachAllowed": false
+      },
+      {
+        "issue": {
+          "number": 679,
+          "title": "Hosted MCP lists `objective` as required on scrape and search, but calls without it succeed and `main` has no `objective`",
+          "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/679",
+          "author": "author-112",
+          "openedAt": "2026-11-09T00:00:00.000Z",
+          "updatedAt": "2026-11-09T00:00:00.000Z"
+        },
+        "category": "B_active_technical_pain",
+        "observation": "A public issue titled \"Hosted MCP lists `objective` as required on scrape and search, but calls without it succeed and `main` has no `objective`\" was opened 2026-11-09T00:00:00.000Z and is open.",
+        "interpretation": "The author reports a technical problem. A complaint is not evidence that they want to switch.",
+        "action": "Do not contact. No public link between this author and a company.",
+        "selfHosted": false,
+        "linkedFixes": [
+          "https://github.com/firecrawl/firecrawl-mcp-server/pull/531",
+          "https://github.com/firecrawl/firecrawl-mcp-server/pull/527"
+        ],
+        "company": {
+          "name": null,
+          "evidence": null,
+          "confidence": "none"
+        },
+        "retest": {
+          "ran": null,
+          "outcome": "UNSUPPORTED",
+          "observed": null,
+          "limitations": [
+            "We did not run the competitor. Their failure is as reported by the issue author, not reproduced by us.",
+            "One successful run on one page does not show Olostep is better in general.",
+            "The author is not linked to any company, so this is not a sales lead."
+          ]
+        },
+        "decision": "REJECTED",
+        "reasons": [
+          "A fix is already in progress (https://github.com/firecrawl/firecrawl-mcp-server/pull/531, https://github.com/firecrawl/firecrawl-mcp-server/pull/527).",
+          "Author's company not checked: the issue was already ruled out.",
+          "No public page in the report that Olostep could re-test."
+        ],
+        "outreachAllowed": false
+      },
+      {
+        "issue": {
+          "number": 548,
+          "title": "Search results are cut to a 2 KB preview in Claude Code above ~50k characters",
+          "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/548",
+          "author": "author-123",
+          "openedAt": "2026-10-16T00:00:00.000Z",
+          "updatedAt": "2026-10-17T00:00:00.000Z"
+        },
+        "category": "D_potential_fit",
+        "observation": "A public issue titled \"Search results are cut to a 2 KB preview in Claude Code above ~50k characters\" was opened 2026-10-16T00:00:00.000Z and is open.",
+        "interpretation": "Not enough to act on.",
+        "action": "Do not contact. No public link between this author and a company.",
+        "selfHosted": false,
+        "linkedFixes": [],
+        "company": {
+          "name": null,
+          "evidence": null,
+          "confidence": "none"
+        },
+        "retest": {
+          "ran": null,
+          "outcome": "UNSUPPORTED",
+          "observed": null,
+          "limitations": [
+            "We did not run the competitor. Their failure is as reported by the issue author, not reproduced by us.",
+            "One successful run on one page does not show Olostep is better in general.",
+            "The author is not linked to any company, so this is not a sales lead."
+          ]
+        },
+        "decision": "REJECTED",
+        "reasons": [
+          "Author's company not checked: the issue was already ruled out.",
+          "No public page in the report that Olostep could re-test."
+        ],
+        "outreachAllowed": false
+      },
+      {
+        "issue": {
+          "number": 2509,
+          "title": "[Bug]: AsyncUrlSeeder.urls() always idles ~5 s after the last sitemap URL (worker polls queue.get() with a 5 s timeout)",
+          "url": "https://github.com/unclecode/crawl4ai/issues/2509",
+          "author": "author-005",
+          "openedAt": "2026-11-07T00:00:00.000Z",
+          "updatedAt": "2026-11-30T00:00:00.000Z"
+        },
+        "category": "C_commercial_friction",
+        "observation": "A public issue titled \"[Bug]: AsyncUrlSeeder.urls() always idles ~5 s after the last sitemap URL (worker polls queue.get() with a 5 s timeout)\" was opened 2026-11-07T00:00:00.000Z and is open.",
+        "interpretation": "The author mentions cost or limits. This may or may not affect a buying decision.",
+        "action": "Do not contact. No public link between this author and a company.",
+        "selfHosted": true,
+        "linkedFixes": [
+          "https://github.com/unclecode/crawl4ai/pull/2512"
+        ],
+        "company": {
+          "name": null,
+          "evidence": null,
+          "confidence": "none"
+        },
+        "retest": {
+          "ran": null,
+          "outcome": "INCONCLUSIVE",
+          "observed": null,
+          "limitations": [
+            "We did not run the competitor. Their failure is as reported by the issue author, not reproduced by us.",
+            "One successful run on one page does not show Olostep is better in general.",
+            "The author is not linked to any company, so this is not a sales lead."
+          ]
+        },
+        "decision": "REJECTED",
+        "reasons": [
+          "A fix is already in progress (https://github.com/unclecode/crawl4ai/pull/2512).",
+          "The author runs the self-hosted version. A fix from the maintainers, not a new provider, is the likely path.",
+          "Author's company not checked: the issue was already ruled out.",
+          "Re-test not run: the issue was already ruled out."
+        ],
+        "outreachAllowed": false
+      },
+      {
+        "issue": {
+          "number": 2628,
+          "title": "[Bug]: Direct navigation to a file never delivers it: \"Download is starting\" unhandled, download task not awaited, no way to retrieve the bytes via the API",
+          "url": "https://github.com/unclecode/crawl4ai/issues/2628",
+          "author": "author-006",
+          "openedAt": "2026-11-25T00:00:00.000Z",
+          "updatedAt": "2026-11-30T00:00:00.000Z"
+        },
+        "category": "B_active_technical_pain",
+        "observation": "A public issue titled \"[Bug]: Direct navigation to a file never delivers it: \"Download is starting\" unhandled, download task not awaited, no way to retrieve the bytes via the API\" was opened 2026-11-25T00:00:00.000Z and is open.",
+        "interpretation": "The author reports a technical problem. A complaint is not evidence that they want to switch.",
+        "action": "Do not contact. No public link between this author and a company.",
+        "selfHosted": true,
+        "linkedFixes": [],
+        "company": {
+          "name": null,
+          "evidence": null,
+          "confidence": "none"
+        },
+        "retest": {
+          "ran": null,
+          "outcome": "INCONCLUSIVE",
+          "observed": null,
+          "limitations": [
+            "We did not run the competitor. Their failure is as reported by the issue author, not reproduced by us.",
+            "One successful run on one page does not show Olostep is better in general.",
+            "The author is not linked to any company, so this is not a sales lead."
+          ]
+        },
+        "decision": "REJECTED",
+        "reasons": [
+          "The author runs the self-hosted version. A fix from the maintainers, not a new provider, is the likely path.",
+          "The author's public profile names no company, so this is not a sales lead.",
+          "Re-test not run: the issue was already ruled out."
+        ],
+        "outreachAllowed": false
+      },
+      {
+        "issue": {
+          "number": 2639,
+          "title": "[Bug]: Blocked by anti-bot protection",
+          "url": "https://github.com/unclecode/crawl4ai/issues/2639",
+          "author": "author-076",
+          "openedAt": "2026-11-27T00:00:00.000Z",
+          "updatedAt": "2026-11-27T00:00:00.000Z"
+        },
+        "category": "B_active_technical_pain",
+        "observation": "A public issue titled \"[Bug]: Blocked by anti-bot protection\" was opened 2026-11-27T00:00:00.000Z and is open.",
+        "interpretation": "The author reports a technical problem. A complaint is not evidence that they want to switch.",
+        "action": "Do not contact. No public link between this author and a company.",
+        "selfHosted": false,
+        "linkedFixes": [],
+        "company": {
+          "name": null,
+          "evidence": null,
+          "confidence": "none"
+        },
+        "retest": {
+          "ran": null,
+          "outcome": "INCONCLUSIVE",
+          "observed": null,
+          "limitations": [
+            "We did not run the competitor. Their failure is as reported by the issue author, not reproduced by us.",
+            "One successful run on one page does not show Olostep is better in general.",
+            "The author is not linked to any company, so this is not a sales lead."
+          ]
+        },
+        "decision": "REJECTED",
+        "reasons": [
+          "The author's public profile names no company, so this is not a sales lead.",
+          "Re-test not run: the issue was already ruled out."
+        ],
+        "outreachAllowed": false
+      },
+      {
+        "issue": {
+          "number": 2681,
+          "title": "LLM extraction and content filter accept cut-off replies as complete; table extraction resends them unchanged",
+          "url": "https://github.com/unclecode/crawl4ai/issues/2681",
+          "author": "author-004",
+          "openedAt": "2026-12-03T00:00:00.000Z",
+          "updatedAt": "2026-12-07T00:00:00.000Z"
+        },
+        "category": "B_active_technical_pain",
+        "observation": "A public issue titled \"LLM extraction and content filter accept cut-off replies as complete; table extraction resends them unchanged\" was opened 2026-12-03T00:00:00.000Z and is open.",
+        "interpretation": "The author reports a technical problem. A complaint is not evidence that they want to switch.",
+        "action": "Do not contact. No public link between this author and a company.",
+        "selfHosted": false,
+        "linkedFixes": [],
+        "company": {
+          "name": null,
+          "evidence": null,
+          "confidence": "none"
+        },
+        "retest": {
+          "ran": null,
+          "outcome": "UNSUPPORTED",
+          "observed": null,
+          "limitations": [
+            "We did not run the competitor. Their failure is as reported by the issue author, not reproduced by us.",
+            "One successful run on one page does not show Olostep is better in general.",
+            "The author is not linked to any company, so this is not a sales lead."
+          ]
+        },
+        "decision": "REJECTED",
+        "reasons": [
+          "Author's company not checked: the issue was already ruled out.",
+          "No public page in the report that Olostep could re-test."
+        ],
+        "outreachAllowed": false
+      },
+      {
+        "issue": {
+          "number": 1455,
+          "title": "[Bug]: LLMExtractionStrategy not applied when CrawlerRunConfig.cache_mode=ENABLED",
+          "url": "https://github.com/unclecode/crawl4ai/issues/1455",
+          "author": "author-011",
+          "openedAt": "2025-08-29T00:00:00.000Z",
+          "updatedAt": "2026-10-19T00:00:00.000Z"
+        },
+        "category": "C_commercial_friction",
+        "observation": "A public issue titled \"[Bug]: LLMExtractionStrategy not applied when CrawlerRunConfig.cache_mode=ENABLED\" was opened 2025-08-29T00:00:00.000Z and is open.",
+        "interpretation": "The author mentions cost or limits. This may or may not affect a buying decision.",
+        "action": "Do not contact. No public link between this author and a company.",
+        "selfHosted": false,
+        "linkedFixes": [],
+        "company": {
+          "name": null,
+          "evidence": null,
+          "confidence": "none"
+        },
+        "retest": {
+          "ran": null,
+          "outcome": "UNSUPPORTED",
+          "observed": null,
+          "limitations": [
+            "We did not run the competitor. Their failure is as reported by the issue author, not reproduced by us.",
+            "One successful run on one page does not show Olostep is better in general.",
+            "The author is not linked to any company, so this is not a sales lead."
+          ]
+        },
+        "decision": "REJECTED",
+        "reasons": [
+          "Author's company not checked: the issue was already ruled out.",
+          "No public page in the report that Olostep could re-test."
+        ],
+        "outreachAllowed": false
+      },
+      {
+        "issue": {
+          "number": 192,
+          "title": "Tavily Cloud API returning malformed data that is silently deleting data",
+          "url": "https://github.com/tavily-ai/tavily-python/issues/192",
+          "author": "author-086",
+          "openedAt": "2026-09-09T00:00:00.000Z",
+          "updatedAt": "2026-09-09T00:00:00.000Z"
+        },
+        "category": "D_potential_fit",
+        "observation": "A public issue titled \"Tavily Cloud API returning malformed data that is silently deleting data\" was opened 2026-09-09T00:00:00.000Z and is open.",
+        "interpretation": "Not enough to act on.",
+        "action": "Do not contact. No public link between this author and a company.",
+        "selfHosted": false,
+        "linkedFixes": [
+          "https://github.com/tavily-ai/tavily-python/pull/193"
+        ],
+        "company": {
+          "name": null,
+          "evidence": null,
+          "confidence": "none"
+        },
+        "retest": {
+          "ran": null,
+          "outcome": "UNSUPPORTED",
+          "observed": null,
+          "limitations": [
+            "We did not run the competitor. Their failure is as reported by the issue author, not reproduced by us.",
+            "One successful run on one page does not show Olostep is better in general.",
+            "The author is not linked to any company, so this is not a sales lead."
+          ]
+        },
+        "decision": "REJECTED",
+        "reasons": [
+          "A fix is already in progress (https://github.com/tavily-ai/tavily-python/pull/193).",
+          "Author's company not checked: the issue was already ruled out.",
+          "No public page in the report that Olostep could re-test."
+        ],
+        "outreachAllowed": false
+      },
+      {
+        "issue": {
+          "number": 248,
+          "title": "Malformed 200 responses surface as JSON-RPC internal errors or as false successes",
+          "url": "https://github.com/tavily-ai/tavily-mcp/issues/248",
+          "author": "author-022",
+          "openedAt": "2026-11-30T00:00:00.000Z",
+          "updatedAt": "2026-11-30T00:00:00.000Z"
+        },
+        "category": "B_active_technical_pain",
+        "observation": "A public issue titled \"Malformed 200 responses surface as JSON-RPC internal errors or as false successes\" was opened 2026-11-30T00:00:00.000Z and is open.",
+        "interpretation": "The author reports a technical problem. A complaint is not evidence that they want to switch.",
+        "action": "Do not contact. No public link between this author and a company.",
+        "selfHosted": false,
+        "linkedFixes": [],
+        "company": {
+          "name": null,
+          "evidence": null,
+          "confidence": "none"
+        },
+        "retest": {
+          "ran": null,
+          "outcome": "UNSUPPORTED",
+          "observed": null,
+          "limitations": [
+            "We did not run the competitor. Their failure is as reported by the issue author, not reproduced by us.",
+            "One successful run on one page does not show Olostep is better in general.",
+            "The author is not linked to any company, so this is not a sales lead."
+          ]
+        },
+        "decision": "REJECTED",
+        "reasons": [
+          "Author's company not checked: the issue was already ruled out.",
+          "No public page in the report that Olostep could re-test."
+        ],
+        "outreachAllowed": false
+      },
+      {
+        "issue": {
+          "number": 246,
+          "title": "tavily_extract fails with \"Failed to fetch url\" on every Office document unless `extract_depth` is \"advanced\"",
+          "url": "https://github.com/tavily-ai/tavily-mcp/issues/246",
+          "author": "author-130",
+          "openedAt": "2026-11-26T00:00:00.000Z",
+          "updatedAt": "2026-11-26T00:00:00.000Z"
+        },
+        "category": "D_potential_fit",
+        "observation": "A public issue titled \"tavily_extract fails with \"Failed to fetch url\" on every Office document unless `extract_depth` is \"advanced\"\" was opened 2026-11-26T00:00:00.000Z and is open.",
+        "interpretation": "Not enough to act on.",
+        "action": "Do not contact. No public link between this author and a company.",
+        "selfHosted": false,
+        "linkedFixes": [],
+        "company": {
+          "name": null,
+          "evidence": null,
+          "confidence": "none"
+        },
+        "retest": {
+          "ran": null,
+          "outcome": "UNSUPPORTED",
+          "observed": null,
+          "limitations": [
+            "We did not run the competitor. Their failure is as reported by the issue author, not reproduced by us.",
+            "One successful run on one page does not show Olostep is better in general.",
+            "The author is not linked to any company, so this is not a sales lead."
+          ]
+        },
+        "decision": "REJECTED",
+        "reasons": [
+          "Author's company not checked: the issue was already ruled out.",
+          "No public page in the report that Olostep could re-test."
+        ],
+        "outreachAllowed": false
+      },
+      {
+        "issue": {
+          "number": 245,
+          "title": "tavily_extract returns raw ZIP bytes for a cached Office document a few minutes after a successful read",
+          "url": "https://github.com/tavily-ai/tavily-mcp/issues/245",
+          "author": "author-130",
+          "openedAt": "2026-11-26T00:00:00.000Z",
+          "updatedAt": "2026-11-26T00:00:00.000Z"
+        },
+        "category": "D_potential_fit",
+        "observation": "A public issue titled \"tavily_extract returns raw ZIP bytes for a cached Office document a few minutes after a successful read\" was opened 2026-11-26T00:00:00.000Z and is open.",
+        "interpretation": "Not enough to act on.",
+        "action": "Do not contact. No public link between this author and a company.",
+        "selfHosted": false,
+        "linkedFixes": [],
+        "company": {
+          "name": null,
+          "evidence": null,
+          "confidence": "none"
+        },
+        "retest": {
+          "ran": null,
+          "outcome": "UNSUPPORTED",
+          "observed": null,
+          "limitations": [
+            "We did not run the competitor. Their failure is as reported by the issue author, not reproduced by us.",
+            "One successful run on one page does not show Olostep is better in general.",
+            "The author is not linked to any company, so this is not a sales lead."
+          ]
+        },
+        "decision": "REJECTED",
+        "reasons": [
+          "Author's company not checked: the issue was already ruled out.",
+          "No public page in the report that Olostep could re-test."
+        ],
+        "outreachAllowed": false
+      },
+      {
+        "issue": {
+          "number": 281,
+          "title": "/contents returns a deleted page's stale cache as success under maxAgeHours; live-crawl failure is invisible",
+          "url": "https://github.com/exa-labs/exa-py/issues/281",
+          "author": "author-053",
+          "openedAt": "2026-10-06T00:00:00.000Z",
+          "updatedAt": "2026-11-16T00:00:00.000Z"
+        },
+        "category": "B_active_technical_pain",
+        "observation": "A public issue titled \"/contents returns a deleted page's stale cache as success under maxAgeHours; live-crawl failure is invisible\" was opened 2026-10-06T00:00:00.000Z and is open.",
+        "interpretation": "The author reports a technical problem. A complaint is not evidence that they want to switch.",
+        "action": "Do not contact. No public link between this author and a company.",
+        "selfHosted": false,
+        "linkedFixes": [],
+        "company": {
+          "name": null,
+          "evidence": null,
+          "confidence": "none"
+        },
+        "retest": {
+          "ran": null,
+          "outcome": "UNSUPPORTED",
+          "observed": null,
+          "limitations": [
+            "We did not run the competitor. Their failure is as reported by the issue author, not reproduced by us.",
+            "One successful run on one page does not show Olostep is better in general.",
+            "The author is not linked to any company, so this is not a sales lead."
+          ]
+        },
+        "decision": "REJECTED",
+        "reasons": [
+          "Author's company not checked: the issue was already ruled out.",
+          "No public page in the report that Olostep could re-test."
+        ],
+        "outreachAllowed": false
+      },
+      {
+        "issue": {
+          "number": 483,
+          "title": "Some tools never return when the Exa API stops responding",
+          "url": "https://github.com/exa-labs/exa-mcp-server/issues/483",
+          "author": "author-022",
+          "openedAt": "2026-11-27T00:00:00.000Z",
+          "updatedAt": "2026-11-27T00:00:00.000Z"
+        },
+        "category": "B_active_technical_pain",
+        "observation": "A public issue titled \"Some tools never return when the Exa API stops responding\" was opened 2026-11-27T00:00:00.000Z and is open.",
+        "interpretation": "The author reports a technical problem. A complaint is not evidence that they want to switch.",
+        "action": "Do not contact. No public link between this author and a company.",
+        "selfHosted": false,
+        "linkedFixes": [
+          "https://github.com/exa-labs/exa-mcp-server/pull/484"
+        ],
+        "company": {
+          "name": null,
+          "evidence": null,
+          "confidence": "none"
+        },
+        "retest": {
+          "ran": null,
+          "outcome": "UNSUPPORTED",
+          "observed": null,
+          "limitations": [
+            "We did not run the competitor. Their failure is as reported by the issue author, not reproduced by us.",
+            "One successful run on one page does not show Olostep is better in general.",
+            "The author is not linked to any company, so this is not a sales lead."
+          ]
+        },
+        "decision": "REJECTED",
+        "reasons": [
+          "A fix is already in progress (https://github.com/exa-labs/exa-mcp-server/pull/484).",
+          "Author's company not checked: the issue was already ruled out.",
+          "No public page in the report that Olostep could re-test."
+        ],
+        "outreachAllowed": false
+      },
+      {
+        "issue": {
+          "number": 475,
+          "title": "web_search_exa request timed out after 300 seconds",
+          "url": "https://github.com/exa-labs/exa-mcp-server/issues/475",
+          "author": "author-025",
+          "openedAt": "2026-11-03T00:00:00.000Z",
+          "updatedAt": "2026-11-03T00:00:00.000Z"
+        },
+        "category": "B_active_technical_pain",
+        "observation": "A public issue titled \"web_search_exa request timed out after 300 seconds\" was opened 2026-11-03T00:00:00.000Z and is open.",
+        "interpretation": "The author reports a technical problem. A complaint is not evidence that they want to switch.",
+        "action": "Do not contact. No public link between this author and a company.",
+        "selfHosted": false,
+        "linkedFixes": [],
+        "company": {
+          "name": null,
+          "evidence": null,
+          "confidence": "none"
+        },
+        "retest": {
+          "ran": null,
+          "outcome": "UNSUPPORTED",
+          "observed": null,
+          "limitations": [
+            "We did not run the competitor. Their failure is as reported by the issue author, not reproduced by us.",
+            "One successful run on one page does not show Olostep is better in general.",
+            "The author is not linked to any company, so this is not a sales lead."
+          ]
+        },
+        "decision": "REJECTED",
+        "reasons": [
+          "Author's company not checked: the issue was already ruled out.",
+          "No public page in the report that Olostep could re-test."
+        ],
+        "outreachAllowed": false
+      },
+      {
+        "issue": {
+          "number": 1278,
+          "title": "Search API (s.jina.ai) returns google.com/goto redirect URLs instead of final result URLs",
+          "url": "https://github.com/jina-ai/reader/issues/1278",
+          "author": "author-028",
+          "openedAt": "2026-10-30T00:00:00.000Z",
+          "updatedAt": "2026-11-27T00:00:00.000Z"
+        },
+        "category": "D_potential_fit",
+        "observation": "A public issue titled \"## Navigation Menu\" was opened 2026-10-30T00:00:00.000Z and is open.",
+        "interpretation": "Not enough to act on.",
+        "action": "Do not contact. No public link between this author and a company.",
+        "selfHosted": false,
+        "linkedFixes": [],
+        "company": {
+          "name": null,
+          "evidence": null,
+          "confidence": "none"
+        },
+        "retest": {
+          "ran": null,
+          "outcome": "UNSUPPORTED",
+          "observed": null,
+          "limitations": [
+            "We did not run the competitor. Their failure is as reported by the issue author, not reproduced by us.",
+            "One successful run on one page does not show Olostep is better in general.",
+            "The author is not linked to any company, so this is not a sales lead."
+          ]
+        },
+        "decision": "REJECTED",
+        "reasons": [
+          "Author's company not checked: the issue was already ruled out.",
+          "No public page in the report that Olostep could re-test."
+        ],
+        "outreachAllowed": false
+      },
+      {
+        "issue": {
+          "number": 1255,
+          "title": "402 Payment Required despite available token balance",
+          "url": "https://github.com/jina-ai/reader/issues/1255",
+          "author": "author-030",
+          "openedAt": "2026-07-12T00:00:00.000Z",
+          "updatedAt": "2026-11-15T00:00:00.000Z"
+        },
+        "category": "C_commercial_friction",
+        "observation": "A public issue titled \"402 Payment Required despite available token balance\" was opened 2026-07-12T00:00:00.000Z and is open.",
+        "interpretation": "The author mentions cost or limits. This may or may not affect a buying decision.",
+        "action": "Do not contact. No public link between this author and a company.",
+        "selfHosted": false,
+        "linkedFixes": [],
+        "company": {
+          "name": null,
+          "evidence": null,
+          "confidence": "none"
+        },
+        "retest": {
+          "ran": null,
+          "outcome": "UNSUPPORTED",
+          "observed": null,
+          "limitations": [
+            "We did not run the competitor. Their failure is as reported by the issue author, not reproduced by us.",
+            "One successful run on one page does not show Olostep is better in general.",
+            "The author is not linked to any company, so this is not a sales lead."
+          ]
+        },
+        "decision": "REJECTED",
+        "reasons": [
+          "Author's company not checked: the issue was already ruled out.",
+          "No public page in the report that Olostep could re-test."
+        ],
+        "outreachAllowed": false
+      },
+      {
+        "issue": {
+          "number": 1273,
+          "title": "Robota.ua search: HTTP 200 with empty Markdown in a cached snapshot",
+          "url": "https://github.com/jina-ai/reader/issues/1273",
+          "author": "author-033",
+          "openedAt": "2026-10-09T00:00:00.000Z",
+          "updatedAt": "2026-10-09T00:00:00.000Z"
+        },
+        "category": "B_active_technical_pain",
+        "observation": "A public issue titled \"Robota.ua search: HTTP 200 with empty Markdown in a cached snapshot\" was opened 2026-10-09T00:00:00.000Z and is open.",
+        "interpretation": "The author reports a technical problem. A complaint is not evidence that they want to switch.",
+        "action": "Do not contact. No public link between this author and a company.",
+        "selfHosted": false,
+        "linkedFixes": [],
+        "company": {
+          "name": null,
+          "evidence": null,
+          "confidence": "none"
+        },
+        "retest": {
+          "ran": null,
+          "outcome": "INCONCLUSIVE",
+          "observed": null,
+          "limitations": [
+            "We did not run the competitor. Their failure is as reported by the issue author, not reproduced by us.",
+            "One successful run on one page does not show Olostep is better in general.",
+            "The author is not linked to any company, so this is not a sales lead."
+          ]
+        },
+        "decision": "REJECTED",
+        "reasons": [
+          "The author's public profile names no company, so this is not a sales lead.",
+          "Re-test not run: the issue was already ruled out."
+        ],
+        "outreachAllowed": false
+      }
+    ],
+    "searches": [
+      {
+        "repo": "firecrawl/firecrawl",
+        "query": "alternative",
+        "listUrl": "https://github.com/firecrawl/firecrawl/issues?q=is%3Aissue%20state%3Aopen%20sort%3Aupdated-desc%20alternative",
+        "totalMatching": 19,
+        "listed": 19
+      },
+      {
+        "repo": "firecrawl/firecrawl",
+        "query": "credits",
+        "listUrl": "https://github.com/firecrawl/firecrawl/issues?q=is%3Aissue%20state%3Aopen%20sort%3Aupdated-desc%20credits",
+        "totalMatching": 8,
+        "listed": 8
+      },
+      {
+        "repo": "firecrawl/firecrawl",
+        "query": "blocked",
+        "listUrl": "https://github.com/firecrawl/firecrawl/issues?q=is%3Aissue%20state%3Aopen%20sort%3Aupdated-desc%20blocked",
+        "totalMatching": 15,
+        "listed": 15
+      },
+      {
+        "repo": "firecrawl/firecrawl-mcp-server",
+        "query": "",
+        "listUrl": "https://github.com/firecrawl/firecrawl-mcp-server/issues?q=is%3Aissue%20state%3Aopen%20sort%3Aupdated-desc",
+        "totalMatching": 103,
+        "listed": 25
+      },
+      {
+        "repo": "unclecode/crawl4ai",
+        "query": "blocked",
+        "listUrl": "https://github.com/unclecode/crawl4ai/issues?q=is%3Aissue%20state%3Aopen%20sort%3Aupdated-desc%20blocked",
+        "totalMatching": 10,
+        "listed": 10
+      },
+      {
+        "repo": "unclecode/crawl4ai",
+        "query": "empty",
+        "listUrl": "https://github.com/unclecode/crawl4ai/issues?q=is%3Aissue%20state%3Aopen%20sort%3Aupdated-desc%20empty",
+        "totalMatching": 17,
+        "listed": 17
+      },
+      {
+        "repo": "apify/crawlee",
+        "query": "blocked",
+        "listUrl": "https://github.com/apify/crawlee/issues?q=is%3Aissue%20state%3Aopen%20sort%3Aupdated-desc%20blocked",
+        "totalMatching": 2,
+        "listed": 2
+      },
+      {
+        "repo": "tavily-ai/tavily-python",
+        "query": "",
+        "listUrl": "https://github.com/tavily-ai/tavily-python/issues?q=is%3Aissue%20state%3Aopen%20sort%3Aupdated-desc",
+        "totalMatching": 13,
+        "listed": 13
+      },
+      {
+        "repo": "tavily-ai/tavily-mcp",
+        "query": "",
+        "listUrl": "https://github.com/tavily-ai/tavily-mcp/issues?q=is%3Aissue%20state%3Aopen%20sort%3Aupdated-desc",
+        "totalMatching": 40,
+        "listed": 25
+      },
+      {
+        "repo": "exa-labs/exa-py",
+        "query": "",
+        "listUrl": "https://github.com/exa-labs/exa-py/issues?q=is%3Aissue%20state%3Aopen%20sort%3Aupdated-desc",
+        "totalMatching": 4,
+        "listed": 4
+      },
+      {
+        "repo": "exa-labs/exa-mcp-server",
+        "query": "",
+        "listUrl": "https://github.com/exa-labs/exa-mcp-server/issues?q=is%3Aissue%20state%3Aopen%20sort%3Aupdated-desc",
+        "totalMatching": 7,
+        "listed": 7
+      },
+      {
+        "repo": "jina-ai/reader",
+        "query": "",
+        "listUrl": "https://github.com/jina-ai/reader/issues?q=is%3Aissue%20state%3Aopen%20sort%3Aupdated-desc",
+        "totalMatching": 30,
+        "listed": 25
+      }
+    ],
+    "screened": [
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/6343",
+        "title": "[Feat] Opt-in link filter for goal-directed crawls, on the crawl.links hook",
+        "updatedAt": "2026-12-11T00:00:00.000Z",
+        "examined": false,
+        "reason": "Feature request, proposal or library-internal bug, not a reported failure to get data."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/6211",
+        "title": "[Feat] [email removed]",
+        "updatedAt": "2026-12-04T00:00:00.000Z",
+        "examined": false,
+        "reason": "Spam, empty title or a directory/listing request, not a customer problem."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/6208",
+        "title": "[Feat] Support Bun/bunx as the MCP runner in firecrawl-local mcp",
+        "updatedAt": "2026-12-03T00:00:00.000Z",
+        "examined": false,
+        "reason": "Self-hosted or local deployment issue: a maintainer fix, not a provider switch, is the likely path."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/6199",
+        "title": "v2 search: the request `timeout` does not reach the result scrapes, which fall back to 300 s",
+        "updatedAt": "2026-12-03T00:00:00.000Z",
+        "examined": true,
+        "reason": null
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/5983",
+        "title": "[Feat] domain RayanLegal.com",
+        "updatedAt": "2026-11-23T00:00:00.000Z",
+        "examined": false,
+        "reason": "Feature request, proposal or library-internal bug, not a reported failure to get data."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/5946",
+        "title": "[Feat]",
+        "updatedAt": "2026-11-21T00:00:00.000Z",
+        "examined": false,
+        "reason": "Spam, empty title or a directory/listing request, not a customer problem."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/5897",
+        "title": "[Self-Host] Scrape of a blocked private target returns success: true (HTTP 200) instead of an error",
+        "updatedAt": "2026-11-20T00:00:00.000Z",
+        "examined": false,
+        "reason": "Self-hosted or local deployment issue: a maintainer fix, not a provider switch, is the likely path."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/5472",
+        "title": "[Self-Host] Self-hosted Kubernetes: Search returns empty results with intermittent Google HTTP 429",
+        "updatedAt": "2026-10-30T00:00:00.000Z",
+        "examined": false,
+        "reason": "Self-hosted or local deployment issue: a maintainer fix, not a provider switch, is the likely path."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/5051",
+        "title": "[Feat] : Add timeout in rust sdk",
+        "updatedAt": "2026-10-10T00:00:00.000Z",
+        "examined": false,
+        "reason": "Feature request, proposal or library-internal bug, not a reported failure to get data."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/4994",
+        "title": "[Feat] playwright-service: option to silence the \"No proxy server provided\" warning",
+        "updatedAt": "2026-10-07T00:00:00.000Z",
+        "examined": false,
+        "reason": "Self-hosted or local deployment issue: a maintainer fix, not a provider switch, is the likely path."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/4772",
+        "title": "[Feat]",
+        "updatedAt": "2026-09-26T00:00:00.000Z",
+        "examined": false,
+        "reason": "Spam, empty title or a directory/listing request, not a customer problem."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/4562",
+        "title": "[Feat] Expose structured browser cause for SCRAPE_SITE_ERROR",
+        "updatedAt": "2026-09-18T00:00:00.000Z",
+        "examined": false,
+        "reason": "Feature request, proposal or library-internal bug, not a reported failure to get data."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/4291",
+        "title": "[Feat] Production-grade Liveness and Readiness Probes",
+        "updatedAt": "2026-09-07T00:00:00.000Z",
+        "examined": false,
+        "reason": "Feature request, proposal or library-internal bug, not a reported failure to get data."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/4426",
+        "title": "[Feat] Allow ttl/activityTtl to be configurable for the interact api",
+        "updatedAt": "2026-08-27T00:00:00.000Z",
+        "examined": false,
+        "reason": "Feature request, proposal or library-internal bug, not a reported failure to get data."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/4389",
+        "title": "[Feat]",
+        "updatedAt": "2026-08-22T00:00:00.000Z",
+        "examined": false,
+        "reason": "Spam, empty title or a directory/listing request, not a customer problem."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/4235",
+        "title": "[Feat] Usage metric bars split by API key",
+        "updatedAt": "2026-08-05T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/4227",
+        "title": "[Feat] Custom Markdown syntax conversion",
+        "updatedAt": "2026-08-04T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/4050",
+        "title": "Upgrade outdated/pre-release load-bearing dependencies (rate-limiter-flexible, redlock, pdf-parse, drizzle-orm)",
+        "updatedAt": "2026-07-28T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/2383",
+        "title": "[Feat] Expose time zones with result (or let us specify)",
+        "updatedAt": "2025-12-02T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/5759",
+        "title": "[Bug] PDF scrape returns only page headers for a text-layer PDF (auto and OCR modes)",
+        "updatedAt": "2026-11-20T00:00:00.000Z",
+        "examined": true,
+        "reason": null
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/5468",
+        "title": "[Bug] `GET /v2/agent/{id}` sometimes has no `creditsUsed` on the first `completed` response",
+        "updatedAt": "2026-10-30T00:00:00.000Z",
+        "examined": true,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/3552",
+        "title": "[Bug] firecrawl agent fails with \"Refusal: Error: Agent reached max credits\" on every SPA careers URL, regardless of model or credit cap",
+        "updatedAt": "2026-10-10T00:00:00.000Z",
+        "examined": true,
+        "reason": null
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/4212",
+        "title": "[Bug] Python SDK: batch_scrape/crawl return `failed` jobs silently — the documented FirecrawlError is never raised",
+        "updatedAt": "2026-09-18T00:00:00.000Z",
+        "examined": false,
+        "reason": "Feature request, proposal or library-internal bug, not a reported failure to get data."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/4316",
+        "title": "[Bug] `allowExternalLinks` rejects internal URLs that redirect to external homepages",
+        "updatedAt": "2026-08-21T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/4223",
+        "title": "[Bug] Silent data loss in the WebSocket watcher: initial `catchup` frame reports `status: \"completed\"` with `total: 0` on a just-started crawl",
+        "updatedAt": "2026-08-04T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/4083",
+        "title": "Empty OPENAI_API_KEY / OPENAI_BASE_URL bypass zod handling: `json` scrape format fails silently while still consuming credits",
+        "updatedAt": "2026-07-20T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/6250",
+        "title": "[Bug] firecrawl-local serve stops answering (incl. /health) under steady scrape load; blocking pool tied up in getaddrinfo",
+        "updatedAt": "2026-12-06T00:00:00.000Z",
+        "examined": false,
+        "reason": "Self-hosted or local deployment issue: a maintainer fix, not a provider switch, is the likely path."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/5942",
+        "title": "[Bug] Firecrawl Local: proxy environment variables bypass the private-address guard (--public-only, serve, metadata class)",
+        "updatedAt": "2026-11-22T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/5963",
+        "title": "firecrawl-local: Cloudflare challenge interstitial accepted as content after browser render (403 + cf-mitigated ignored), so FIRECRAWL_CLOUD=auto never hands off",
+        "updatedAt": "2026-11-22T00:00:00.000Z",
+        "examined": true,
+        "reason": "Self-hosted or local deployment issue: a maintainer fix, not a provider switch, is the likely path."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/5856",
+        "title": "serve: wall pages return success:true with empty markdown when browser and cloud are disabled",
+        "updatedAt": "2026-11-19T00:00:00.000Z",
+        "examined": false,
+        "reason": "Self-hosted or local deployment issue: a maintainer fix, not a provider switch, is the likely path."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/5415",
+        "title": "[Self-Host] Batch scrape backlog jobs stranded when a nuq-worker dies mid-promotion; reconciler can't recover them for non-UUID team ids",
+        "updatedAt": "2026-10-27T00:00:00.000Z",
+        "examined": false,
+        "reason": "Self-hosted or local deployment issue: a maintainer fix, not a provider switch, is the likely path."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/5389",
+        "title": "[Bug] v1/v2 API reject all valid IPv6 literal URLs with \"Invalid URL\"",
+        "updatedAt": "2026-10-24T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/4374",
+        "title": "[Bug] getCrawlStatus() auto-paginates by default and blocks for the lifetime of an in-progress crawl",
+        "updatedAt": "2026-09-18T00:00:00.000Z",
+        "examined": false,
+        "reason": "Feature request, proposal or library-internal bug, not a reported failure to get data."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/4348",
+        "title": "[Bug] Anti-bot waterfall loops forever on blocked URLs (ResearchGate) — no terminal state, job hangs until timeout",
+        "updatedAt": "2026-09-18T00:00:00.000Z",
+        "examined": true,
+        "reason": null
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/4349",
+        "title": "[Bug] ALLOW_PRIVATE_IP_SCRAPING is ignored in Playwright microservice (Breaks proxied/airgapped environments)",
+        "updatedAt": "2026-08-20T00:00:00.000Z",
+        "examined": false,
+        "reason": "Self-hosted or local deployment issue: a maintainer fix, not a provider switch, is the likely path."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/4297",
+        "title": "api: tryFetchSitemapLinks retries identical failing sitemap fetch inside catch block — no backoff, doubles server load, masks errors",
+        "updatedAt": "2026-08-19T00:00:00.000Z",
+        "examined": false,
+        "reason": "Feature request, proposal or library-internal bug, not a reported failure to get data."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl/issues/4241",
+        "title": "api: robots.txt block decision silently discarded — URLs are scraped regardless of robots rules",
+        "updatedAt": "2026-08-08T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/815",
+        "title": "firecrawl_scrape: structuredContent fails outputSchema (additionalProperties) on some pages",
+        "updatedAt": "2026-12-10T00:00:00.000Z",
+        "examined": true,
+        "reason": "Feature request, proposal or library-internal bug, not a reported failure to get data."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/710",
+        "title": "Dependency Security & AI Context: hono@4.12.27 OSV advisories + 120k snapshot/lockfile token bloat",
+        "updatedAt": "2026-12-09T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/587",
+        "title": "[Bug] Self-hosted HTTP mode permits anonymous sessions without Host or Origin validation",
+        "updatedAt": "2026-11-25T00:00:00.000Z",
+        "examined": false,
+        "reason": "Self-hosted or local deployment issue: a maintainer fix, not a provider switch, is the likely path."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/718",
+        "title": "CLI: let an environment variable turn on `modernProtocol` (protocol revision 2026-07-28)",
+        "updatedAt": "2026-11-17T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/679",
+        "title": "Hosted MCP lists `objective` as required on scrape and search, but calls without it succeed and `main` has no `objective`",
+        "updatedAt": "2026-11-09T00:00:00.000Z",
+        "examined": true,
+        "reason": null
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/678",
+        "title": "Tool calls with unknown or misspelled arguments succeed with the field dropped, although the listed schemas say `additionalProperties: false`",
+        "updatedAt": "2026-11-09T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/635",
+        "title": "firecrawl_search: structuredContent fails outputSchema (additionalProperties)",
+        "updatedAt": "2026-11-01T00:00:00.000Z",
+        "examined": false,
+        "reason": "Feature request, proposal or library-internal bug, not a reported failure to get data."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/373",
+        "title": "firecrawl_scrape: published inputSchema declares jsonOptions.schema as an object that admits no keys, breaking JSON extraction for schema-validating MCP clients",
+        "updatedAt": "2026-10-31T00:00:00.000Z",
+        "examined": false,
+        "reason": "Feature request, proposal or library-internal bug, not a reported failure to get data."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/621",
+        "title": "Bump firecrawl once the zod 4 SDK is released (GHSA-mrhx-c7xc-m3w5)",
+        "updatedAt": "2026-10-27T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/614",
+        "title": "Optional: publicly verifiable certificate for firecrawl-mcp-server (one workflow file)",
+        "updatedAt": "2026-10-26T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/611",
+        "title": "[MCP] Windows+Continue: streamable-http drops headers, forcing stdio fallback that exposes koa-router@14 deprecation & Node 22 crash",
+        "updatedAt": "2026-10-25T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/588",
+        "title": "Listed on AgentTask Atlas",
+        "updatedAt": "2026-10-21T00:00:00.000Z",
+        "examined": false,
+        "reason": "Spam, empty title or a directory/listing request, not a customer problem."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/586",
+        "title": "[Bug] firecrawl_parse accepts unrestricted local file paths",
+        "updatedAt": "2026-10-21T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/580",
+        "title": "Added 1-click config generator and setup guide for firecrawl-mcp-server on MCP ServerList",
+        "updatedAt": "2026-10-20T00:00:00.000Z",
+        "examined": false,
+        "reason": "Spam, empty title or a directory/listing request, not a customer problem."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/571",
+        "title": "Free private tools/list baseline for your agent-facing endpoint",
+        "updatedAt": "2026-10-19T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/554",
+        "title": "stdio server says it runs in keyless mode when FIRECRAWL_OAUTH_TOKEN is set",
+        "updatedAt": "2026-10-18T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/481",
+        "title": "Hardening: Authorization surfaces on credit-consuming tools and parameter bounds",
+        "updatedAt": "2026-10-17T00:00:00.000Z",
+        "examined": false,
+        "reason": "Feature request, proposal or library-internal bug, not a reported failure to get data."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/548",
+        "title": "Search results are cut to a 2 KB preview in Claude Code above ~50k characters",
+        "updatedAt": "2026-10-17T00:00:00.000Z",
+        "examined": true,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/525",
+        "title": "Hosted MCP server: attributes in scrape formats, and cost and safety details in tool descriptions",
+        "updatedAt": "2026-10-15T00:00:00.000Z",
+        "examined": false,
+        "reason": "Feature request, proposal or library-internal bug, not a reported failure to get data."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/526",
+        "title": "Added 1-click config generator and setup guide for firecrawl-mcp-server on MCP ServerList",
+        "updatedAt": "2026-10-11T00:00:00.000Z",
+        "examined": false,
+        "reason": "Spam, empty title or a directory/listing request, not a customer problem."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/524",
+        "title": "tools/list between 9625957 and 7b6791f: one tool removed, firecrawl_search.limit and categories narrowed — intentional?",
+        "updatedAt": "2026-10-10T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/465",
+        "title": "Small Print badge (optional)",
+        "updatedAt": "2026-10-05T00:00:00.000Z",
+        "examined": false,
+        "reason": "Spam, empty title or a directory/listing request, not a customer problem."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/401",
+        "title": "Claim / update your listing on MCPX (mcpx.digital)",
+        "updatedAt": "2026-10-05T00:00:00.000Z",
+        "examined": false,
+        "reason": "Spam, empty title or a directory/listing request, not a customer problem."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/416",
+        "title": "OpenTrustBench security assessment for firecrawl-mcp-server",
+        "updatedAt": "2026-09-22T00:00:00.000Z",
+        "examined": false,
+        "reason": "Spam, empty title or a directory/listing request, not a customer problem."
+      },
+      {
+        "url": "https://github.com/firecrawl/firecrawl-mcp-server/issues/406",
+        "title": "Feature Suggestion: Optional token metering & paid API key support via `neuforge-pay`",
+        "updatedAt": "2026-09-11T00:00:00.000Z",
+        "examined": false,
+        "reason": "Spam, empty title or a directory/listing request, not a customer problem."
+      },
+      {
+        "url": "https://github.com/unclecode/crawl4ai/issues/2146",
+        "title": "Feature request: opt-in block_internal_urls egress filter for the library layer",
+        "updatedAt": "2026-12-07T00:00:00.000Z",
+        "examined": false,
+        "reason": "Feature request, proposal or library-internal bug, not a reported failure to get data."
+      },
+      {
+        "url": "https://github.com/unclecode/crawl4ai/issues/2509",
+        "title": "[Bug]: AsyncUrlSeeder.urls() always idles ~5 s after the last sitemap URL (worker polls queue.get() with a 5 s timeout)",
+        "updatedAt": "2026-11-30T00:00:00.000Z",
+        "examined": true,
+        "reason": null
+      },
+      {
+        "url": "https://github.com/unclecode/crawl4ai/issues/2058",
+        "title": "Config option to disable is_blocked() post-crawl content veto",
+        "updatedAt": "2026-11-30T00:00:00.000Z",
+        "examined": false,
+        "reason": "Feature request, proposal or library-internal bug, not a reported failure to get data."
+      },
+      {
+        "url": "https://github.com/unclecode/crawl4ai/issues/2628",
+        "title": "[Bug]: Direct navigation to a file never delivers it: \"Download is starting\" unhandled, download task not awaited, no way to retrieve the bytes via the API",
+        "updatedAt": "2026-11-30T00:00:00.000Z",
+        "examined": true,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/unclecode/crawl4ai/issues/2639",
+        "title": "[Bug]: Blocked by anti-bot protection",
+        "updatedAt": "2026-11-27T00:00:00.000Z",
+        "examined": true,
+        "reason": null
+      },
+      {
+        "url": "https://github.com/unclecode/crawl4ai/issues/2423",
+        "title": "[Bug]: Docker server egress proxy resolves DNS synchronously on the event loop, stalling the whole server under load",
+        "updatedAt": "2026-10-22T00:00:00.000Z",
+        "examined": false,
+        "reason": "Self-hosted or local deployment issue: a maintainer fix, not a provider switch, is the likely path."
+      },
+      {
+        "url": "https://github.com/unclecode/crawl4ai/issues/2424",
+        "title": "[Bug]: CrawlerRunConfig.dump()/load() drops deep-crawl filter and scorer arguments, so a DomainFilter allows every domain",
+        "updatedAt": "2026-10-21T00:00:00.000Z",
+        "examined": false,
+        "reason": "Feature request, proposal or library-internal bug, not a reported failure to get data."
+      },
+      {
+        "url": "https://github.com/unclecode/crawl4ai/issues/2083",
+        "title": "[Bug]: AsyncWebCrawler.arun_many() stream closure does not await dispatcher cleanup in 0.9.2",
+        "updatedAt": "2026-07-16T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/unclecode/crawl4ai/issues/1963",
+        "title": "[Bug]: MCP scrape tools lack wait_until / SPA support that REST API and CLI provide",
+        "updatedAt": "2026-05-21T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/unclecode/crawl4ai/issues/1974",
+        "title": "Feature Request: Auto-Follow Single-Frame Framesets",
+        "updatedAt": "2026-05-21T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/unclecode/crawl4ai/issues/2673",
+        "title": "[Bug]: Default User-Agent announces Chrome 158 while the 0.9.6 image launches Chromium 159",
+        "updatedAt": "2026-12-07T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/unclecode/crawl4ai/issues/2681",
+        "title": "LLM extraction and content filter accept cut-off replies as complete; table extraction resends them unchanged",
+        "updatedAt": "2026-12-07T00:00:00.000Z",
+        "examined": true,
+        "reason": null
+      },
+      {
+        "url": "https://github.com/unclecode/crawl4ai/issues/2110",
+        "title": "PruningContentFilter drops whitespace-only spans in <pre>/<code> — #1181's bug, still present on the fit_markdown path",
+        "updatedAt": "2026-11-30T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/unclecode/crawl4ai/issues/2647",
+        "title": "[Bug]: BM25ContentFilter finds nothing on unspaced CJK text (whitespace-only tokenization)",
+        "updatedAt": "2026-11-30T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/unclecode/crawl4ai/issues/2463",
+        "title": "RFC: optional actionable-snapshot ExtractionStrategy — elements + selectors + state, ~68% lighter than raw_markdown for action-selection",
+        "updatedAt": "2026-11-13T00:00:00.000Z",
+        "examined": false,
+        "reason": "Feature request, proposal or library-internal bug, not a reported failure to get data."
+      },
+      {
+        "url": "https://github.com/unclecode/crawl4ai/issues/2450",
+        "title": "[Bug]: deep crawl configs from dump() are rejected by the server (logger: null) and DFS strategies dump empty",
+        "updatedAt": "2026-10-30T00:00:00.000Z",
+        "examined": false,
+        "reason": "Feature request, proposal or library-internal bug, not a reported failure to get data."
+      },
+      {
+        "url": "https://github.com/unclecode/crawl4ai/issues/1455",
+        "title": "[Bug]: LLMExtractionStrategy not applied when CrawlerRunConfig.cache_mode=ENABLED",
+        "updatedAt": "2026-10-19T00:00:00.000Z",
+        "examined": true,
+        "reason": null
+      },
+      {
+        "url": "https://github.com/unclecode/crawl4ai/issues/2207",
+        "title": "[Bug]: MCP \"ask\" tool exposes an empty parameters schema ({\"type\":\"object\"} with no \"properties\"), rejected by strict tool-calling clients",
+        "updatedAt": "2026-09-27T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/unclecode/crawl4ai/issues/2238",
+        "title": "[Bug]: browser_mode=builtin fails with \"CDP endpoint not ready\" — Chromium segfaults (SIGSEGV) when spawned from gunicorn worker (v0.9.3)",
+        "updatedAt": "2026-09-22T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/unclecode/crawl4ai/issues/2079",
+        "title": "[Bug]: BFSDeepCrawlStrategy.can_process_url() rejects valid single-label hostnames (netloc without a dot)",
+        "updatedAt": "2026-07-15T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/unclecode/crawl4ai/issues/1964",
+        "title": "[Bug]: Markdown export loses heading hierarchy and table structure",
+        "updatedAt": "2026-05-29T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/unclecode/crawl4ai/issues/1256",
+        "title": "[Bug]: Memory Leak on Repeated /md Requests via Docker (MacOS) — Container Crashes Randomly Over Time",
+        "updatedAt": "2026-04-09T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/unclecode/crawl4ai/issues/1889",
+        "title": "[Bug]: `downloaded_files` race condition causes cross-contamination between CrawlResults",
+        "updatedAt": "2026-04-03T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/apify/crawlee/issues/3623",
+        "title": "HTTP 429 responses retire sessions and immediately retry reclaimed requests instead of applying cooldown",
+        "updatedAt": "2026-05-18T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/apify/crawlee/issues/812",
+        "title": "Improve HTTP status code handling",
+        "updatedAt": "2026-02-06T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-python/issues/210",
+        "title": "TavilyHybridClient: \"field does not exist\" error shows '{client.index}' instead of the index name",
+        "updatedAt": "2026-12-03T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-python/issues/192",
+        "title": "Tavily Cloud API returning malformed data that is silently deleting data",
+        "updatedAt": "2026-09-09T00:00:00.000Z",
+        "examined": true,
+        "reason": null
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-python/issues/170",
+        "title": "Missing py.typed marker — mypy reports import-untyped",
+        "updatedAt": "2026-09-07T00:00:00.000Z",
+        "examined": false,
+        "reason": "Feature request, proposal or library-internal bug, not a reported failure to get data."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-python/issues/186",
+        "title": "x402 OpenAPI spec: POST /search lacks request and response examples",
+        "updatedAt": "2026-08-19T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-python/issues/185",
+        "title": "docs: add AG2 to the integrations section of docs.tavily.com",
+        "updatedAt": "2026-08-16T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-python/issues/179",
+        "title": "use other LLM",
+        "updatedAt": "2026-07-15T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-python/issues/177",
+        "title": "Opt-in automatic retry honoring the `Retry-After` header on 429",
+        "updatedAt": "2026-07-12T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-python/issues/173",
+        "title": "include_domains parameter does not reliably filter results to specified domains",
+        "updatedAt": "2026-07-08T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-python/issues/172",
+        "title": "Feature Request: Add ability to delete / clear request logs from the dashboard",
+        "updatedAt": "2026-05-26T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-python/issues/164",
+        "title": "docs: clarify custom session/client header defaults",
+        "updatedAt": "2026-04-16T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-python/issues/163",
+        "title": "Feature: Agentic Scraping",
+        "updatedAt": "2026-03-30T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-python/issues/161",
+        "title": "Name Squatting on Tavily Package",
+        "updatedAt": "2026-03-12T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-python/issues/143",
+        "title": "Intermittent empty results from Tavily API despite identical Playground settings",
+        "updatedAt": "2025-12-16T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-mcp/issues/248",
+        "title": "Malformed 200 responses surface as JSON-RPC internal errors or as false successes",
+        "updatedAt": "2026-11-30T00:00:00.000Z",
+        "examined": true,
+        "reason": null
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-mcp/issues/246",
+        "title": "tavily_extract fails with \"Failed to fetch url\" on every Office document unless `extract_depth` is \"advanced\"",
+        "updatedAt": "2026-11-26T00:00:00.000Z",
+        "examined": true,
+        "reason": null
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-mcp/issues/245",
+        "title": "tavily_extract returns raw ZIP bytes for a cached Office document a few minutes after a successful read",
+        "updatedAt": "2026-11-26T00:00:00.000Z",
+        "examined": true,
+        "reason": null
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-mcp/issues/240",
+        "title": "Feature: add Streamable HTTP transport so tavily-mcp can run as a standalone HTTP service",
+        "updatedAt": "2026-11-12T00:00:00.000Z",
+        "examined": false,
+        "reason": "Feature request, proposal or library-internal bug, not a reported failure to get data."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-mcp/issues/238",
+        "title": "tavily_extract drops failed_results from formatted tool responses",
+        "updatedAt": "2026-10-29T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-mcp/issues/231",
+        "title": "Listed on AgentTask Atlas",
+        "updatedAt": "2026-10-21T00:00:00.000Z",
+        "examined": false,
+        "reason": "Spam, empty title or a directory/listing request, not a customer problem."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-mcp/issues/224",
+        "title": "Added 1-click config generator and setup guide for tavily-mcp on MCP ServerList",
+        "updatedAt": "2026-10-12T00:00:00.000Z",
+        "examined": false,
+        "reason": "Spam, empty title or a directory/listing request, not a customer problem."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-mcp/issues/220",
+        "title": "OAuth fails for GitHub Copilot CLI (loopback redirect_uri port mismatch, RFC 8252 §7.3) – forces insecure API-key fallback",
+        "updatedAt": "2026-10-09T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-mcp/issues/222",
+        "title": "Optional README badge from Small Print",
+        "updatedAt": "2026-09-29T00:00:00.000Z",
+        "examined": false,
+        "reason": "Spam, empty title or a directory/listing request, not a customer problem."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-mcp/issues/219",
+        "title": "OpenTrustBench security assessment for tavily-mcp",
+        "updatedAt": "2026-09-19T00:00:00.000Z",
+        "examined": false,
+        "reason": "Spam, empty title or a directory/listing request, not a customer problem."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-mcp/issues/213",
+        "title": "docs: add AG2 to the integrations section of docs.tavily.com",
+        "updatedAt": "2026-09-07T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-mcp/issues/212",
+        "title": "Claim / update your listing on MCPX (mcpx.digital)",
+        "updatedAt": "2026-09-06T00:00:00.000Z",
+        "examined": false,
+        "reason": "Spam, empty title or a directory/listing request, not a customer problem."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-mcp/issues/211",
+        "title": "tavily_search returns isError: false on 401 auth failure",
+        "updatedAt": "2026-09-05T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-mcp/issues/207",
+        "title": "A public record of tavily-mcp's tool definitions over time",
+        "updatedAt": "2026-09-03T00:00:00.000Z",
+        "examined": false,
+        "reason": "Spam, empty title or a directory/listing request, not a customer problem."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-mcp/issues/203",
+        "title": "OAuth login fails with CloudFront 403 when Google profile picture URL is long",
+        "updatedAt": "2026-08-23T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-mcp/issues/188",
+        "title": "Server is missing an `instructions` field, leaving agents with no guidance on which tool to use or how they combine",
+        "updatedAt": "2026-07-14T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-mcp/issues/187",
+        "title": "tavily_search returns HTTP 400 behind an HTTP proxy",
+        "updatedAt": "2026-07-14T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-mcp/issues/184",
+        "title": "is passing key via get url param - isn't security risk",
+        "updatedAt": "2026-07-06T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-mcp/issues/178",
+        "title": "[Regulatory Signals] tavily-mcp is listed on the MCP Trust Registry — claim it",
+        "updatedAt": "2026-06-14T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-mcp/issues/177",
+        "title": "工具名重复 tavily_ 前缀，MCP 框架已有命名空间隔离",
+        "updatedAt": "2026-06-11T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-mcp/issues/117",
+        "title": "Monetization support via Agent Bazaar (open billing standard)",
+        "updatedAt": "2026-06-03T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-mcp/issues/172",
+        "title": "(''-'')aim LOCK HEADADSHOT [](url)",
+        "updatedAt": "2026-06-03T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-mcp/issues/161",
+        "title": "Missing TAVILY_API_KEY throws McpError instead of returning isError: true",
+        "updatedAt": "2026-04-29T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-mcp/issues/158",
+        "title": "[Bug] tavily_research hangs forever when model is not specified",
+        "updatedAt": "2026-04-24T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/tavily-ai/tavily-mcp/issues/154",
+        "title": "docs: README still shows hyphenated tool names (tavily-search/tavily-extract); server registers underscored since v0.2.13",
+        "updatedAt": "2026-04-19T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/exa-labs/exa-py/issues/306",
+        "title": "Importing exa_py takes ~230 ms, mostly openai and Websets, even for a plain search",
+        "updatedAt": "2026-12-10T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/exa-labs/exa-py/issues/304",
+        "title": "Exa.wrap automatic search leaves parallel tool calls without a response",
+        "updatedAt": "2026-12-08T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/exa-labs/exa-py/issues/281",
+        "title": "/contents returns a deleted page's stale cache as success under maxAgeHours; live-crawl failure is invisible",
+        "updatedAt": "2026-11-16T00:00:00.000Z",
+        "examined": true,
+        "reason": null
+      },
+      {
+        "url": "https://github.com/exa-labs/exa-py/issues/243",
+        "title": "Feature request: support excluding known records from search",
+        "updatedAt": "2026-08-06T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/exa-labs/exa-mcp-server/issues/494",
+        "title": "exa-agent SKILL.md uses invalid frontmatter name (\"Exa Agent\" instead of \"exa-agent\")",
+        "updatedAt": "2026-12-10T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/exa-labs/exa-mcp-server/issues/492",
+        "title": "Expose Exa Decisions in `web_search_exa` and `web_search_advanced_exa`",
+        "updatedAt": "2026-12-03T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/exa-labs/exa-mcp-server/issues/483",
+        "title": "Some tools never return when the Exa API stops responding",
+        "updatedAt": "2026-11-27T00:00:00.000Z",
+        "examined": true,
+        "reason": null
+      },
+      {
+        "url": "https://github.com/exa-labs/exa-mcp-server/issues/458",
+        "title": "Proposal: Mark search and fetch results as untrusted web content",
+        "updatedAt": "2026-11-24T00:00:00.000Z",
+        "examined": false,
+        "reason": "Feature request, proposal or library-internal bug, not a reported failure to get data."
+      },
+      {
+        "url": "https://github.com/exa-labs/exa-mcp-server/issues/477",
+        "title": "web_search_advanced_exa rejects includeDomains/excludeDomains sent as a string",
+        "updatedAt": "2026-11-16T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/exa-labs/exa-mcp-server/issues/475",
+        "title": "web_search_exa request timed out after 300 seconds",
+        "updatedAt": "2026-11-03T00:00:00.000Z",
+        "examined": true,
+        "reason": null
+      },
+      {
+        "url": "https://github.com/exa-labs/exa-mcp-server/issues/421",
+        "title": "Add support for MCP protocol version 2026-07-28",
+        "updatedAt": "2026-08-19T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/jina-ai/reader/issues/1301",
+        "title": "`docker compose up` fails because minio/minio is no longer publicly available",
+        "updatedAt": "2026-12-12T00:00:00.000Z",
+        "examined": false,
+        "reason": "Self-hosted or local deployment issue: a maintainer fix, not a provider switch, is the likely path."
+      },
+      {
+        "url": "https://github.com/jina-ai/reader/issues/1278",
+        "title": "Search API (s.jina.ai) returns google.com/goto redirect URLs instead of final result URLs",
+        "updatedAt": "2026-11-27T00:00:00.000Z",
+        "examined": true,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/jina-ai/reader/issues/1276",
+        "title": "jina-ocr-v1 on HTML pages returns invented documents when the full-page screenshot is too tall",
+        "updatedAt": "2026-11-17T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/jina-ai/reader/issues/1255",
+        "title": "402 Payment Required despite available token balance",
+        "updatedAt": "2026-11-15T00:00:00.000Z",
+        "examined": true,
+        "reason": null
+      },
+      {
+        "url": "https://github.com/jina-ai/reader/issues/1275",
+        "title": "cant roll/rotate jina key",
+        "updatedAt": "2026-10-23T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/jina-ai/reader/issues/1274",
+        "title": "New API Key Shows 0 Free Tokens",
+        "updatedAt": "2026-10-12T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/jina-ai/reader/issues/1273",
+        "title": "Robota.ua search: HTTP 200 with empty Markdown in a cached snapshot",
+        "updatedAt": "2026-10-09T00:00:00.000Z",
+        "examined": true,
+        "reason": null
+      },
+      {
+        "url": "https://github.com/jina-ai/reader/issues/1272",
+        "title": "Clave API borrada",
+        "updatedAt": "2026-10-07T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/jina-ai/reader/issues/1270",
+        "title": "I pasted my api into deepseek chat its telling me I need to delete it??",
+        "updatedAt": "2026-10-07T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/jina-ai/reader/issues/1268",
+        "title": "Reader as a provider behind a self-hosted gateway: within terms?",
+        "updatedAt": "2026-09-23T00:00:00.000Z",
+        "examined": false,
+        "reason": "Self-hosted or local deployment issue: a maintainer fix, not a provider switch, is the likely path."
+      },
+      {
+        "url": "https://github.com/jina-ai/reader/issues/1265",
+        "title": "cant use free API",
+        "updatedAt": "2026-09-11T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/jina-ai/reader/issues/1252",
+        "title": "Unauthenticated SSRF via unvalidated HTTP redirects (single-shot SSRF gate not re-applied per redirect hop)",
+        "updatedAt": "2026-09-04T00:00:00.000Z",
+        "examined": false,
+        "reason": "Not about getting data from the web (SDK, docs, typing or tooling)."
+      },
+      {
+        "url": "https://github.com/jina-ai/reader/issues/1241",
+        "title": "Extremely high token usage on s.jina.ai — spikes up to 1.9M tokens per single request",
+        "updatedAt": "2026-08-03T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/jina-ai/reader/issues/1251",
+        "title": "В странном виде сайты открываются.",
+        "updatedAt": "2026-06-24T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/jina-ai/reader/issues/1253",
+        "title": "Server-Side Request Forgery via domain resolution bypass in self-hosted deployments",
+        "updatedAt": "2026-06-12T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/jina-ai/reader/issues/1237",
+        "title": "Jina Reader 和 Search 被墙了",
+        "updatedAt": "2026-05-26T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/jina-ai/reader/issues/1148",
+        "title": "Unable to crawl heavy Javascript based website",
+        "updatedAt": "2026-05-12T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/jina-ai/reader/issues/1172",
+        "title": "Feature Request: Add x-forward-header-* support for custom header forwarding",
+        "updatedAt": "2026-05-12T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/jina-ai/reader/issues/1238",
+        "title": "访问r.jina.ai突然网络不通",
+        "updatedAt": "2026-03-31T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/jina-ai/reader/issues/1224",
+        "title": "Improve documentation / provide llms.txt file",
+        "updatedAt": "2026-01-08T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/jina-ai/reader/issues/1232",
+        "title": "Arbitrary \"x-site\" header behaviour for jina-search",
+        "updatedAt": "2026-01-04T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/jina-ai/reader/issues/1216",
+        "title": "Fetch llms.txt",
+        "updatedAt": "2025-09-17T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/jina-ai/reader/issues/1195",
+        "title": "Reader returning duplicated content/content not set to visible",
+        "updatedAt": "2025-05-01T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/jina-ai/reader/issues/1187",
+        "title": "Jina reading WeChat official account articles is not working.",
+        "updatedAt": "2025-04-16T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      },
+      {
+        "url": "https://github.com/jina-ai/reader/issues/1170",
+        "title": "Reader can't read certain pdf links",
+        "updatedAt": "2025-03-23T00:00:00.000Z",
+        "examined": false,
+        "reason": "No activity for more than 120 days."
+      }
+    ]
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "_meta": {
+    "source": "synthetic",
+    "what": "Queue view",
+    "note": "Invented .test sites from tests/helpers/sites.ts. Shows the shapes and a positive path; not evidence about real companies."
+  },
+  "data": {
+    "metrics": {
+      "discovered": 4,
+      "unique": 4,
+      "duplicatesRemoved": 0,
+      "researched": 4,
+      "proofAttempted": 3,
+      "proofVerified": 3,
+      "proofPartial": 0,
+      "proofFailed": 0,
+      "skipped": 1,
+      "qualified": 3,
+      "outreachDrafts": 12,
+      "recipeCounts": {
+        "knowledge": 1,
+        "jobs": 1,
+        "pricing": 1
+      },
+      "credits": {
+        "actual": 12,
+        "estimatedUnreported": 0,
+        "unknownCalls": 0,
+        "ambiguousCalls": 0,
+        "calls": 12,
+        "cacheHits": 0,
+        "complete": true
+      },
+      "creditsPerVerifiedProof": 4,
+      "creditsPerQualifiedOpportunity": 4,
+      "executionMs": 0
+    },
+    "items": [
+      {
+        "id": "o_42b4cbdc28274de6a950",
+        "company": {
+          "name": null,
+          "domain": "agentdocs.test",
+          "website": "https://agentdocs.test/",
+          "source": "synthetic demo row 2",
+          "rank": null
+        },
+        "state": "READY_FOR_REVIEW",
+        "score": {
+          "total": 10,
+          "eligible": true,
+          "dimensions": [
+            {
+              "id": "icp_relevance",
+              "max": 3,
+              "score": 3,
+              "why": "Selected knowledge because the site describes itself with \"AI agents\", \"RAG\", \"documentation\"."
+            },
+            {
+              "id": "evidence_strength",
+              "max": 3,
+              "score": 2,
+              "why": "3 phrases copied from the company's own site"
+            },
+            {
+              "id": "signal_recency",
+              "max": 2,
+              "score": 0,
+              "why": "No dated signal"
+            },
+            {
+              "id": "explicit_intent",
+              "max": 3,
+              "score": 0,
+              "why": "No buying signal. This is product fit only."
+            },
+            {
+              "id": "proof_quality",
+              "max": 3,
+              "score": 3,
+              "why": "VERIFIED: 5 source-linked knowledge records from 5 pages"
+            },
+            {
+              "id": "company_association",
+              "max": 2,
+              "score": 2,
+              "why": "Company supplied by synthetic demo row 2"
+            }
+          ]
+        },
+        "rejection": null,
+        "proofPageToken": "meYb8LfXVg53BOCxRJ3B9La9ZJQpY-Yo",
+        "summary": "5 source-linked knowledge records from 5 pages"
+      },
+      {
+        "id": "o_41b8c98a5ac0477fab16",
+        "company": {
+          "name": null,
+          "domain": "hirewire.test",
+          "website": "https://hirewire.test/",
+          "source": "synthetic demo row 3",
+          "rank": null
+        },
+        "state": "READY_FOR_REVIEW",
+        "score": {
+          "total": 9,
+          "eligible": true,
+          "dimensions": [
+            {
+              "id": "icp_relevance",
+              "max": 3,
+              "score": 3,
+              "why": "Selected jobs because the site describes itself with \"Recruiting\", \"hiring\", \"candidates\"."
+            },
+            {
+              "id": "evidence_strength",
+              "max": 3,
+              "score": 2,
+              "why": "3 phrases copied from the company's own site"
+            },
+            {
+              "id": "signal_recency",
+              "max": 2,
+              "score": 0,
+              "why": "No dated signal"
+            },
+            {
+              "id": "explicit_intent",
+              "max": 3,
+              "score": 0,
+              "why": "No buying signal. This is product fit only."
+            },
+            {
+              "id": "proof_quality",
+              "max": 3,
+              "score": 2,
+              "why": "VERIFIED: 4 verified open roles of 4 extracted"
+            },
+            {
+              "id": "company_association",
+              "max": 2,
+              "score": 2,
+              "why": "Company supplied by synthetic demo row 3"
+            }
+          ]
+        },
+        "rejection": null,
+        "proofPageToken": "elRSjWMU6ja9dGoIy5qW9olB-1psYi2f",
+        "summary": "4 verified open roles of 4 extracted"
+      },
+      {
+        "id": "o_eb5d028c318e42e2b49f",
+        "company": {
+          "name": null,
+          "domain": "pricepulse.test",
+          "website": "https://pricepulse.test/",
+          "source": "synthetic demo row 4",
+          "rank": null
+        },
+        "state": "READY_FOR_REVIEW",
+        "score": {
+          "total": 9,
+          "eligible": true,
+          "dimensions": [
+            {
+              "id": "icp_relevance",
+              "max": 3,
+              "score": 3,
+              "why": "Selected pricing because the site describes itself with \"e-commerce\", \"price monitoring\", \"Competitor pric\"."
+            },
+            {
+              "id": "evidence_strength",
+              "max": 3,
+              "score": 2,
+              "why": "3 phrases copied from the company's own site"
+            },
+            {
+              "id": "signal_recency",
+              "max": 2,
+              "score": 0,
+              "why": "No dated signal"
+            },
+            {
+              "id": "explicit_intent",
+              "max": 3,
+              "score": 0,
+              "why": "No buying signal. This is product fit only."
+            },
+            {
+              "id": "proof_quality",
+              "max": 3,
+              "score": 2,
+              "why": "VERIFIED: 3 products with prices bound to their own product cards"
+            },
+            {
+              "id": "company_association",
+              "max": 2,
+              "score": 2,
+              "why": "Company supplied by synthetic demo row 4"
+            }
+          ]
+        },
+        "rejection": null,
+        "proofPageToken": "QH4rmRY_O8e1mjhPcwu8AbA8wBHjDOae",
+        "summary": "3 products with prices bound to their own product cards"
+      },
+      {
+        "id": "o_f5424b3e3dbb4fa4a520",
+        "company": {
+          "name": null,
+          "domain": "sunrisebakery.test",
+          "website": "https://sunrisebakery.test/",
+          "source": "synthetic demo row 5",
+          "rank": null
+        },
+        "state": "REJECTED",
+        "score": {
+          "total": 4,
+          "eligible": false,
+          "dimensions": [
+            {
+              "id": "icp_relevance",
+              "max": 3,
+              "score": 0,
+              "why": "Nothing on the homepage matches a supported use case (AI and knowledge products, recruiting, or e-commerce intelligence)."
+            },
+            {
+              "id": "evidence_strength",
+              "max": 3,
+              "score": 2,
+              "why": "3 phrases copied from the company's own site"
+            },
+            {
+              "id": "signal_recency",
+              "max": 2,
+              "score": 0,
+              "why": "No dated signal"
+            },
+            {
+              "id": "explicit_intent",
+              "max": 3,
+              "score": 0,
+              "why": "No buying signal. This is product fit only."
+            },
+            {
+              "id": "proof_quality",
+              "max": 3,
+              "score": 0,
+              "why": "No proof run"
+            },
+            {
+              "id": "company_association",
+              "max": 2,
+              "score": 2,
+              "why": "Company supplied by synthetic demo row 5"
+            }
+          ]
+        },
+        "rejection": {
+          "reason": "irrelevant_industry",
+          "explanation": "Nothing on the company's site matches a use case Olostep serves in this tool."
+        },
+        "proofPageToken": null,
+        "summary": "Nothing on the company's site matches a use case Olostep serves in this tool."
+      }
+    ]
+  }
+}

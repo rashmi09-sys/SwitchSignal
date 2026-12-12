@@ -24,7 +24,7 @@ Extraction and verification are plain code, not an LLM. Olostep fetches the page
 
 `node src/cli.ts competitors github firecrawl/firecrawl --query "scrape empty" --max 4`
 
-Olostep reads GitHub's issue search page, each issue, and the author's public profile, then re-runs the reported public page through Olostep. Every issue gets an observation, an interpretation and an action, and a decision with all its reasons. A lead qualifies only if the issue is open, recently active, has no fix in progress, the author's profile names a company, and the Olostep re-test worked. On the live Firecrawl run, 5 genuine signals produced **0 qualified leads**, and the tool says why for each (see `docs/STATUS.md`).
+Olostep reads GitHub's issue search page, each issue, and the author's public profile, then re-runs the reported public page through Olostep. Every issue gets an observation, an interpretation and an action, and a decision with all its reasons. A lead qualifies only if the issue is open, recently active, has no fix in progress, the author's profile names a company, and the Olostep re-test worked. Across 7 competitor repositories (Firecrawl, Crawl4AI, Crawlee, Tavily, Exa, Jina Reader), 161 issues were screened and 24 examined in full; **none qualified**, and every record says why (see `docs/STATUS.md`). The real Mode B run on five YC companies produced one verified opportunity (Rezora IO) with grounded drafts.
 
 ## The three proof recipes
 
@@ -42,7 +42,7 @@ Needs Node 22.18 or later (TypeScript runs natively, no build step).
 
 ```sh
 npm install
-npm test                 # 97 tests: 76 new + the starter's 21
+npm test                 # 102 tests: 81 new + the starter's 21
 npm run typecheck
 
 # Offline demo on synthetic .test sites. Spends nothing.

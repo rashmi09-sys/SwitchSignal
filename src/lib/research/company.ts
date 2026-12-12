@@ -51,7 +51,8 @@ export function researchFromCapture(prospectId: string, c: SourceCapture): Compa
 }
 
 const SIGNALS: Record<RecipeId, RegExp[]> = {
-  knowledge: [/\bai agents?\b/i, /\bagentic\b/i, /\bassistants?\b/i, /\bcopilot/i, /\bchatbot/i, /\bLLMs?\b/, /\bRAG\b/, /\bknowledge (base|graph|management)\b/i, /\b(ai|semantic|enterprise) search\b/i, /\bdocumentation\b/i, /\bsupport automation\b/i, /\bweb data\b/i],
+  // Live finding (2026-12-12): YC agent startups say "AI voice agent", "builds agents", "coordinate agents".
+  knowledge: [/\bai agents?\b/i, /\b(?:voice|autonomous|coding|browser|support|sales)\s+agents?\b/i, /\b(?:build|builds|building|coordinate|coordinates|deploy|deploys|orchestrate|orchestrates)\s+(?:ai\s+)?agents\b/i, /\bagentic\b/i, /\bassistants?\b/i, /\bcopilot/i, /\bchatbot/i, /\bLLMs?\b/, /\bRAG\b/, /\bknowledge (base|graph|management)\b/i, /\b(ai|semantic|enterprise) search\b/i, /\bdocumentation\b/i, /\bsupport automation\b/i, /\bweb data\b/i],
   jobs: [/\brecruit(ing|ment|ers?)\b/i, /\bhiring\b/i, /\btalent\b/i, /\bjob (board|listings?|postings?|search)\b/i, /\bapplicant tracking\b|\bATS\b/, /\bstaffing\b/i, /\bcandidates?\b/i],
   pricing: [/\be-?commerce\b/i, /\bpric(e|ing) (intelligence|monitoring|tracking)\b/i, /\bcompetitor pric/i, /\bretail(ers)?\b/i, /\bmarketplaces?\b/i, /\bproduct catalog/i, /\bmerchants?\b/i, /\bshopify\b/i, /\bassortment\b/i],
 }

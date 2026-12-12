@@ -1,0 +1,939 @@
+{
+  "_meta": {
+    "source": "real-captures",
+    "what": "Mode B: five YC AI-assistant companies, full workflow",
+    "captured": "2026-12-12 through the Olostep connected tool (MCP), replayed through this codebase. Not a live REST run.",
+    "selectionRule": "yc-oss tag file, status Active with a website, sorted by launched_at descending then name, first N"
+  },
+  "data": [
+    {
+      "id": "o_3dc13cae161d4ee49a12",
+      "company": {
+        "name": "Rezora IO",
+        "domain": "rezora.io",
+        "website": "https://rezora.io/",
+        "source": "yc-oss tag \"ai-assistant\" row 5",
+        "rank": 4
+      },
+      "state": "READY_FOR_REVIEW",
+      "timeline": [
+        {
+          "state": "DISCOVERED",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "From yc-oss tag \"ai-assistant\" row 5"
+        },
+        {
+          "state": "RESEARCHING",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Reading the homepage through Olostep"
+        },
+        {
+          "state": "RECIPE_SELECTED",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Selected knowledge because the site describes itself with \"Voice Agent\"."
+        },
+        {
+          "state": "PROOF_RUNNING",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Running Structured website knowledge on https://rezora.io/"
+        },
+        {
+          "state": "VERIFIED",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "4 source-linked knowledge records from 4 pages"
+        },
+        {
+          "state": "READY_FOR_REVIEW",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Proof page drafted and outreach written. Waiting for human review. Nothing has been sent."
+        }
+      ],
+      "useCase": {
+        "recipe": "knowledge",
+        "rationale": "Selected knowledge because the site describes itself with \"Voice Agent\".",
+        "evidence": [
+          "Rezora IO | AI Voice Agent for Real Estate & Home Services",
+          "Rezora IO is an AI voice agent for real estate and home services, backed by Y Combinator. It answers calls, follows up, qualifies leads and books appointments.",
+          "AI phone agents that answer your calls and call your leads",
+          "One agent for incoming calls, one for new leads",
+          "Live in threeeasy steps",
+          "Why hire when Rezora picks up?",
+          "Books straight intothe calendar you use",
+          "Don't take our word for it",
+          "Simple pricing,month to month",
+          "Frequentlyasked questions"
+        ]
+      },
+      "proof": {
+        "status": "VERIFIED",
+        "summary": "4 source-linked knowledge records from 4 pages",
+        "rowCount": 4,
+        "preview": [
+          {
+            "title": "Welcome to Rezora IO",
+            "category": "general",
+            "sourceUrl": "https://docs.rezora.io",
+            "content": "Search...Ctrl K\n\nNavigationGet started Welcome to Rezora IO\n\nA starting point for setting up Rezora and understanding the main customer workflow.\n\nRezora IO helps you create AI calling agents, organize contacts, launch campaigns, and review call outcomes from one workspace.",
+            "excerpt": "A starting point for setting up Rezora and understanding the main customer workflow.",
+            "extractedAt": "2026-12-12T15:00:00.000Z"
+          },
+          {
+            "title": "Quickstart",
+            "category": "getting started",
+            "sourceUrl": "https://docs.rezora.io/getting-started/quickstart",
+            "content": "Quickstart - Rezora IO\n\nQuickstart\n\nA short setup path for getting from a new account to a ready campaign.\n\nUse this guide to understand the basic sequence for preparing Rezora before your first AI calling campaign.",
+            "excerpt": "Use this guide to understand the basic sequence for preparing Rezora before your first AI calling campaign.",
+            "extractedAt": "2026-12-12T15:00:00.000Z"
+          },
+          {
+            "title": "Zapier",
+            "category": "integrations",
+            "sourceUrl": "https://docs.rezora.io/integrations/zapier",
+            "content": "Zapier - Rezora IO\n\nIntegrations\n\nZapier\n\nIntegrations\n\nConnect Rezora to thousands of apps and trigger AI calls from your existing workflows.\n\nZapier connects Rezora with CRMs, spreadsheets, forms, databases, and other tools without custom code. Use it when you want another app to send contacts into Rezora, or when you want Rezora call activity to update another system automatically.\n\nWith Zapier, you can build workflows that move contact and call data between Rezora and the tools your team already uses.\n\nBefore creating a Zap, make sure you have:\n\nIn Zapier, create a Zap and search for Rezora. When Zapier asks you to connect your account, sign in with your Rezora login and approve access.\n\nRezora connects to Zapier through a secure login flow. You do not need to create API keys or copy tokens into Zapier. If your Rezora connection expires or is removed, reconnect Rezora from the Zap editor before turning the Zap back on.\n\nA Zap has two main parts:\n\nRezora can be used on either side of the workflow. Another app can trigger Rezora to create a contact or add someone to a campaign, and Rezora can trigger another app when call activity is completed.\n\nUse Rezora as the trigger app when",
+            "excerpt": "Connect Rezora to thousands of apps and trigger AI calls from your existing workflows.",
+            "extractedAt": "2026-12-12T15:00:00.000Z"
+          },
+          {
+            "title": "Campaigns",
+            "category": "using rezora",
+            "sourceUrl": "https://docs.rezora.io/using-rezora/campaigns",
+            "content": "Campaigns - Rezora IO\n\nCampaigns\n\nHow Rezora users create, manage, and review calling campaigns.\n\nCampaigns connect an AI agent, contact group, schedule, calling rules, and phone number into a launchable calling workflow.",
+            "excerpt": "Campaigns connect an AI agent, contact group, schedule, calling rules, and phone number into a launchable calling workflow.",
+            "extractedAt": "2026-12-12T15:00:00.000Z"
+          }
+        ],
+        "checks": [
+          {
+            "id": "sources_captured",
+            "passed": true,
+            "detail": "5 of 5 source pages captured with a timestamp"
+          },
+          {
+            "id": "min_rows",
+            "passed": true,
+            "detail": "4 verified rows of 4 extracted (minimum 3)"
+          },
+          {
+            "id": "verbatim_excerpts",
+            "passed": true,
+            "detail": "Every excerpt copied word for word from its source page"
+          },
+          {
+            "id": "no_boilerplate",
+            "passed": true,
+            "detail": "No passage repeated across pages"
+          }
+        ],
+        "dropped": [],
+        "sources": [
+          {
+            "url": "https://docs.rezora.io",
+            "capturedAt": "2026-12-12T15:00:00.000Z"
+          },
+          {
+            "url": "https://docs.rezora.io/getting-started/quickstart",
+            "capturedAt": "2026-12-12T15:00:00.000Z"
+          },
+          {
+            "url": "https://docs.rezora.io/integrations/zapier",
+            "capturedAt": "2026-12-12T15:00:00.000Z"
+          },
+          {
+            "url": "https://docs.rezora.io/using-rezora/appointments",
+            "capturedAt": "2026-12-12T15:00:00.000Z"
+          },
+          {
+            "url": "https://docs.rezora.io/using-rezora/campaigns",
+            "capturedAt": "2026-12-12T15:00:00.000Z"
+          }
+        ],
+        "credits": {
+          "actual": 0,
+          "estimatedUnreported": 6,
+          "unknownCalls": 0,
+          "ambiguousCalls": 0,
+          "calls": 6,
+          "cacheHits": 0,
+          "complete": false
+        }
+      },
+      "rejection": null,
+      "outreach": {
+        "eligible": true,
+        "reason": "Proof verified with 4 rows. Drafts require human approval before anything is sent.",
+        "drafts": [
+          {
+            "channel": "cold_email",
+            "subject": "Sample: structured website knowledge for Rezora IO",
+            "body": "Hi,\n\nI put together a source-linked knowledge dataset built from public documentation pages so you can see the output before we talk. It has 4 records, including \"Welcome to Rezora IO\", each linked to the page it came from.\n\nThe data, sources and the exact Olostep requests to reproduce it are here: {{PROOF_URL}}\n\nWould it be useful if this refreshed on a schedule for the sources you care about?",
+            "checks": [
+              {
+                "id": "claim_grounding",
+                "passed": true,
+                "detail": "Every sentence comes from the verified-fact library"
+              },
+              {
+                "id": "subject_grounding",
+                "passed": true,
+                "detail": "Subject from the approved set"
+              },
+              {
+                "id": "no_hype",
+                "passed": true,
+                "detail": "No banned phrasing"
+              },
+              {
+                "id": "references_sample",
+                "passed": true,
+                "detail": "Cites at least one verified fact or the proof page"
+              },
+              {
+                "id": "length",
+                "passed": true,
+                "detail": "69 words (limit 130)"
+              }
+            ]
+          },
+          {
+            "channel": "linkedin_connect",
+            "subject": null,
+            "body": "I built a small structured website knowledge sample for Rezora IO with Olostep: 4 source-linked records, including \"Welcome to Rezora IO\". Happy to share it if useful.",
+            "checks": [
+              {
+                "id": "claim_grounding",
+                "passed": true,
+                "detail": "Every sentence comes from the verified-fact library"
+              },
+              {
+                "id": "subject_grounding",
+                "passed": true,
+                "detail": "Subject from the approved set"
+              },
+              {
+                "id": "no_hype",
+                "passed": true,
+                "detail": "No banned phrasing"
+              },
+              {
+                "id": "references_sample",
+                "passed": true,
+                "detail": "Cites at least one verified fact or the proof page"
+              },
+              {
+                "id": "length",
+                "passed": true,
+                "detail": "27 words (limit 55)"
+              }
+            ]
+          },
+          {
+            "channel": "linkedin_followup",
+            "subject": null,
+            "body": "Thanks for connecting. Here is the sample I mentioned: {{PROOF_URL}}\n\nIt includes \"Welcome to Rezora IO\". You can download it as JSON or CSV and rerun it with your own key. Is this the kind of data your team works with?",
+            "checks": [
+              {
+                "id": "claim_grounding",
+                "passed": true,
+                "detail": "Every sentence comes from the verified-fact library"
+              },
+              {
+                "id": "subject_grounding",
+                "passed": true,
+                "detail": "Subject from the approved set"
+              },
+              {
+                "id": "no_hype",
+                "passed": true,
+                "detail": "No banned phrasing"
+              },
+              {
+                "id": "references_sample",
+                "passed": true,
+                "detail": "Cites at least one verified fact or the proof page"
+              },
+              {
+                "id": "length",
+                "passed": true,
+                "detail": "41 words (limit 80)"
+              }
+            ]
+          },
+          {
+            "channel": "second_touch_email",
+            "subject": "Re: Sample: structured website knowledge for Rezora IO",
+            "body": "Hi, a quick follow-up on the sample: {{PROOF_URL}}\n\nIf it is not relevant, a one-word reply is fine and I will not follow up again.",
+            "checks": [
+              {
+                "id": "claim_grounding",
+                "passed": true,
+                "detail": "Every sentence comes from the verified-fact library"
+              },
+              {
+                "id": "subject_grounding",
+                "passed": true,
+                "detail": "Subject from the approved set"
+              },
+              {
+                "id": "no_hype",
+                "passed": true,
+                "detail": "No banned phrasing"
+              },
+              {
+                "id": "references_sample",
+                "passed": true,
+                "detail": "Cites at least one verified fact or the proof page"
+              },
+              {
+                "id": "length",
+                "passed": true,
+                "detail": "25 words (limit 70)"
+              }
+            ]
+          }
+        ]
+      },
+      "score": {
+        "total": 8,
+        "eligible": true,
+        "dimensions": [
+          {
+            "id": "icp_relevance",
+            "max": 3,
+            "score": 1,
+            "why": "Selected knowledge because the site describes itself with \"Voice Agent\"."
+          },
+          {
+            "id": "evidence_strength",
+            "max": 3,
+            "score": 3,
+            "why": "10 phrases copied from the company's own site"
+          },
+          {
+            "id": "signal_recency",
+            "max": 2,
+            "score": 0,
+            "why": "No dated signal"
+          },
+          {
+            "id": "explicit_intent",
+            "max": 3,
+            "score": 0,
+            "why": "No buying signal. This is product fit only."
+          },
+          {
+            "id": "proof_quality",
+            "max": 3,
+            "score": 2,
+            "why": "VERIFIED: 4 source-linked knowledge records from 4 pages"
+          },
+          {
+            "id": "company_association",
+            "max": 2,
+            "score": 2,
+            "why": "Company supplied by yc-oss tag \"ai-assistant\" row 5"
+          }
+        ]
+      },
+      "explanation": {
+        "whyThisCompany": "Rezora IO is an AI voice agent for real estate and home services, backed by Y Combinator. It answers calls, follows up, qualifies leads and books appointments.",
+        "whyThisProblem": "Selected knowledge because the site describes itself with \"Voice Agent\".",
+        "whyNow": "No time-sensitive signal. This is a product-fit opportunity, not evidence of buying intent.",
+        "whatWeProved": "4 source-linked knowledge records from 4 pages. Example: {\"title\":\"Welcome to Rezora IO\",\"category\":\"general\",\"sourceUrl\":\"https://docs.rezora.io\"}",
+        "whatIsUncertain": "Whether the company needs this data now, who owns the decision, and whether they already have a provider.",
+        "nextStep": "Review the proof page and drafts, then decide whether to send."
+      },
+      "proofPageToken": "Uk0PfZg9QJG7xh62OITxyhat0cu8mFbr",
+      "executions": [
+        {
+          "method": "POST",
+          "endpoint": "/v1/maps",
+          "target": "https://rezora.io/"
+        },
+        {
+          "method": "POST",
+          "endpoint": "/v1/scrapes",
+          "target": "https://docs.rezora.io"
+        },
+        {
+          "method": "POST",
+          "endpoint": "/v1/scrapes",
+          "target": "https://docs.rezora.io/getting-started/quickstart"
+        },
+        {
+          "method": "POST",
+          "endpoint": "/v1/scrapes",
+          "target": "https://docs.rezora.io/integrations/zapier"
+        },
+        {
+          "method": "POST",
+          "endpoint": "/v1/scrapes",
+          "target": "https://docs.rezora.io/using-rezora/appointments"
+        },
+        {
+          "method": "POST",
+          "endpoint": "/v1/scrapes",
+          "target": "https://docs.rezora.io/using-rezora/campaigns"
+        }
+      ]
+    },
+    {
+      "id": "o_ab0eed77b0af4ae5ac96",
+      "company": {
+        "name": "Sisyphus Labs",
+        "domain": "sisyphuslabs.ai",
+        "website": "https://sisyphuslabs.ai/",
+        "source": "yc-oss tag \"ai-assistant\" row 2",
+        "rank": 1
+      },
+      "state": "PARTIAL",
+      "timeline": [
+        {
+          "state": "DISCOVERED",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "From yc-oss tag \"ai-assistant\" row 2"
+        },
+        {
+          "state": "RESEARCHING",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Reading the homepage through Olostep"
+        },
+        {
+          "state": "RECIPE_SELECTED",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Selected knowledge because the site describes itself with \"builds agents\"."
+        },
+        {
+          "state": "PROOF_RUNNING",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Running Structured website knowledge on https://sisyphuslabs.ai/"
+        },
+        {
+          "state": "PARTIAL",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "1 source-linked knowledge records from 1 pages"
+        }
+      ],
+      "useCase": {
+        "recipe": "knowledge",
+        "rationale": "Selected knowledge because the site describes itself with \"builds agents\".",
+        "evidence": [
+          "Sisyphus Labs: the company behind OmO, Dori and Doriterm",
+          "Sisyphus Labs builds agents and the tools around them, so people can spend their days on the problems they love. Makers of OmO, Dori and Doriterm.",
+          "Solve the problems you love. We push the boulder.",
+          "We are here to do three things.",
+          "Three products, one idea.",
+          "The company.",
+          "Questions people ask."
+        ]
+      },
+      "proof": {
+        "status": "PARTIAL",
+        "summary": "1 source-linked knowledge records from 1 pages",
+        "rowCount": 1,
+        "preview": [
+          {
+            "title": "Solve the problems you love. We push the boulder.",
+            "category": "general",
+            "sourceUrl": "https://sisyphuslabs.ai/",
+            "content": "We are Sisyphus Labs, the makers of OmO, Dori and Doriterm. Our agents take the work around your work, so your day goes to the part only you can do.\n\nEvery day you mix a little of your own wisdom and experience into your work. That part is yours, and nobody else has it. Digging up the material, setting up the experiment and writing the code is the other part. Agents can take it now.\n\nWhat a person learned by living it does not fit in a document. Our tools take someone's wisdom, and how they got there, and hand it to you still working: under the name of an agent, under the name of a tool.\n\nYou toss out a problem that matters to you, and the computer comes back with the answer. That is the last problem, as we see it. Which harness, which model, which skills: none of that should be yours to solve.\n\nYou bring the problem. OmO is the agent that works on it. Dori runs agents for you. Doriterm is where they all run.\n\nYour tool for real work. But it's an agent.\n\nOmO is an agent harness for your terminal. Describe the job, and it plans the work, runs each part on the model that fits it, and checks the result before calling it done.\n\nomo · ~/reports\n\n› make the quarterly report actually read",
+            "excerpt": "We are Sisyphus Labs, the makers of OmO, Dori and Doriterm. Our agents take the work around your work, so your day goes to the part only you can do.",
+            "extractedAt": "2026-12-12T15:00:00.000Z"
+          }
+        ],
+        "checks": [
+          {
+            "id": "sources_captured",
+            "passed": true,
+            "detail": "1 of 1 source pages captured with a timestamp"
+          },
+          {
+            "id": "min_rows",
+            "passed": false,
+            "detail": "1 verified rows of 1 extracted (minimum 3)"
+          },
+          {
+            "id": "verbatim_excerpts",
+            "passed": true,
+            "detail": "Every excerpt copied word for word from its source page"
+          },
+          {
+            "id": "no_boilerplate",
+            "passed": true,
+            "detail": "No passage repeated across pages"
+          }
+        ],
+        "dropped": [],
+        "sources": [
+          {
+            "url": "https://sisyphuslabs.ai/",
+            "capturedAt": "2026-12-12T15:00:00.000Z"
+          }
+        ],
+        "credits": {
+          "actual": 0,
+          "estimatedUnreported": 2,
+          "unknownCalls": 0,
+          "ambiguousCalls": 0,
+          "calls": 2,
+          "cacheHits": 0,
+          "complete": false
+        }
+      },
+      "rejection": {
+        "reason": "no_measurable_value",
+        "explanation": "The sample would not show anything the company could use. Only 1 rows passed verification; a sample needs at least 3. No outreach."
+      },
+      "outreach": {
+        "eligible": false,
+        "reason": "Proof status is PARTIAL. No proof, no pitch.",
+        "drafts": []
+      },
+      "score": {
+        "total": 7,
+        "eligible": false,
+        "dimensions": [
+          {
+            "id": "icp_relevance",
+            "max": 3,
+            "score": 1,
+            "why": "Selected knowledge because the site describes itself with \"builds agents\"."
+          },
+          {
+            "id": "evidence_strength",
+            "max": 3,
+            "score": 3,
+            "why": "7 phrases copied from the company's own site"
+          },
+          {
+            "id": "signal_recency",
+            "max": 2,
+            "score": 0,
+            "why": "No dated signal"
+          },
+          {
+            "id": "explicit_intent",
+            "max": 3,
+            "score": 0,
+            "why": "No buying signal. This is product fit only."
+          },
+          {
+            "id": "proof_quality",
+            "max": 3,
+            "score": 1,
+            "why": "PARTIAL: 1 source-linked knowledge records from 1 pages"
+          },
+          {
+            "id": "company_association",
+            "max": 2,
+            "score": 2,
+            "why": "Company supplied by yc-oss tag \"ai-assistant\" row 2"
+          }
+        ]
+      },
+      "explanation": {
+        "whyThisCompany": "Sisyphus Labs builds agents and the tools around them, so people can spend their days on the problems they love. Makers of OmO, Dori and Doriterm.",
+        "whyThisProblem": "Selected knowledge because the site describes itself with \"builds agents\".",
+        "whyNow": "No time-sensitive signal. This is a product-fit opportunity, not evidence of buying intent.",
+        "whatWeProved": "1 source-linked knowledge records from 1 pages",
+        "whatIsUncertain": "Whether the company needs this data now, who owns the decision, and whether they already have a provider.",
+        "nextStep": "Do not reach out. The sample would not show anything the company could use. Only 1 rows passed verification; a sample needs at least 3. No outreach."
+      },
+      "proofPageToken": null,
+      "executions": [
+        {
+          "method": "POST",
+          "endpoint": "/v1/maps",
+          "target": "https://sisyphuslabs.ai/"
+        },
+        {
+          "method": "POST",
+          "endpoint": "/v1/scrapes",
+          "target": "https://sisyphuslabs.ai/"
+        }
+      ]
+    },
+    {
+      "id": "o_284eb4dd95ab45318f9f",
+      "company": {
+        "name": "Luminary",
+        "domain": "meetluminary.ai",
+        "website": "https://meetluminary.ai/",
+        "source": "yc-oss tag \"ai-assistant\" row 4",
+        "rank": 3
+      },
+      "state": "PARTIAL",
+      "timeline": [
+        {
+          "state": "DISCOVERED",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "From yc-oss tag \"ai-assistant\" row 4"
+        },
+        {
+          "state": "RESEARCHING",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Reading the homepage through Olostep"
+        },
+        {
+          "state": "RECIPE_SELECTED",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Selected knowledge because the site describes itself with \"Coordinate agents\"."
+        },
+        {
+          "state": "PROOF_RUNNING",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Running Structured website knowledge on https://meetluminary.ai/"
+        },
+        {
+          "state": "PARTIAL",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "1 source-linked knowledge records from 1 pages"
+        }
+      ],
+      "useCase": {
+        "recipe": "knowledge",
+        "rationale": "Selected knowledge because the site describes itself with \"Coordinate agents\".",
+        "evidence": [
+          "Luminary | The OS for an AI-native startup",
+          "Luminary is the OS for an AI-native startup. Coordinate agents across your tools and use the results of each run to improve the next one.",
+          "The single OS to run an AI-native startup.",
+          "Today, becoming AI-native is a DIY project.",
+          "Most teams can’t keep up. It shows.",
+          "Luminary",
+          "How to build an AI-native startup.",
+          "No assembly required.",
+          "Spend your time on product-market fit. Put everything else on loop.",
+          "From Work 1.1 to Work 2.0"
+        ]
+      },
+      "proof": {
+        "status": "PARTIAL",
+        "summary": "1 source-linked knowledge records from 1 pages",
+        "rowCount": 1,
+        "preview": [
+          {
+            "title": "The single OS to run an AI-native startup.",
+            "category": "general",
+            "sourceUrl": "https://meetluminary.ai/",
+            "content": "Luminary runs your company as one closed loop. It learns your taste on day one, gains wisdom on the job, and runs agent swarms that own outcomes.\n\nAristotle, probably\n\nEvery team hand-wires its own shared memory, automations and local MCP servers. With the best setup changing every week, keeping up is a full-time job.\n\nStale context\n\nYou pivoted on Monday. Your agents are still selling the old product.\n\nNo Taste\n\nThe AI wrote the launch email. You rewrote it at 2am.\n\nNo memory\n\nOne agent learned the fix. The others shipped the bug again.\n\nDifficult Upkeep\n\nThe MCP server broke. Your best engineer has to hotfix it.\n\nThe startups that win will be closed loops that learn to run themselves.\n\nThe OS for an AI-native company.\n\nLuminary builds and manages the infrastructure of a company that runs itself.\n\nLuminary builds and manages the infrastructure of a company that runs itself.\n\nMake your startup legible to agents. Give them the company understanding and tool access they need to get to work.\n\nMake every agent your longest-tenured employee. Build a shared memory of decisions that feeds each task the right insight.\n\nTurn a good run into a skill. Record how to do the job, when to use it,",
+            "excerpt": "Luminary runs your company as one closed loop. It learns your taste on day one, gains wisdom on the job, and runs agent swarms that own outcomes.",
+            "extractedAt": "2026-12-12T15:00:00.000Z"
+          }
+        ],
+        "checks": [
+          {
+            "id": "sources_captured",
+            "passed": true,
+            "detail": "1 of 1 source pages captured with a timestamp"
+          },
+          {
+            "id": "min_rows",
+            "passed": false,
+            "detail": "1 verified rows of 1 extracted (minimum 3)"
+          },
+          {
+            "id": "verbatim_excerpts",
+            "passed": true,
+            "detail": "Every excerpt copied word for word from its source page"
+          },
+          {
+            "id": "no_boilerplate",
+            "passed": true,
+            "detail": "No passage repeated across pages"
+          }
+        ],
+        "dropped": [],
+        "sources": [
+          {
+            "url": "https://meetluminary.ai/",
+            "capturedAt": "2026-12-12T15:00:00.000Z"
+          }
+        ],
+        "credits": {
+          "actual": 0,
+          "estimatedUnreported": 2,
+          "unknownCalls": 0,
+          "ambiguousCalls": 0,
+          "calls": 2,
+          "cacheHits": 0,
+          "complete": false
+        }
+      },
+      "rejection": {
+        "reason": "no_measurable_value",
+        "explanation": "The sample would not show anything the company could use. Only 1 rows passed verification; a sample needs at least 3. No outreach."
+      },
+      "outreach": {
+        "eligible": false,
+        "reason": "Proof status is PARTIAL. No proof, no pitch.",
+        "drafts": []
+      },
+      "score": {
+        "total": 7,
+        "eligible": false,
+        "dimensions": [
+          {
+            "id": "icp_relevance",
+            "max": 3,
+            "score": 1,
+            "why": "Selected knowledge because the site describes itself with \"Coordinate agents\"."
+          },
+          {
+            "id": "evidence_strength",
+            "max": 3,
+            "score": 3,
+            "why": "10 phrases copied from the company's own site"
+          },
+          {
+            "id": "signal_recency",
+            "max": 2,
+            "score": 0,
+            "why": "No dated signal"
+          },
+          {
+            "id": "explicit_intent",
+            "max": 3,
+            "score": 0,
+            "why": "No buying signal. This is product fit only."
+          },
+          {
+            "id": "proof_quality",
+            "max": 3,
+            "score": 1,
+            "why": "PARTIAL: 1 source-linked knowledge records from 1 pages"
+          },
+          {
+            "id": "company_association",
+            "max": 2,
+            "score": 2,
+            "why": "Company supplied by yc-oss tag \"ai-assistant\" row 4"
+          }
+        ]
+      },
+      "explanation": {
+        "whyThisCompany": "Luminary is the OS for an AI-native startup. Coordinate agents across your tools and use the results of each run to improve the next one.",
+        "whyThisProblem": "Selected knowledge because the site describes itself with \"Coordinate agents\".",
+        "whyNow": "No time-sensitive signal. This is a product-fit opportunity, not evidence of buying intent.",
+        "whatWeProved": "1 source-linked knowledge records from 1 pages",
+        "whatIsUncertain": "Whether the company needs this data now, who owns the decision, and whether they already have a provider.",
+        "nextStep": "Do not reach out. The sample would not show anything the company could use. Only 1 rows passed verification; a sample needs at least 3. No outreach."
+      },
+      "proofPageToken": null,
+      "executions": [
+        {
+          "method": "POST",
+          "endpoint": "/v1/maps",
+          "target": "https://meetluminary.ai/"
+        },
+        {
+          "method": "POST",
+          "endpoint": "/v1/scrapes",
+          "target": "https://meetluminary.ai/"
+        }
+      ]
+    },
+    {
+      "id": "o_daa13c072dd946b4a4f0",
+      "company": {
+        "name": "Opsis",
+        "domain": "opsis.app",
+        "website": "https://opsis.app/",
+        "source": "yc-oss tag \"ai-assistant\" row 3",
+        "rank": 2
+      },
+      "state": "REJECTED",
+      "timeline": [
+        {
+          "state": "DISCOVERED",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "From yc-oss tag \"ai-assistant\" row 3"
+        },
+        {
+          "state": "RESEARCHING",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Reading the homepage through Olostep"
+        },
+        {
+          "state": "REJECTED",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Nothing on the company's site matches a use case Olostep serves in this tool."
+        }
+      ],
+      "useCase": {
+        "recipe": null,
+        "rationale": "Nothing on the homepage matches a supported use case (AI and knowledge products, recruiting, or e-commerce intelligence).",
+        "evidence": [
+          "Opsis: autocomplete, everywhere you type",
+          "Opsis is autocomplete for every app on Mac and Windows, and it already knows your work. Start typing and it finishes your sentence from your screen, mail and docs. Press Tab to keep it, or Tab twice to write the whole reply.",
+          "Autocomplete. Everywhere.",
+          "Works in the apps you already use.",
+          "It already knows what you're working on.",
+          "Every detail, without switching tabs.",
+          "Need an answer instead of a sentence?",
+          "Your work, by session.",
+          "You control what it sees.",
+          "Connect your tools."
+        ]
+      },
+      "proof": null,
+      "rejection": {
+        "reason": "irrelevant_industry",
+        "explanation": "Nothing on the company's site matches a use case Olostep serves in this tool."
+      },
+      "outreach": null,
+      "score": {
+        "total": 5,
+        "eligible": false,
+        "dimensions": [
+          {
+            "id": "icp_relevance",
+            "max": 3,
+            "score": 0,
+            "why": "Nothing on the homepage matches a supported use case (AI and knowledge products, recruiting, or e-commerce intelligence)."
+          },
+          {
+            "id": "evidence_strength",
+            "max": 3,
+            "score": 3,
+            "why": "10 phrases copied from the company's own site"
+          },
+          {
+            "id": "signal_recency",
+            "max": 2,
+            "score": 0,
+            "why": "No dated signal"
+          },
+          {
+            "id": "explicit_intent",
+            "max": 3,
+            "score": 0,
+            "why": "No buying signal. This is product fit only."
+          },
+          {
+            "id": "proof_quality",
+            "max": 3,
+            "score": 0,
+            "why": "No proof run"
+          },
+          {
+            "id": "company_association",
+            "max": 2,
+            "score": 2,
+            "why": "Company supplied by yc-oss tag \"ai-assistant\" row 3"
+          }
+        ]
+      },
+      "explanation": {
+        "whyThisCompany": "Opsis is autocomplete for every app on Mac and Windows, and it already knows your work. Start typing and it finishes your sentence from your screen, mail and docs. Press Tab to keep it, or Tab twice to write the whole reply.",
+        "whyThisProblem": "Nothing on the homepage matches a supported use case (AI and knowledge products, recruiting, or e-commerce intelligence).",
+        "whyNow": "No time-sensitive signal. This is a product-fit opportunity, not evidence of buying intent.",
+        "whatWeProved": "Nothing yet",
+        "whatIsUncertain": "Whether the company needs this data now, who owns the decision, and whether they already have a provider.",
+        "nextStep": "Do not reach out. Nothing on the company's site matches a use case Olostep serves in this tool."
+      },
+      "proofPageToken": null,
+      "executions": []
+    },
+    {
+      "id": "o_495965cac28a423ea5d1",
+      "company": {
+        "name": "Vexo",
+        "domain": "vexoai.com",
+        "website": "https://www.vexoai.com/",
+        "source": "yc-oss tag \"ai-assistant\" row 6",
+        "rank": 5
+      },
+      "state": "REJECTED",
+      "timeline": [
+        {
+          "state": "DISCOVERED",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "From yc-oss tag \"ai-assistant\" row 6"
+        },
+        {
+          "state": "RESEARCHING",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Reading the homepage through Olostep"
+        },
+        {
+          "state": "REJECTED",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Nothing on the company's site matches a use case Olostep serves in this tool."
+        }
+      ],
+      "useCase": {
+        "recipe": null,
+        "rationale": "Nothing on the homepage matches a supported use case (AI and knowledge products, recruiting, or e-commerce intelligence).",
+        "evidence": [
+          "Vexo Band: the always-listening AI wristband",
+          "Meet Vexo Band, the always-listening AI wristband that remembers conversations and gets things done in your apps. Available in Blush, Pearl, Graphite, and Moss.",
+          "Just say it. Vexo does it.",
+          "A note from our co-founder",
+          "You talk. Vexo gets it done.",
+          "What people are saying.",
+          "Never explain yourself twice.",
+          "Loved by early users.",
+          "You stay in control.",
+          "Less to remember. More done."
+        ]
+      },
+      "proof": null,
+      "rejection": {
+        "reason": "irrelevant_industry",
+        "explanation": "Nothing on the company's site matches a use case Olostep serves in this tool."
+      },
+      "outreach": null,
+      "score": {
+        "total": 5,
+        "eligible": false,
+        "dimensions": [
+          {
+            "id": "icp_relevance",
+            "max": 3,
+            "score": 0,
+            "why": "Nothing on the homepage matches a supported use case (AI and knowledge products, recruiting, or e-commerce intelligence)."
+          },
+          {
+            "id": "evidence_strength",
+            "max": 3,
+            "score": 3,
+            "why": "10 phrases copied from the company's own site"
+          },
+          {
+            "id": "signal_recency",
+            "max": 2,
+            "score": 0,
+            "why": "No dated signal"
+          },
+          {
+            "id": "explicit_intent",
+            "max": 3,
+            "score": 0,
+            "why": "No buying signal. This is product fit only."
+          },
+          {
+            "id": "proof_quality",
+            "max": 3,
+            "score": 0,
+            "why": "No proof run"
+          },
+          {
+            "id": "company_association",
+            "max": 2,
+            "score": 2,
+            "why": "Company supplied by yc-oss tag \"ai-assistant\" row 6"
+          }
+        ]
+      },
+      "explanation": {
+        "whyThisCompany": "Meet Vexo Band, the always-listening AI wristband that remembers conversations and gets things done in your apps. Available in Blush, Pearl, Graphite, and Moss.",
+        "whyThisProblem": "Nothing on the homepage matches a supported use case (AI and knowledge products, recruiting, or e-commerce intelligence).",
+        "whyNow": "No time-sensitive signal. This is a product-fit opportunity, not evidence of buying intent.",
+        "whatWeProved": "Nothing yet",
+        "whatIsUncertain": "Whether the company needs this data now, who owns the decision, and whether they already have a provider.",
+        "nextStep": "Do not reach out. Nothing on the company's site matches a use case Olostep serves in this tool."
+      },
+      "proofPageToken": null,
+      "executions": []
+    }
+  ]
+}

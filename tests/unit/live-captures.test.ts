@@ -103,6 +103,11 @@ test('Mode A: profiles only yield a company from an explicit organization link, 
   assert.equal(b.company, null)
   const withOrg = parseProfile('Jane Doe janedoe\n====\n\n*   [@acme-data](https://github.com/acme-data)\n*   Berlin\n', 'janedoe') // synthetic
   assert.equal(withOrg.company, 'acme-data')
+  const own = parseProfile('Acme acmeio\n====\n\n*   [https://acmeio.com](https://acmeio.com)\n', 'acmeio') // synthetic
+  assert.equal(own.company, 'acmeio.com')
+  assert.match(own.companyEvidence!, /account name matches the domain/)
+  const personal = parseProfile('Jo jo-dev\n====\n\n*   [https://jo.blog](https://jo.blog)\n', 'jo-dev') // synthetic: a personal site is not a company
+  assert.equal(personal.company, null)
 })
 
 test('Mode A: re-test assessment never claims more than the capture shows', () => {
@@ -123,17 +128,17 @@ test('Mode A end to end on the real captures: 4 genuine signals examined, none q
   const client = new OlostepClient({ apiKey: 'replay', ledger, runId: 'r', fetcher: replayFetcher(loadFixtures(DIR + 'modeA')), sleep: async () => {} })
   const run = await runModeA({ client, repo: 'firecrawl/firecrawl', query: 'scrape empty', maxIssues: 4, now: () => new Date('2026-12-12T08:30:00Z') })
   assert.equal(run.totalMatching, 21)
-  assert.deepEqual(run.counts, { examined: 4, qualified: 0, reviewOnly: 0, rejected: 4, proofsRun: 1 })
+  assert.deepEqual(run.counts, { examined: 4, qualified: 0, reviewOnly: 0, rejected: 4, proofsRun: 0 })
   const [a, b, c, d] = run.examined
-  assert.equal(a!.test?.outcome, 'INCONCLUSIVE')
+  assert.equal(a!.test?.ourTest, null, 'no re-test is spent on an author with no public company')
   assert.ok(a!.reasons.some((r) => /names no company/.test(r)))
   assert.ok(b!.reasons.some((r) => /fix is already in progress/.test(r)))
   assert.ok(b!.reasons.some((r) => /self-hosted/.test(r)))
   assert.ok(c!.reasons.some((r) => /No public page/.test(r)))
   assert.ok(d!.reasons.some((r) => /not checked/.test(r)))
   assert.ok(run.examined.every((x) => !x.outreachAllowed))
-  // Credits: 1 list + 4 issues + 1 profile + 1 re-test, estimated because the captures carry no cost.
-  assert.equal(ledger.summary().estimatedUnreported, 7)
+  // Credits: 1 list + 4 issues + 1 profile, estimated because the captures carry no cost.
+  assert.equal(ledger.summary().estimatedUnreported, 6)
 })
 
 test('Mode A: a lead only qualifies with an open, fresh, unresolved issue, a named company and a verified re-test (synthetic)', () => {

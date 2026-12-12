@@ -20,3 +20,19 @@ All types live in `src/types/index.ts`. Request schemas, response views and mapp
 Opportunity states: `DISCOVERED → RESEARCHING → RECIPE_SELECTED → PROOF_RUNNING → VERIFIED → READY_FOR_REVIEW`, with exits to `PARTIAL`, `REJECTED`, `INSUFFICIENT_EVIDENCE` and `ERROR`. Illegal transitions throw (`src/lib/qualification/qualify.ts`).
 
 The UI should show for each opportunity: why this company, why this problem, why now, what we proved, what is uncertain and the next step (`Opportunity.explanation`), plus every check and every dropped row with its reason.
+
+## Example responses (generated, not hand-written)
+
+`node scripts/build-examples.ts` regenerates every file from saved captures. Each file has a `_meta` block saying whether it is `real-captures` or `synthetic`.
+
+| File | Route it illustrates | Contents |
+|---|---|---|
+| `docs/examples/real/dashboard.json` | `GET /api/dashboard` (`toDashboardView`) | Prospect outcomes, signal counts by competitor, rejection reasons, credits |
+| `docs/examples/real/queue.json` | `GET /api/queue` | Ranked Mode B queue with metrics |
+| `docs/examples/real/opportunities.json` | `GET /api/opportunities/:id` | Five real companies: timeline, proof, checks, dropped rows, executions, drafts, explanation |
+| `docs/examples/real/proof-page-draft.json` | internal proof view (`toProofDraftView`) | Rezora IO proof page before approval. Public route is 404 until approved |
+| `docs/examples/real/competitor-signals.json` | `GET /api/competitors/runs/:id` | All 161 issues with screening reasons, 24 full examinations |
+| `docs/examples/real/credits.json` | `GET /api/credits` | Dashboard-confirmed spend with itemized requests |
+| `docs/examples/synthetic/*.json` | same shapes | Invented `.test` sites, including a verified jobs and pricing path |
+
+Add to the routes table: `GET /api/dashboard` → `toDashboardView` → `DashboardView`.

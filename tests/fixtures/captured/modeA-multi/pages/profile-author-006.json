@@ -1,0 +1,15 @@
+{
+ "label": "captured",
+ "endpoint": "scrapes",
+ "url": "https://github.com/author-006",
+ "provenance": "Captured live 2026-12-12 ~20:10-20:40 IST via Olostep batch scraping (connected tool). GitHub handles and profile names replaced with placeholders; otherwise unmodified.",
+ "response": {
+  "id": null,
+  "result": {
+   "markdown_content": "author-006 · GitHub\n\n**author-006**\n\nAuthor 006 author-006\n=========\n\nVibecoder beginner\n\n[22 followers](https://github.com/author-006?tab=followers) · [1 following](https://github.com/author-006?tab=following)\n\n[Achievements](/author-006?tab=achievements)\n-------------------------------------------\n",
+   "page_metadata": {
+    "status_code": 200
+   }
+  }
+ }
+}

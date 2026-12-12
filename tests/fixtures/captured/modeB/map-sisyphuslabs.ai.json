@@ -1,0 +1,22 @@
+{
+ "label": "captured",
+ "endpoint": "maps",
+ "url": "https://sisyphuslabs.ai/",
+ "provenance": "Captured live 2026-12-12 via the Olostep connected tool create_map (top_n 40). Unmodified.",
+ "response": {
+  "id": null,
+  "urls_count": 9,
+  "urls": [
+   "https://sisyphuslabs.ai/",
+   "https://sisyphuslabs.ai/ko",
+   "https://sisyphuslabs.ai/zh",
+   "https://sisyphuslabs.ai/ja",
+   "https://sisyphuslabs.ai/es",
+   "https://sisyphuslabs.ai/fr",
+   "https://sisyphuslabs.ai/de",
+   "https://sisyphuslabs.ai/pt-BR",
+   "https://sisyphuslabs.ai/it"
+  ],
+  "credits_consumed": null
+ }
+}

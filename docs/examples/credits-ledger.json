@@ -1,0 +1,84 @@
+{
+  "phase": "2B",
+  "budget": 100,
+  "dashboard": {
+    "before": 4961,
+    "after": 4879,
+    "checkedAt": "2026-12-12T15:05:00Z"
+  },
+  "requests": [
+    {
+      "what": "Mode A issue searches, 12 pages across 7 repos (batch_5cw7rwazb46g)",
+      "requests": 12,
+      "estimated": 12
+    },
+    {
+      "what": "yc-oss tags/ai-assistant.json (single scrape)",
+      "requests": 1,
+      "estimated": 1
+    },
+    {
+      "what": "Mode B homepages, 5 companies, html (batch_mfix5trntfvc)",
+      "requests": 5,
+      "estimated": 5
+    },
+    {
+      "what": "Mode B site maps, 3 companies (create_map)",
+      "requests": 3,
+      "estimated": 3
+    },
+    {
+      "what": "Mode B docs and homepage markdown, 7 pages (batch_rkk6lez3kvc7)",
+      "requests": 7,
+      "estimated": 7
+    },
+    {
+      "what": "Mode A issue pages, 6 rule-selected (batch_2jy2dagr999h)",
+      "requests": 6,
+      "estimated": 6
+    },
+    {
+      "what": "Mode A issue pages 11 + author profiles 2 (batch_xsd1tmz88319)",
+      "requests": 13,
+      "estimated": 13
+    },
+    {
+      "what": "Mode A author profiles, 5 (batch_j6y86hhevdlv)",
+      "requests": 5,
+      "estimated": 5
+    },
+    {
+      "what": "Mode A round 2 searches, 4 pages (batch_nmnhhg74o6sv)",
+      "requests": 4,
+      "estimated": 4
+    },
+    {
+      "what": "batch_u236sb1k8xdj, 17 issue pages: looked stuck at 0/17 and unbilled, so 11 of its pages were resubmitted; it completed later and billed. 11 pages were paid twice.",
+      "requests": 17,
+      "estimated": 17
+    },
+    {
+      "what": "One author profile, single scrape (#2628)",
+      "requests": 1,
+      "estimated": 1
+    }
+  ],
+  "notRun": [
+    {
+      "what": "First discovery batch: the connection dropped before a batch id came back. Dashboard unchanged afterwards; it did not run."
+    },
+    {
+      "what": "batch_nmnhhg74o6sv (4 round-2 searches): still in progress at the end of the phase, never retrieved. It may bill when it completes."
+    }
+  ],
+  "totals": {
+    "requests": 70,
+    "estimated": 70,
+    "actual": 82,
+    "unexplained": 12,
+    "explanation": "82 per the dashboard (4,961 -> 4,879). 70 are itemized above. The other 12 are not explained by completed requests; candidates are the pending round-2 batch and render-wait pages costing more than 1 credit. Not confirmed."
+  },
+  "lessons": [
+    "Olostep bills a batch when it completes, not when it is created. An unchanged balance does not mean a slow batch will not run; wait for a terminal status before resubmitting."
+  ]
+}

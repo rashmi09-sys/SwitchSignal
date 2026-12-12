@@ -6,7 +6,13 @@ import { MAX_ROWS, commonChecks, statusFor, validCapture, type Recipe } from './
 const MAX_PAGES = 5
 const MIN_EXCERPT = 80
 const MAX_EXCERPT = 400
-const SKIP_PATH = /\/(search|tags?|login|signin|signup|register|account|cart|checkout|legal|privacy|terms|cookies?|careers|jobs|pricing|blog\/page|changelog\/page)(\/|$)|\.(png|jpe?g|gif|svg|pdf|zip|xml|json)$/i
+const SKIP_PATH = /\/(search|tags?|login|signin|signup|register|waitlist|account|cart|checkout|legal|privacy|privacy-policy|terms|terms-of-service|cookies?|cookie-policy|refund-policy|careers|jobs|pricing|blog\/page|changelog\/page)(\/|$)|\.(png|jpe?g|gif|svg|pdf|zip|xml|json)$/i
+/** Locale prefixes such as /ko, /zh, /pt-BR are translations of the same page, not new content (live finding). */
+const LOCALE_PATH = /^\/[a-z]{2}(?:-[A-Za-z]{2})?(?:\/|$)/
+const isDocs = (u: string) => {
+  const x = new URL(u)
+  return /^docs\./.test(x.hostname) || /^\/(docs|documentation|guides?|reference|help)(\/|$)/.test(x.pathname)
+}
 
 export function canonicalUrl(u: string): string | null {
   try {
@@ -26,10 +32,11 @@ export function selectArticleUrls(root: string, urls: string[], limit = MAX_PAGE
   const seen = new Set<string>(rootCanon ? [rootCanon] : [])
   const scored = urls
     .map((u) => canonicalUrl(u))
-    .filter((u): u is string => !!u && sameSite(u, root) && !SKIP_PATH.test(new URL(u).pathname))
-    .map((u) => ({ u, depth: new URL(u).pathname.split('/').filter(Boolean).length, underRoot: rootCanon ? u.startsWith(rootCanon) : false }))
-    .filter((x) => x.depth >= 1)
-    .sort((a, b) => Number(b.underRoot) - Number(a.underRoot) || a.depth - b.depth || a.u.localeCompare(b.u))
+    .filter((u): u is string => !!u && sameSite(u, root) && !SKIP_PATH.test(new URL(u).pathname) && !LOCALE_PATH.test(new URL(u).pathname))
+    .map((u) => ({ u, depth: new URL(u).pathname.split('/').filter(Boolean).length, underRoot: rootCanon ? u.startsWith(rootCanon) : false, docs: isDocs(u) }))
+    .filter((x) => x.depth >= 1 || (x.docs && x.u !== rootCanon))
+    // Documentation first (a docs subdomain the homepage never linked to still counts), then pages under the root.
+    .sort((a, b) => Number(b.docs) - Number(a.docs) || Number(b.underRoot) - Number(a.underRoot) || a.depth - b.depth || a.u.localeCompare(b.u))
   for (const { u } of scored) {
     if (seen.has(u)) continue
     seen.add(u)
@@ -52,6 +59,8 @@ function proseParagraphs(md: string): string[] {
   return blocks
     .map((b) => b.trim())
     .filter((b) => b && !/^(#|[-*+]\s|\d+\.\s|\||>|<)/.test(b) && !b.split('\n').every(isNavLine))
+    // Underlined (setext) headings and skip-links are page chrome, not prose (live Mintlify and landing pages).
+    .filter((b) => !b.split('\n').some((l) => /^\s*[=-]{3,}\s*$/.test(l)) && !/\[Skip to (main )?content\]/i.test(b))
     .filter((b) => {
       const linkChars = (b.match(/\[[^\]]*\]\([^)]*\)/g) ?? []).join('').length
       return linkChars / b.length < 0.3
@@ -70,8 +79,11 @@ function verbatimExcerpt(p: string): string | null {
 }
 
 function titleOf(md: string, url: string): string {
-  const h = /^#{1,2}\s+(.+)$/m.exec(md)
-  if (h) return h[1]!.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').trim()
+  // First level-1/2 heading, ATX ("# Title") or setext ("Title" underlined with ===), whichever comes first.
+  const atx = /^#{1,2}\s+(.+)$/m.exec(md)
+  const setext = /^((?:[^\n#>*\-\s][^\n]*\n)+)=+\s*$/m.exec(md)
+  const h = atx && setext ? (atx.index < setext.index ? atx : setext) : (atx ?? setext)
+  if (h) return h[1]!.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ').trim()
   const seg = new URL(url).pathname.split('/').filter(Boolean).at(-1) ?? new URL(url).hostname
   return seg.replace(/[-_]+/g, ' ')
 }

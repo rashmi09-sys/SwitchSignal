@@ -1,0 +1,1138 @@
+{
+  "_meta": {
+    "source": "synthetic",
+    "what": "Mode B on four synthetic sites",
+    "note": "Invented .test sites from tests/helpers/sites.ts. Shows the shapes and a positive path; not evidence about real companies."
+  },
+  "data": [
+    {
+      "id": "o_42b4cbdc28274de6a950",
+      "company": {
+        "name": null,
+        "domain": "agentdocs.test",
+        "website": "https://agentdocs.test/",
+        "source": "synthetic demo row 2",
+        "rank": null
+      },
+      "state": "READY_FOR_REVIEW",
+      "timeline": [
+        {
+          "state": "DISCOVERED",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "From synthetic demo row 2"
+        },
+        {
+          "state": "RESEARCHING",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Reading the homepage through Olostep"
+        },
+        {
+          "state": "RECIPE_SELECTED",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Selected knowledge because the site describes itself with \"AI agents\", \"RAG\", \"documentation\"."
+        },
+        {
+          "state": "PROOF_RUNNING",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Running Structured website knowledge on https://agentdocs.test/docs"
+        },
+        {
+          "state": "VERIFIED",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "5 source-linked knowledge records from 5 pages"
+        },
+        {
+          "state": "READY_FOR_REVIEW",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Proof page drafted and outreach written. Waiting for human review. Nothing has been sent."
+        }
+      ],
+      "useCase": {
+        "recipe": "knowledge",
+        "rationale": "Selected knowledge because the site describes itself with \"AI agents\", \"RAG\", \"documentation\".",
+        "evidence": [
+          "AgentDocs | Knowledge infrastructure for AI agents",
+          "AgentDocs gives AI agents grounded answers from your documentation with RAG.",
+          "Grounded answers for AI agents"
+        ]
+      },
+      "proof": {
+        "status": "VERIFIED",
+        "summary": "5 source-linked knowledge records from 5 pages",
+        "rowCount": 5,
+        "preview": [
+          {
+            "title": "How retrieval works",
+            "category": "concepts",
+            "sourceUrl": "https://agentdocs.test/docs/concepts/retrieval",
+            "content": "Retrieval splits documents into passages, embeds each passage and returns the closest matches to a query together with their source links.",
+            "excerpt": "Retrieval splits documents into passages, embeds each passage and returns the closest matches to a query together with their source links.",
+            "extractedAt": "2026-12-12T15:00:00.000Z"
+          },
+          {
+            "title": "Tools and actions",
+            "category": "concepts",
+            "sourceUrl": "https://agentdocs.test/docs/concepts/tools",
+            "content": "Tools let an agent call external systems. Each tool declares a name, a description and a JSON schema for the arguments it accepts.",
+            "excerpt": "Tools let an agent call external systems. Each tool declares a name, a description and a JSON schema for the arguments it accepts.",
+            "extractedAt": "2026-12-12T15:00:00.000Z"
+          },
+          {
+            "title": "Build your first agent",
+            "category": "getting started",
+            "sourceUrl": "https://agentdocs.test/docs/getting-started/first-agent",
+            "content": "An agent combines a model, a set of tools and a memory store. This guide walks through creating one that answers questions from your docs.",
+            "excerpt": "An agent combines a model, a set of tools and a memory store. This guide walks through creating one that answers questions from your docs.",
+            "extractedAt": "2026-12-12T15:00:00.000Z"
+          },
+          {
+            "title": "Install the SDK",
+            "category": "getting started",
+            "sourceUrl": "https://agentdocs.test/docs/getting-started/install",
+            "content": "Install the AgentDocs SDK with your package manager, then set the API key as an environment variable before creating a client.",
+            "excerpt": "Install the AgentDocs SDK with your package manager, then set the API key as an environment variable before creating a client.",
+            "extractedAt": "2026-12-12T15:00:00.000Z"
+          },
+          {
+            "title": "Evaluating answers",
+            "category": "docs",
+            "sourceUrl": "https://agentdocs.test/docs/guides/evaluation",
+            "content": "Evaluation compares agent answers with reference answers and flags responses that cite no source or cite a page that does not support the claim.",
+            "excerpt": "Evaluation compares agent answers with reference answers and flags responses that cite no source or cite a page that does not support the claim.",
+            "extractedAt": "2026-12-12T15:00:00.000Z"
+          }
+        ],
+        "checks": [
+          {
+            "id": "sources_captured",
+            "passed": true,
+            "detail": "5 of 5 source pages captured with a timestamp"
+          },
+          {
+            "id": "min_rows",
+            "passed": true,
+            "detail": "5 verified rows of 5 extracted (minimum 3)"
+          },
+          {
+            "id": "verbatim_excerpts",
+            "passed": true,
+            "detail": "Every excerpt copied word for word from its source page"
+          },
+          {
+            "id": "no_boilerplate",
+            "passed": true,
+            "detail": "No passage repeated across pages"
+          }
+        ],
+        "dropped": [],
+        "sources": [
+          {
+            "url": "https://agentdocs.test/docs/concepts/retrieval",
+            "capturedAt": "2026-12-12T15:00:00.000Z"
+          },
+          {
+            "url": "https://agentdocs.test/docs/concepts/tools",
+            "capturedAt": "2026-12-12T15:00:00.000Z"
+          },
+          {
+            "url": "https://agentdocs.test/docs/getting-started/first-agent",
+            "capturedAt": "2026-12-12T15:00:00.000Z"
+          },
+          {
+            "url": "https://agentdocs.test/docs/getting-started/install",
+            "capturedAt": "2026-12-12T15:00:00.000Z"
+          },
+          {
+            "url": "https://agentdocs.test/docs/guides/evaluation",
+            "capturedAt": "2026-12-12T15:00:00.000Z"
+          }
+        ],
+        "credits": {
+          "actual": 6,
+          "estimatedUnreported": 0,
+          "unknownCalls": 0,
+          "ambiguousCalls": 0,
+          "calls": 6,
+          "cacheHits": 0,
+          "complete": true
+        }
+      },
+      "rejection": null,
+      "outreach": {
+        "eligible": true,
+        "reason": "Proof verified with 5 rows. Drafts require human approval before anything is sent.",
+        "drafts": [
+          {
+            "channel": "cold_email",
+            "subject": "Sample: structured website knowledge for AgentDocs",
+            "body": "Hi,\n\nI put together a source-linked knowledge dataset built from public documentation pages so you can see the output before we talk. It has 5 records, including \"How retrieval works\", each linked to the page it came from.\n\nThe data, sources and the exact Olostep requests to reproduce it are here: {{PROOF_URL}}\n\nWould it be useful if this refreshed on a schedule for the sources you care about?",
+            "checks": [
+              {
+                "id": "claim_grounding",
+                "passed": true,
+                "detail": "Every sentence comes from the verified-fact library"
+              },
+              {
+                "id": "subject_grounding",
+                "passed": true,
+                "detail": "Subject from the approved set"
+              },
+              {
+                "id": "no_hype",
+                "passed": true,
+                "detail": "No banned phrasing"
+              },
+              {
+                "id": "references_sample",
+                "passed": true,
+                "detail": "Cites at least one verified fact or the proof page"
+              },
+              {
+                "id": "length",
+                "passed": true,
+                "detail": "68 words (limit 130)"
+              }
+            ]
+          },
+          {
+            "channel": "linkedin_connect",
+            "subject": null,
+            "body": "I built a small structured website knowledge sample for AgentDocs with Olostep: 5 source-linked records, including \"How retrieval works\". Happy to share it if useful.",
+            "checks": [
+              {
+                "id": "claim_grounding",
+                "passed": true,
+                "detail": "Every sentence comes from the verified-fact library"
+              },
+              {
+                "id": "subject_grounding",
+                "passed": true,
+                "detail": "Subject from the approved set"
+              },
+              {
+                "id": "no_hype",
+                "passed": true,
+                "detail": "No banned phrasing"
+              },
+              {
+                "id": "references_sample",
+                "passed": true,
+                "detail": "Cites at least one verified fact or the proof page"
+              },
+              {
+                "id": "length",
+                "passed": true,
+                "detail": "25 words (limit 55)"
+              }
+            ]
+          },
+          {
+            "channel": "linkedin_followup",
+            "subject": null,
+            "body": "Thanks for connecting. Here is the sample I mentioned: {{PROOF_URL}}\n\nIt includes \"How retrieval works\". You can download it as JSON or CSV and rerun it with your own key. Is this the kind of data your team works with?",
+            "checks": [
+              {
+                "id": "claim_grounding",
+                "passed": true,
+                "detail": "Every sentence comes from the verified-fact library"
+              },
+              {
+                "id": "subject_grounding",
+                "passed": true,
+                "detail": "Subject from the approved set"
+              },
+              {
+                "id": "no_hype",
+                "passed": true,
+                "detail": "No banned phrasing"
+              },
+              {
+                "id": "references_sample",
+                "passed": true,
+                "detail": "Cites at least one verified fact or the proof page"
+              },
+              {
+                "id": "length",
+                "passed": true,
+                "detail": "40 words (limit 80)"
+              }
+            ]
+          },
+          {
+            "channel": "second_touch_email",
+            "subject": "Re: Sample: structured website knowledge for AgentDocs",
+            "body": "Hi, a quick follow-up on the sample: {{PROOF_URL}}\n\nIf it is not relevant, a one-word reply is fine and I will not follow up again.",
+            "checks": [
+              {
+                "id": "claim_grounding",
+                "passed": true,
+                "detail": "Every sentence comes from the verified-fact library"
+              },
+              {
+                "id": "subject_grounding",
+                "passed": true,
+                "detail": "Subject from the approved set"
+              },
+              {
+                "id": "no_hype",
+                "passed": true,
+                "detail": "No banned phrasing"
+              },
+              {
+                "id": "references_sample",
+                "passed": true,
+                "detail": "Cites at least one verified fact or the proof page"
+              },
+              {
+                "id": "length",
+                "passed": true,
+                "detail": "25 words (limit 70)"
+              }
+            ]
+          }
+        ]
+      },
+      "score": {
+        "total": 10,
+        "eligible": true,
+        "dimensions": [
+          {
+            "id": "icp_relevance",
+            "max": 3,
+            "score": 3,
+            "why": "Selected knowledge because the site describes itself with \"AI agents\", \"RAG\", \"documentation\"."
+          },
+          {
+            "id": "evidence_strength",
+            "max": 3,
+            "score": 2,
+            "why": "3 phrases copied from the company's own site"
+          },
+          {
+            "id": "signal_recency",
+            "max": 2,
+            "score": 0,
+            "why": "No dated signal"
+          },
+          {
+            "id": "explicit_intent",
+            "max": 3,
+            "score": 0,
+            "why": "No buying signal. This is product fit only."
+          },
+          {
+            "id": "proof_quality",
+            "max": 3,
+            "score": 3,
+            "why": "VERIFIED: 5 source-linked knowledge records from 5 pages"
+          },
+          {
+            "id": "company_association",
+            "max": 2,
+            "score": 2,
+            "why": "Company supplied by synthetic demo row 2"
+          }
+        ]
+      },
+      "explanation": {
+        "whyThisCompany": "AgentDocs gives AI agents grounded answers from your documentation with RAG.",
+        "whyThisProblem": "Selected knowledge because the site describes itself with \"AI agents\", \"RAG\", \"documentation\".",
+        "whyNow": "No time-sensitive signal. This is a product-fit opportunity, not evidence of buying intent.",
+        "whatWeProved": "5 source-linked knowledge records from 5 pages. Example: {\"title\":\"How retrieval works\",\"category\":\"concepts\",\"sourceUrl\":\"https://agentdocs.test/docs/concepts/retrieval\"}",
+        "whatIsUncertain": "Whether the company needs this data now, who owns the decision, and whether they already have a provider.",
+        "nextStep": "Review the proof page and drafts, then decide whether to send."
+      },
+      "proofPageToken": "meYb8LfXVg53BOCxRJ3B9La9ZJQpY-Yo",
+      "executions": [
+        {
+          "method": "POST",
+          "endpoint": "/v1/maps",
+          "target": "https://agentdocs.test/docs"
+        },
+        {
+          "method": "POST",
+          "endpoint": "/v1/scrapes",
+          "target": "https://agentdocs.test/docs/concepts/retrieval"
+        },
+        {
+          "method": "POST",
+          "endpoint": "/v1/scrapes",
+          "target": "https://agentdocs.test/docs/concepts/tools"
+        },
+        {
+          "method": "POST",
+          "endpoint": "/v1/scrapes",
+          "target": "https://agentdocs.test/docs/getting-started/first-agent"
+        },
+        {
+          "method": "POST",
+          "endpoint": "/v1/scrapes",
+          "target": "https://agentdocs.test/docs/getting-started/install"
+        },
+        {
+          "method": "POST",
+          "endpoint": "/v1/scrapes",
+          "target": "https://agentdocs.test/docs/guides/evaluation"
+        }
+      ]
+    },
+    {
+      "id": "o_41b8c98a5ac0477fab16",
+      "company": {
+        "name": null,
+        "domain": "hirewire.test",
+        "website": "https://hirewire.test/",
+        "source": "synthetic demo row 3",
+        "rank": null
+      },
+      "state": "READY_FOR_REVIEW",
+      "timeline": [
+        {
+          "state": "DISCOVERED",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "From synthetic demo row 3"
+        },
+        {
+          "state": "RESEARCHING",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Reading the homepage through Olostep"
+        },
+        {
+          "state": "RECIPE_SELECTED",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Selected jobs because the site describes itself with \"Recruiting\", \"hiring\", \"candidates\"."
+        },
+        {
+          "state": "PROOF_RUNNING",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Running Structured job listings on https://job-boards.greenhouse.io/hirewiretest"
+        },
+        {
+          "state": "VERIFIED",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "4 verified open roles of 4 extracted"
+        },
+        {
+          "state": "READY_FOR_REVIEW",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Proof page drafted and outreach written. Waiting for human review. Nothing has been sent."
+        }
+      ],
+      "useCase": {
+        "recipe": "jobs",
+        "rationale": "Selected jobs because the site describes itself with \"Recruiting\", \"hiring\", \"candidates\".",
+        "evidence": [
+          "HireWire | Recruiting software for fast-growing teams",
+          "HireWire helps recruiters source candidates and manage hiring.",
+          "Hiring, without the spreadsheets"
+        ]
+      },
+      "proof": {
+        "status": "VERIFIED",
+        "summary": "4 verified open roles of 4 extracted",
+        "rowCount": 4,
+        "preview": [
+          {
+            "company": "Hirewiretest",
+            "title": "Senior Backend Engineer",
+            "location": "Bengaluru, India",
+            "remote": null,
+            "department": null,
+            "employmentType": null,
+            "salary": null,
+            "jobUrl": "https://job-boards.greenhouse.io/hirewiretest/jobs/1001",
+            "sourceUrl": "https://job-boards.greenhouse.io/hirewiretest",
+            "extractedAt": "2026-12-12T15:00:00.000Z"
+          },
+          {
+            "company": "Hirewiretest",
+            "title": "Product Designer",
+            "location": "Remote - Europe",
+            "remote": "remote",
+            "department": null,
+            "employmentType": null,
+            "salary": null,
+            "jobUrl": "https://job-boards.greenhouse.io/hirewiretest/jobs/1002",
+            "sourceUrl": "https://job-boards.greenhouse.io/hirewiretest",
+            "extractedAt": "2026-12-12T15:00:00.000Z"
+          },
+          {
+            "company": "Hirewiretest",
+            "title": "Account Executive",
+            "location": "London, United Kingdom",
+            "remote": null,
+            "department": null,
+            "employmentType": null,
+            "salary": null,
+            "jobUrl": "https://job-boards.greenhouse.io/hirewiretest/jobs/1003",
+            "sourceUrl": "https://job-boards.greenhouse.io/hirewiretest",
+            "extractedAt": "2026-12-12T15:00:00.000Z"
+          },
+          {
+            "company": "Hirewiretest",
+            "title": "Data Analyst",
+            "location": "Lahore, Pakistan",
+            "remote": null,
+            "department": null,
+            "employmentType": null,
+            "salary": null,
+            "jobUrl": "https://job-boards.greenhouse.io/hirewiretest/jobs/1004",
+            "sourceUrl": "https://job-boards.greenhouse.io/hirewiretest",
+            "extractedAt": "2026-12-12T15:00:00.000Z"
+          }
+        ],
+        "checks": [
+          {
+            "id": "sources_captured",
+            "passed": true,
+            "detail": "1 of 1 source pages captured with a timestamp"
+          },
+          {
+            "id": "min_rows",
+            "passed": true,
+            "detail": "4 verified rows of 4 extracted (minimum 3)"
+          },
+          {
+            "id": "field_association",
+            "passed": true,
+            "detail": "Each title and location found inside the listing its link points to"
+          },
+          {
+            "id": "no_inferred_fields",
+            "passed": true,
+            "detail": "Remote status and salary only when the listing states them"
+          }
+        ],
+        "dropped": [],
+        "sources": [
+          {
+            "url": "https://job-boards.greenhouse.io/hirewiretest",
+            "capturedAt": "2026-12-12T15:00:00.000Z"
+          }
+        ],
+        "credits": {
+          "actual": 1,
+          "estimatedUnreported": 0,
+          "unknownCalls": 0,
+          "ambiguousCalls": 0,
+          "calls": 1,
+          "cacheHits": 0,
+          "complete": true
+        }
+      },
+      "rejection": null,
+      "outreach": {
+        "eligible": true,
+        "reason": "Proof verified with 4 rows. Drafts require human approval before anything is sent.",
+        "drafts": [
+          {
+            "channel": "cold_email",
+            "subject": "Sample: structured job listings for HireWire",
+            "body": "Hi,\n\nI put together a structured dataset of open roles with titles, locations and links back to each listing so you can see the output before we talk. It has 4 records, including \"Senior Backend Engineer\" in Bengaluru, India, each linked to the page it came from.\n\nThe data, sources and the exact Olostep requests to reproduce it are here: {{PROOF_URL}}\n\nWould it be useful if this refreshed on a schedule for the sources you care about?",
+            "checks": [
+              {
+                "id": "claim_grounding",
+                "passed": true,
+                "detail": "Every sentence comes from the verified-fact library"
+              },
+              {
+                "id": "subject_grounding",
+                "passed": true,
+                "detail": "Subject from the approved set"
+              },
+              {
+                "id": "no_hype",
+                "passed": true,
+                "detail": "No banned phrasing"
+              },
+              {
+                "id": "references_sample",
+                "passed": true,
+                "detail": "Cites at least one verified fact or the proof page"
+              },
+              {
+                "id": "length",
+                "passed": true,
+                "detail": "77 words (limit 130)"
+              }
+            ]
+          },
+          {
+            "channel": "linkedin_connect",
+            "subject": null,
+            "body": "I built a small structured job listings sample for HireWire with Olostep: 4 source-linked records, including \"Senior Backend Engineer\" in Bengaluru, India. Happy to share it if useful.",
+            "checks": [
+              {
+                "id": "claim_grounding",
+                "passed": true,
+                "detail": "Every sentence comes from the verified-fact library"
+              },
+              {
+                "id": "subject_grounding",
+                "passed": true,
+                "detail": "Subject from the approved set"
+              },
+              {
+                "id": "no_hype",
+                "passed": true,
+                "detail": "No banned phrasing"
+              },
+              {
+                "id": "references_sample",
+                "passed": true,
+                "detail": "Cites at least one verified fact or the proof page"
+              },
+              {
+                "id": "length",
+                "passed": true,
+                "detail": "28 words (limit 55)"
+              }
+            ]
+          },
+          {
+            "channel": "linkedin_followup",
+            "subject": null,
+            "body": "Thanks for connecting. Here is the sample I mentioned: {{PROOF_URL}}\n\nIt includes \"Senior Backend Engineer\" in Bengaluru, India. You can download it as JSON or CSV and rerun it with your own key. Is this the kind of data your team works with?",
+            "checks": [
+              {
+                "id": "claim_grounding",
+                "passed": true,
+                "detail": "Every sentence comes from the verified-fact library"
+              },
+              {
+                "id": "subject_grounding",
+                "passed": true,
+                "detail": "Subject from the approved set"
+              },
+              {
+                "id": "no_hype",
+                "passed": true,
+                "detail": "No banned phrasing"
+              },
+              {
+                "id": "references_sample",
+                "passed": true,
+                "detail": "Cites at least one verified fact or the proof page"
+              },
+              {
+                "id": "length",
+                "passed": true,
+                "detail": "43 words (limit 80)"
+              }
+            ]
+          },
+          {
+            "channel": "second_touch_email",
+            "subject": "Re: Sample: structured job listings for HireWire",
+            "body": "Hi, a quick follow-up on the sample: {{PROOF_URL}}\n\nIf it is not relevant, a one-word reply is fine and I will not follow up again.",
+            "checks": [
+              {
+                "id": "claim_grounding",
+                "passed": true,
+                "detail": "Every sentence comes from the verified-fact library"
+              },
+              {
+                "id": "subject_grounding",
+                "passed": true,
+                "detail": "Subject from the approved set"
+              },
+              {
+                "id": "no_hype",
+                "passed": true,
+                "detail": "No banned phrasing"
+              },
+              {
+                "id": "references_sample",
+                "passed": true,
+                "detail": "Cites at least one verified fact or the proof page"
+              },
+              {
+                "id": "length",
+                "passed": true,
+                "detail": "25 words (limit 70)"
+              }
+            ]
+          }
+        ]
+      },
+      "score": {
+        "total": 9,
+        "eligible": true,
+        "dimensions": [
+          {
+            "id": "icp_relevance",
+            "max": 3,
+            "score": 3,
+            "why": "Selected jobs because the site describes itself with \"Recruiting\", \"hiring\", \"candidates\"."
+          },
+          {
+            "id": "evidence_strength",
+            "max": 3,
+            "score": 2,
+            "why": "3 phrases copied from the company's own site"
+          },
+          {
+            "id": "signal_recency",
+            "max": 2,
+            "score": 0,
+            "why": "No dated signal"
+          },
+          {
+            "id": "explicit_intent",
+            "max": 3,
+            "score": 0,
+            "why": "No buying signal. This is product fit only."
+          },
+          {
+            "id": "proof_quality",
+            "max": 3,
+            "score": 2,
+            "why": "VERIFIED: 4 verified open roles of 4 extracted"
+          },
+          {
+            "id": "company_association",
+            "max": 2,
+            "score": 2,
+            "why": "Company supplied by synthetic demo row 3"
+          }
+        ]
+      },
+      "explanation": {
+        "whyThisCompany": "HireWire helps recruiters source candidates and manage hiring.",
+        "whyThisProblem": "Selected jobs because the site describes itself with \"Recruiting\", \"hiring\", \"candidates\".",
+        "whyNow": "No time-sensitive signal. This is a product-fit opportunity, not evidence of buying intent.",
+        "whatWeProved": "4 verified open roles of 4 extracted. Example: {\"company\":\"Hirewiretest\",\"title\":\"Senior Backend Engineer\",\"location\":\"Bengaluru, India\"}",
+        "whatIsUncertain": "Whether the company needs this data now, who owns the decision, and whether they already have a provider.",
+        "nextStep": "Review the proof page and drafts, then decide whether to send."
+      },
+      "proofPageToken": "elRSjWMU6ja9dGoIy5qW9olB-1psYi2f",
+      "executions": [
+        {
+          "method": "POST",
+          "endpoint": "/v1/scrapes",
+          "target": "https://job-boards.greenhouse.io/hirewiretest"
+        }
+      ]
+    },
+    {
+      "id": "o_eb5d028c318e42e2b49f",
+      "company": {
+        "name": null,
+        "domain": "pricepulse.test",
+        "website": "https://pricepulse.test/",
+        "source": "synthetic demo row 4",
+        "rank": null
+      },
+      "state": "READY_FOR_REVIEW",
+      "timeline": [
+        {
+          "state": "DISCOVERED",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "From synthetic demo row 4"
+        },
+        {
+          "state": "RESEARCHING",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Reading the homepage through Olostep"
+        },
+        {
+          "state": "RECIPE_SELECTED",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Selected pricing because the site describes itself with \"e-commerce\", \"price monitoring\", \"Competitor pric\"."
+        },
+        {
+          "state": "PROOF_RUNNING",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Running Product pricing snapshot on https://pricepulse.test/products"
+        },
+        {
+          "state": "VERIFIED",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "3 products with prices bound to their own product cards"
+        },
+        {
+          "state": "READY_FOR_REVIEW",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Proof page drafted and outreach written. Waiting for human review. Nothing has been sent."
+        }
+      ],
+      "useCase": {
+        "recipe": "pricing",
+        "rationale": "Selected pricing because the site describes itself with \"e-commerce\", \"price monitoring\", \"Competitor pric\".",
+        "evidence": [
+          "PricePulse | Competitor price monitoring for e-commerce",
+          "Price intelligence for retailers and marketplaces.",
+          "Know every competitor price change"
+        ]
+      },
+      "proof": {
+        "status": "VERIFIED",
+        "summary": "3 products with prices bound to their own product cards",
+        "rowCount": 3,
+        "preview": [
+          {
+            "product": "Brass Desk Lamp",
+            "displayedPrice": "£1,299.00",
+            "amount": 1299,
+            "currency": "£",
+            "availability": "In stock",
+            "productUrl": "https://pricepulse.test/p/lamp",
+            "sourceUrl": "https://pricepulse.test/products",
+            "extractedAt": "2026-12-12T15:00:00.000Z"
+          },
+          {
+            "product": "Oak Reading Chair",
+            "displayedPrice": "Â£249.50",
+            "amount": 249.5,
+            "currency": "£",
+            "availability": "In stock",
+            "productUrl": "https://pricepulse.test/p/chair",
+            "sourceUrl": "https://pricepulse.test/products",
+            "extractedAt": "2026-12-12T15:00:00.000Z"
+          },
+          {
+            "product": "Wool Rug",
+            "displayedPrice": "£89.99",
+            "amount": 89.99,
+            "currency": "£",
+            "availability": "Out of stock",
+            "productUrl": "https://pricepulse.test/p/rug",
+            "sourceUrl": "https://pricepulse.test/products",
+            "extractedAt": "2026-12-12T15:00:00.000Z"
+          }
+        ],
+        "checks": [
+          {
+            "id": "sources_captured",
+            "passed": true,
+            "detail": "1 of 1 source pages captured with a timestamp"
+          },
+          {
+            "id": "min_rows",
+            "passed": true,
+            "detail": "3 verified rows of 3 extracted (minimum 3)"
+          },
+          {
+            "id": "price_association",
+            "passed": true,
+            "detail": "Each price re-located in exactly one product card on the source page"
+          },
+          {
+            "id": "all_fields_match_card",
+            "passed": true,
+            "detail": "Product link and availability match the same card as the price"
+          },
+          {
+            "id": "snapshot_only",
+            "passed": true,
+            "detail": "Single capture. This shows prices at one moment and says nothing about changes over time."
+          }
+        ],
+        "dropped": [],
+        "sources": [
+          {
+            "url": "https://pricepulse.test/products",
+            "capturedAt": "2026-12-12T15:00:00.000Z"
+          }
+        ],
+        "credits": {
+          "actual": 1,
+          "estimatedUnreported": 0,
+          "unknownCalls": 0,
+          "ambiguousCalls": 0,
+          "calls": 1,
+          "cacheHits": 0,
+          "complete": true
+        }
+      },
+      "rejection": null,
+      "outreach": {
+        "eligible": true,
+        "reason": "Proof verified with 3 rows. Drafts require human approval before anything is sent.",
+        "drafts": [
+          {
+            "channel": "cold_email",
+            "subject": "Sample: product pricing snapshot for PricePulse",
+            "body": "Hi,\n\nI put together a dated pricing snapshot with each price tied to its product card and source page so you can see the output before we talk. It has 3 records, including Brass Desk Lamp at £1,299.00, each linked to the page it came from.\n\nThe data, sources and the exact Olostep requests to reproduce it are here: {{PROOF_URL}}\n\nWould it be useful if this refreshed on a schedule for the sources you care about?",
+            "checks": [
+              {
+                "id": "claim_grounding",
+                "passed": true,
+                "detail": "Every sentence comes from the verified-fact library"
+              },
+              {
+                "id": "subject_grounding",
+                "passed": true,
+                "detail": "Subject from the approved set"
+              },
+              {
+                "id": "no_hype",
+                "passed": true,
+                "detail": "No banned phrasing"
+              },
+              {
+                "id": "references_sample",
+                "passed": true,
+                "detail": "Cites at least one verified fact or the proof page"
+              },
+              {
+                "id": "length",
+                "passed": true,
+                "detail": "76 words (limit 130)"
+              }
+            ]
+          },
+          {
+            "channel": "linkedin_connect",
+            "subject": null,
+            "body": "I built a small product pricing snapshot sample for PricePulse with Olostep: 3 source-linked records, including Brass Desk Lamp at £1,299.00. Happy to share it if useful.",
+            "checks": [
+              {
+                "id": "claim_grounding",
+                "passed": true,
+                "detail": "Every sentence comes from the verified-fact library"
+              },
+              {
+                "id": "subject_grounding",
+                "passed": true,
+                "detail": "Subject from the approved set"
+              },
+              {
+                "id": "no_hype",
+                "passed": true,
+                "detail": "No banned phrasing"
+              },
+              {
+                "id": "references_sample",
+                "passed": true,
+                "detail": "Cites at least one verified fact or the proof page"
+              },
+              {
+                "id": "length",
+                "passed": true,
+                "detail": "27 words (limit 55)"
+              }
+            ]
+          },
+          {
+            "channel": "linkedin_followup",
+            "subject": null,
+            "body": "Thanks for connecting. Here is the sample I mentioned: {{PROOF_URL}}\n\nIt includes Brass Desk Lamp at £1,299.00. You can download it as JSON or CSV and rerun it with your own key. Is this the kind of data your team works with?",
+            "checks": [
+              {
+                "id": "claim_grounding",
+                "passed": true,
+                "detail": "Every sentence comes from the verified-fact library"
+              },
+              {
+                "id": "subject_grounding",
+                "passed": true,
+                "detail": "Subject from the approved set"
+              },
+              {
+                "id": "no_hype",
+                "passed": true,
+                "detail": "No banned phrasing"
+              },
+              {
+                "id": "references_sample",
+                "passed": true,
+                "detail": "Cites at least one verified fact or the proof page"
+              },
+              {
+                "id": "length",
+                "passed": true,
+                "detail": "42 words (limit 80)"
+              }
+            ]
+          },
+          {
+            "channel": "second_touch_email",
+            "subject": "Re: Sample: product pricing snapshot for PricePulse",
+            "body": "Hi, a quick follow-up on the sample: {{PROOF_URL}}\n\nIf it is not relevant, a one-word reply is fine and I will not follow up again.",
+            "checks": [
+              {
+                "id": "claim_grounding",
+                "passed": true,
+                "detail": "Every sentence comes from the verified-fact library"
+              },
+              {
+                "id": "subject_grounding",
+                "passed": true,
+                "detail": "Subject from the approved set"
+              },
+              {
+                "id": "no_hype",
+                "passed": true,
+                "detail": "No banned phrasing"
+              },
+              {
+                "id": "references_sample",
+                "passed": true,
+                "detail": "Cites at least one verified fact or the proof page"
+              },
+              {
+                "id": "length",
+                "passed": true,
+                "detail": "25 words (limit 70)"
+              }
+            ]
+          }
+        ]
+      },
+      "score": {
+        "total": 9,
+        "eligible": true,
+        "dimensions": [
+          {
+            "id": "icp_relevance",
+            "max": 3,
+            "score": 3,
+            "why": "Selected pricing because the site describes itself with \"e-commerce\", \"price monitoring\", \"Competitor pric\"."
+          },
+          {
+            "id": "evidence_strength",
+            "max": 3,
+            "score": 2,
+            "why": "3 phrases copied from the company's own site"
+          },
+          {
+            "id": "signal_recency",
+            "max": 2,
+            "score": 0,
+            "why": "No dated signal"
+          },
+          {
+            "id": "explicit_intent",
+            "max": 3,
+            "score": 0,
+            "why": "No buying signal. This is product fit only."
+          },
+          {
+            "id": "proof_quality",
+            "max": 3,
+            "score": 2,
+            "why": "VERIFIED: 3 products with prices bound to their own product cards"
+          },
+          {
+            "id": "company_association",
+            "max": 2,
+            "score": 2,
+            "why": "Company supplied by synthetic demo row 4"
+          }
+        ]
+      },
+      "explanation": {
+        "whyThisCompany": "Price intelligence for retailers and marketplaces.",
+        "whyThisProblem": "Selected pricing because the site describes itself with \"e-commerce\", \"price monitoring\", \"Competitor pric\".",
+        "whyNow": "No time-sensitive signal. This is a product-fit opportunity, not evidence of buying intent.",
+        "whatWeProved": "3 products with prices bound to their own product cards. Example: {\"product\":\"Brass Desk Lamp\",\"displayedPrice\":\"£1,299.00\",\"amount\":1299}",
+        "whatIsUncertain": "Whether the company needs this data now, who owns the decision, and whether they already have a provider.",
+        "nextStep": "Review the proof page and drafts, then decide whether to send."
+      },
+      "proofPageToken": "QH4rmRY_O8e1mjhPcwu8AbA8wBHjDOae",
+      "executions": [
+        {
+          "method": "POST",
+          "endpoint": "/v1/scrapes",
+          "target": "https://pricepulse.test/products"
+        }
+      ]
+    },
+    {
+      "id": "o_f5424b3e3dbb4fa4a520",
+      "company": {
+        "name": null,
+        "domain": "sunrisebakery.test",
+        "website": "https://sunrisebakery.test/",
+        "source": "synthetic demo row 5",
+        "rank": null
+      },
+      "state": "REJECTED",
+      "timeline": [
+        {
+          "state": "DISCOVERED",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "From synthetic demo row 5"
+        },
+        {
+          "state": "RESEARCHING",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Reading the homepage through Olostep"
+        },
+        {
+          "state": "REJECTED",
+          "at": "2026-12-12T15:00:00.000Z",
+          "note": "Nothing on the company's site matches a use case Olostep serves in this tool."
+        }
+      ],
+      "useCase": {
+        "recipe": null,
+        "rationale": "Nothing on the homepage matches a supported use case (AI and knowledge products, recruiting, or e-commerce intelligence).",
+        "evidence": [
+          "Sunrise Bakery | Fresh bread daily",
+          "Sourdough, croissants and cakes baked every morning.",
+          "Baked fresh every morning"
+        ]
+      },
+      "proof": null,
+      "rejection": {
+        "reason": "irrelevant_industry",
+        "explanation": "Nothing on the company's site matches a use case Olostep serves in this tool."
+      },
+      "outreach": null,
+      "score": {
+        "total": 4,
+        "eligible": false,
+        "dimensions": [
+          {
+            "id": "icp_relevance",
+            "max": 3,
+            "score": 0,
+            "why": "Nothing on the homepage matches a supported use case (AI and knowledge products, recruiting, or e-commerce intelligence)."
+          },
+          {
+            "id": "evidence_strength",
+            "max": 3,
+            "score": 2,
+            "why": "3 phrases copied from the company's own site"
+          },
+          {
+            "id": "signal_recency",
+            "max": 2,
+            "score": 0,
+            "why": "No dated signal"
+          },
+          {
+            "id": "explicit_intent",
+            "max": 3,
+            "score": 0,
+            "why": "No buying signal. This is product fit only."
+          },
+          {
+            "id": "proof_quality",
+            "max": 3,
+            "score": 0,
+            "why": "No proof run"
+          },
+          {
+            "id": "company_association",
+            "max": 2,
+            "score": 2,
+            "why": "Company supplied by synthetic demo row 5"
+          }
+        ]
+      },
+      "explanation": {
+        "whyThisCompany": "Sourdough, croissants and cakes baked every morning.",
+        "whyThisProblem": "Nothing on the homepage matches a supported use case (AI and knowledge products, recruiting, or e-commerce intelligence).",
+        "whyNow": "No time-sensitive signal. This is a product-fit opportunity, not evidence of buying intent.",
+        "whatWeProved": "Nothing yet",
+        "whatIsUncertain": "Whether the company needs this data now, who owns the decision, and whether they already have a provider.",
+        "nextStep": "Do not reach out. Nothing on the company's site matches a use case Olostep serves in this tool."
+      },
+      "proofPageToken": null,
+      "executions": []
+    }
+  ]
+}

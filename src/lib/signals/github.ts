@@ -1,6 +1,9 @@
 import { createHash } from 'node:crypto'
 import type { ComplaintTest, Signal, SignalCategory } from '../../types/index.ts'
-import { checkPublicUrl } from '../security/url.ts'
+import { checkPublicUrl, isTestFixtureHost } from '../security/url.ts'
+
+/** GitHub and the competitors' own sites: links to their docs or dashboards are references, not failing pages. */
+export const COMPETITOR_HOSTS = /(^|\.)(github(usercontent)?\.com|firecrawl\.dev|crawl4ai\.com|tavily\.com|exa\.ai|jina\.ai|apify\.com|crawlee\.dev|olostep\.com)$/
 
 /**
  * Mode A: competitor complaint signals from public GitHub issues.
@@ -20,20 +23,45 @@ export interface IssueInput {
 }
 
 const RULES: Array<{ category: SignalCategory; re: RegExp }> = [
-  { category: 'A_explicit_switching_intent', re: /\b(alternative to|alternatives?\b|switch(ing)? (away|from|to)|migrat(e|ing) (away|from|off)|replac(e|ing) (it|firecrawl)|moving (away|off))/i },
+  // Explicit intent only: a bare mention of "alternative" (e.g. "an alternative approach") is not intent to switch.
+  { category: 'A_explicit_switching_intent', re: /\b(alternatives? to (firecrawl|tavily|exa|jina|crawl4ai|apify|this|it)\b|looking for (an |a )?(alternative|replacement)|switch(ed|ing)? (away from|from|off)\b|migrat(e|ed|ing) (away from|from|off)\b|replac(e|ed|ing) (firecrawl|tavily|exa|jina|crawl4ai|apify)\b|moving (away from|off)\b|cancel(led|ling)? (my|our) (subscription|plan))/i },
   { category: 'C_commercial_friction', re: /\b(pric(e|ing)|too expensive|cost(s|ly)?|credits? (ran out|burn|usage|exhausted|consumed)|max(imum)? credits|over-?consum\w*|billing|charged|quota|rate limit(ed)?|429)\b/i },
   { category: 'B_active_technical_pain', re: /\b(empty (result|markdown|content|response|cells?)|missing (content|data|text|table|cells?)|blocked|403|404|not found|captcha|cloudflare|timeout|timed out|hang(s|ing)?|stuck|fails? (to (scrape|crawl|extract)|consistently)|no (extraction )?output|wrong (output|data|column|headers?)|shift(s|ed)? left|dropped|broken|inconsistent|truncat(ed|es)|pdf (extraction|parsing|tables?))\b/i },
 ]
 
 const PAIN_TESTABLE = /\b(scrape|crawl|extract|markdown|html|pdf|table|page|website|url)\b/i
 
-/** Public http(s) URLs mentioned in the issue that we could re-test. GitHub, localhost and private hosts excluded. */
+const FAILURE_LINE = /(scrap|crawl|extract|fetch|request|curl|returned?|returns|fails?|failed|failing|empty|blocked|40[34]|timed? ?out|--urls?|["']url["']|\burl:)/i
+const REFERENCE_LINE = /\b(see|audits?|blog|readme|changelog|learn more|for reference|handled the same)\b/i
+/** Reader proxies wrap the real target: r.jina.ai/https://site/page -> https://site/page. */
+function unwrapProxy(u: string): string {
+  const m = /^https?:\/\/r\.jina\.ai\/(https?:\/\/.+)$/i.exec(u)
+  return m ? m[1]! : u
+}
+
+/**
+ * Public pages the report says failed, in order. A URL counts only on a line that describes a request or a
+ * failure, never on a line that reads like a reference ("see the audits", docs links). Truncated URLs
+ * ("https://site/...") and placeholder or competitor domains are skipped. Live findings, 2026-12-12.
+ */
+export function failureUrls(body: string): string[] {
+  const out: string[] = []
+  for (const line of body.split('\n')) {
+    if (!FAILURE_LINE.test(line) || REFERENCE_LINE.test(line)) continue
+    for (const raw of line.match(/https?:\/\/[^\s)>\]"'`\\]+/g) ?? []) {
+      if (/\.\.\.?$|…$/.test(raw)) continue
+      const u = unwrapProxy(raw.replace(/[.,;:]+$/, ''))
+      const c = checkPublicUrl(u)
+      if (!c.ok || isTestFixtureHost(c.url.hostname) || COMPETITOR_HOSTS.test(c.url.hostname)) continue
+      if (!out.includes(c.url.toString())) out.push(c.url.toString())
+    }
+  }
+  return out
+}
+
+/** Kept for callers that want every candidate; same rules as failureUrls. */
 export function testableUrls(body: string): string[] {
-  const urls = (body.match(/https?:\/\/[^\s)>\]"'`]+/g) ?? []).map((u) => u.replace(/[.,;:]+$/, ''))
-  return [...new Set(urls)].filter((u) => {
-    const c = checkPublicUrl(u)
-    return c.ok && !/(^|\.)github(usercontent)?\.com$|(^|\.)firecrawl\.dev$/.test(c.url.hostname)
-  })
+  return failureUrls(body)
 }
 
 export function classifyIssue(issue: IssueInput, now = new Date()): Signal {

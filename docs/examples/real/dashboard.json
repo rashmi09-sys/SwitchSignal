@@ -1,0 +1,99 @@
+{
+  "_meta": {
+    "source": "real-captures",
+    "what": "Dashboard metrics from the real Mode A and Mode B runs",
+    "captured": "2026-12-12 through the Olostep connected tool (MCP), replayed through this codebase. Not a live REST run."
+  },
+  "data": {
+    "prospects": {
+      "total": 5,
+      "verified": 1,
+      "partial": 2,
+      "rejected": 2,
+      "insufficient": 0,
+      "errors": 0,
+      "readyForReview": 1,
+      "outreachDrafts": 4
+    },
+    "signals": {
+      "listed": 161,
+      "screenedOut": 137,
+      "examined": 24,
+      "qualified": 0,
+      "reviewOnly": 0,
+      "rejected": 24,
+      "byCompetitor": {
+        "firecrawl/firecrawl": {
+          "listed": 37,
+          "examined": 6,
+          "qualified": 0
+        },
+        "firecrawl/firecrawl-mcp-server": {
+          "listed": 25,
+          "examined": 3,
+          "qualified": 0
+        },
+        "unclecode/crawl4ai": {
+          "listed": 23,
+          "examined": 5,
+          "qualified": 0
+        },
+        "apify/crawlee": {
+          "listed": 2,
+          "examined": 0,
+          "qualified": 0
+        },
+        "tavily-ai/tavily-python": {
+          "listed": 13,
+          "examined": 1,
+          "qualified": 0
+        },
+        "tavily-ai/tavily-mcp": {
+          "listed": 25,
+          "examined": 3,
+          "qualified": 0
+        },
+        "exa-labs/exa-py": {
+          "listed": 4,
+          "examined": 1,
+          "qualified": 0
+        },
+        "exa-labs/exa-mcp-server": {
+          "listed": 7,
+          "examined": 2,
+          "qualified": 0
+        },
+        "jina-ai/reader": {
+          "listed": 25,
+          "examined": 3,
+          "qualified": 0
+        }
+      }
+    },
+    "rejectionReasons": [
+      {
+        "reason": "no_measurable_value",
+        "count": 2
+      },
+      {
+        "reason": "irrelevant_industry",
+        "count": 2
+      }
+    ],
+    "credits": {
+      "session": {
+        "actual": 82,
+        "estimatedUnreported": 0,
+        "unknownCalls": 0,
+        "ambiguousCalls": 0,
+        "calls": 70,
+        "cacheHits": 0,
+        "complete": false
+      },
+      "account": {
+        "remaining": 4879,
+        "asOf": "2026-12-12T15:05:00Z"
+      }
+    }
+  }
+}

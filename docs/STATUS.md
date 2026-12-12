@@ -1,4 +1,4 @@
-# Status (updated 2026-12-12, ~14:35 IST)
+# Status (updated 2026-12-12, ~20:40 IST, Phase 2B)
 
 Labels: **Live-captured** (real page fetched through the Olostep connected tool, saved, parsed by our code) · **Offline tested** · **Implemented, unverified** · **Partial** · **Blocked** · **Not started**
 
@@ -13,8 +13,8 @@ Important distinction: every live result below came through the **Olostep MCP co
 | Pricing: test storefront | **Live-captured** | Books to Scrape: 20/20 |
 | Mode A discovery, classification, freshness, resolution, company association, re-test, qualification | **Live-captured** | Firecrawl issue search (21 matches) → 4 issues examined end to end, 2 author profiles, 1 re-test; replayed in tests |
 | Prospect source: YC directory | **Blocked** | Renders 0 companies without JavaScript, with and without a 6 s wait (2 attempts) |
-| Prospect source: yc-oss | **Partial** | meta.json read live: 6,415 companies, "AI" tag 1,919, updated 2026-12-11. Tag file records not captured yet |
-| Backend contracts for frontend | Offline tested | `src/lib/api/contracts.ts`, `docs/API_CONTRACT.md` |
+| Prospect source: yc-oss | **Live-captured** | AI Assistant tag read in full (172 records, fields confirmed); selection rule in code |
+| Backend contracts for frontend | Offline tested, with real example responses | `src/lib/api/contracts.ts`, `docs/API_CONTRACT.md`, `docs/examples/real` and `docs/examples/synthetic` |
 | REST client, credit reservation, budgets | Offline tested | Concurrency regression tests pass; no live REST call |
 | Outreach (constrained generation) | Offline tested | |
 | LLM providers | Implemented, unverified | No model credentials |
@@ -22,7 +22,40 @@ Important distinction: every live result below came through the **Olostep MCP co
 | Supabase | Partial | Schema only |
 | Frontend | Not started | |
 
-## Mode A result (honest)
+## Phase 2B results
+
+All captures through the Olostep connected tool (batch scraping), replayed through this code. The REST client has still made no live call.
+
+### Mode B: five real companies, full workflow
+
+Source: yc-oss `tags/ai-assistant.json` (172 companies, read in full). Rule: Active with a website, newest launch first, first 5 (`selectNewestActive`, reproducible from the committed capture).
+
+| Company | Outcome | Why |
+|---|---|---|
+| Rezora IO | **READY_FOR_REVIEW** | Knowledge proof VERIFIED: 4 records from docs.rezora.io (found by the site map; the homepage never linked it). 4 outreach drafts pass every grounding check |
+| Sisyphus Labs | PARTIAL | Only a homepage (other pages are translations). 1 record; no outreach |
+| Luminary | PARTIAL | Only a homepage and a waitlist. 1 record; no outreach |
+| Opsis | REJECTED | Autocomplete app: no supported use case on its site |
+| Vexo | REJECTED | AI wristband: no supported use case on its site |
+
+Live findings fixed in code: agent companies described as "AI voice agent" / "builds agents" were missed; translated and waitlist pages were picked as samples; docs subdomains weren't preferred; Mintlify underlined headings and skip-links broke titles and excerpts.
+
+### Mode A: 7 competitor repositories
+
+12 searches over Firecrawl, Firecrawl MCP, Crawl4AI, Crawlee (Apify), Tavily (Python and MCP), Exa (Python and MCP) and Jina Reader.
+
+| Step | Count |
+|---|---|
+| Unique open issues listed | 161 |
+| Screened out by rule (stale, spam/listing, self-hosted, feature or internal, not a data problem) | 137 |
+| Examined in full | 24 (18 chosen by rule, 6 by manual triage, labelled) |
+| Qualified | **0** |
+
+Main reasons, from the records: fixes already in progress, no public page that failed, self-hosted deployments, and authors whose public profiles name no company. **Three verified opportunities were not supported by the evidence, so none are claimed.** The qualification rules were not loosened.
+
+Live findings fixed in code: bare mentions of "alternative" were classed as switching intent; promotional links, competitors' own docs and placeholder domains were treated as failing pages; failing pages wrapped in r.jina.ai were missed; company-owned GitHub accounts (login matches its website) weren't recognised.
+
+## Mode A result, Phase 2A (honest)
 
 Search: open Firecrawl issues matching "scrape empty", 21 results. Four examined in full, plus #6199 read manually.
 
@@ -37,6 +70,11 @@ Search: open Firecrawl issues matching "scrape empty", 21 results. Four examined
 **5 genuine public signals, 0 qualified leads.** None was fabricated or upgraded. Main reasons: most Firecrawl issues come from self-hosted users or SDK code, fixes are often already linked, and authors rarely name a company on their profile.
 
 ## Credits
+
+### Phase 2B
+Dashboard: 4,961 → 4,879 = **82 credits** (budget 100). 70 are itemized in `docs/examples/credits-ledger.json`. 11 pages were paid twice: a batch looked stuck and unbilled, was partly resubmitted, then completed and billed. Lesson recorded: Olostep bills batches on completion. 12 credits are not explained by completed requests (a round-2 batch was still pending; render waits may cost more). Not confirmed.
+
+### Phase 2A
 
 | Round | Requests | Estimated | Actual |
 |---|---|---|---|

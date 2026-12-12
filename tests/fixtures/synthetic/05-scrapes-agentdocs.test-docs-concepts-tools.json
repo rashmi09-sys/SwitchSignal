@@ -1,0 +1,17 @@
+{
+  "label": "synthetic",
+  "endpoint": "scrapes",
+  "url": "https://agentdocs.test/docs/concepts/tools",
+  "response": {
+    "id": "scrape_synthetic",
+    "url_to_scrape": "https://agentdocs.test/docs/concepts/tools",
+    "result": {
+      "html_content": null,
+      "markdown_content": "[Home](/)\n[Docs](/docs)\n[Pricing](/pricing)\n\n# Tools and actions\n\nTools let an agent call external systems. Each tool declares a name, a description and a JSON schema for the arguments it accepts.\n\n- [Next](/docs/next)\n\n\nCopyright AgentDocs. All rights reserved. Built for teams who care about grounded answers everywhere.\n",
+      "page_metadata": {
+        "status_code": 200
+      }
+    },
+    "credits_consumed": 1
+  }
+}

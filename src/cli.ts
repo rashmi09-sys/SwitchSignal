@@ -1,0 +1,170 @@
+#!/usr/bin/env node
+import { randomUUID } from 'node:crypto'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { CreditLedger, budgetFromEnv, summarize } from './lib/credits/ledger.ts'
+import { OlostepClient, type Fetcher } from './lib/olostep/client.ts'
+import { loadFixtures, replayFetcher } from './lib/olostep/replay.ts'
+import { FileCache } from './lib/storage/cache.ts'
+import { FileStore } from './lib/storage/store.ts'
+import { llmFromEnv } from './lib/llm/provider.ts'
+import { selectionConfigFromEnv } from './lib/research/company.ts'
+import { estimateProspectCredits, makeProspect, runProspect } from './lib/pipeline/prospect.ts'
+import { importCsv, queueMetrics, rankedQueue, runQueue } from './lib/jobs/queue.ts'
+import { approve, exportData, revoke } from './lib/proof/page.ts'
+import type { Opportunity } from './types/index.ts'
+
+const HELP = `SwitchSignal CLI. Prove it before you pitch it.
+
+  credits                             Show remaining Olostep credits (live, free)
+  estimate                            Worst-case credits per prospect, before running
+  prospect <url> [--replay <dir>] [--allow-fixture]
+                                      Research one prospect, run a proof, verify, draft outreach
+  queue import <file.csv> --source <label>
+  queue run [--limit N] [--replay <dir>]
+  queue report [--json]               Ranked queue and metrics from stored records only
+  proof approve <token> --by <name>   Mark a proof page shareable (nothing is sent)
+  proof revoke <token>
+  proof export <token> --format json|csv [--out file]
+
+Spending: live calls need OLOSTEP_API_KEY. Limits come from SWITCHSIGNAL_MAX_CREDITS_PER_RUN
+and SWITCHSIGNAL_MAX_CREDITS_PER_PROSPECT. --replay serves saved responses and spends nothing.`
+
+function flag(args: string[], name: string): string | undefined {
+  const i = args.indexOf(name)
+  return i >= 0 ? args[i + 1] : undefined
+}
+
+function setup(args: string[]) {
+  const replay = flag(args, '--replay')
+  // Replay runs never share storage with live runs, so synthetic numbers cannot leak into real metrics.
+  const dataDir = (process.env.SWITCHSIGNAL_DATA_DIR || 'data') + (replay ? '-replay' : '')
+  const store = new FileStore(dataDir)
+  const ledger = new CreditLedger(budgetFromEnv(), (e) => store.appendCreditEvent(e))
+  const fetcher: Fetcher | undefined = replay ? replayFetcher(loadFixtures(replay)) : undefined
+  const client = new OlostepClient({
+    apiKey: replay ? 'replay' : process.env.OLOSTEP_API_KEY,
+    baseUrl: process.env.OLOSTEP_BASE_URL || undefined,
+    ledger,
+    runId: 'run_' + randomUUID().slice(0, 8),
+    cache: replay ? null : new FileCache(join(dataDir, '..', '.cache', 'olostep'), Number(process.env.SWITCHSIGNAL_CACHE_TTL_SECONDS ?? 86400)),
+    fetcher,
+  })
+  if (replay) console.error(`[replay] Serving saved responses from ${replay}. No credits are spent and results are not live evidence.`)
+  return { store, client, ledger, deps: { client, store, llm: llmFromEnv(), selection: selectionConfigFromEnv(), allowTestFixtures: args.includes('--allow-fixture') } }
+}
+
+function printOpportunity(o: Opportunity) {
+  console.log(`\n${o.prospect.domain}  ->  ${o.state}`)
+  for (const h of o.history) console.log(`  ${h.at.slice(11, 19)}  ${h.state.padEnd(22)} ${h.note}`)
+  if (o.proof) {
+    console.log(`\n  Proof: ${o.proof.recipe} ${o.proof.status}. ${o.proof.summary}`)
+    for (const c of o.proof.checks) console.log(`   ${c.passed ? 'PASS' : 'FAIL'}  ${c.id}: ${c.detail}`)
+    for (const d of o.proof.droppedRows.slice(0, 5)) console.log(`   dropped row ${d.row}: ${d.check}, ${d.detail}`)
+    for (const r of o.proof.rows.slice(0, 3)) console.log('   row', JSON.stringify(r).slice(0, 220))
+  }
+  if (o.rejection) console.log(`\n  Not pursued: ${o.rejection.explanation}`)
+  if (o.outreach?.eligible) {
+    const e = o.outreach.drafts[0]!
+    console.log(`\n  Draft (${e.method}, needs human approval):\n  Subject: ${e.subject}\n  ${e.body.replace(/\n/g, '\n  ')}`)
+    for (const c of e.validation) console.log(`   ${c.passed ? 'PASS' : 'FAIL'}  ${c.id}: ${c.detail}`)
+  }
+  if (o.proofPageToken) console.log(`\n  Proof page (draft, not public): /proof/${o.proofPageToken}`)
+  if (o.score) console.log(`  Score ${o.score.total} (eligible: ${o.score.eligible})`)
+}
+
+function printCredits(events: ReturnType<CreditLedger['summary']>, replay = false) {
+  console.log(`\n  Credits${replay ? ' (REPLAY: numbers come from saved fixtures, nothing was spent)' : ''}: ${events.actual} reported by ${replay ? 'the replayed responses' : 'Olostep'}, ${events.estimatedUnreported} estimated (not reported), ${events.unknownCalls} calls with unknown cost, ${events.cacheHits} cache hits. Complete: ${events.complete}`)
+}
+
+async function main(argv: string[]) {
+  const [cmd, sub, ...rest] = argv
+  if (!cmd || cmd === 'help' || cmd === '--help') return console.log(HELP)
+
+  if (cmd === 'estimate') {
+    for (const [k, v] of Object.entries(estimateProspectCredits())) console.log(`${k.padEnd(10)} ${v.credits}  ${v.basis}`)
+    return console.log('Worst case per prospect: research + the largest recipe = 7 credits (estimate, not measured).')
+  }
+
+  if (cmd === 'credits') {
+    const { client } = setup([])
+    const info = await client.creditsInfo()
+    return console.log(JSON.stringify({ credits: info.credits, allow_usage: info.allow_usage, breakdown: info.breakdown }, null, 2))
+  }
+
+  if (cmd === 'prospect') {
+    const args = [sub ?? '', ...rest]
+    const { deps, ledger } = setup(args)
+    const p = makeProspect(args[0]!, 'cli')
+    if ('error' in p) throw new Error(p.error)
+    const o = await runProspect(p, deps)
+    printOpportunity(o)
+    printCredits(ledger.summary(), !!flag(args, '--replay'))
+    return
+  }
+
+  if (cmd === 'queue' && sub === 'import') {
+    const file = rest[0]
+    const source = flag(rest, '--source')
+    if (!file || !source) throw new Error('Usage: queue import <file.csv> --source <label>')
+    const { store } = setup(rest)
+    const r = importCsv(store, readFileSync(file, 'utf8'), `${source} (${file})`)
+    return console.log(JSON.stringify(r, null, 2))
+  }
+
+  if (cmd === 'queue' && sub === 'run') {
+    const { deps, ledger } = setup(rest)
+    const limit = Number(flag(rest, '--limit') ?? 5)
+    const r = await runQueue(deps, limit, (e, i) => console.log(`${i}. ${e.prospect.domain}: ${e.status}. ${e.note ?? ''}`))
+    if (r.stoppedReason) console.log(`Stopped: ${r.stoppedReason}`)
+    printCredits(ledger.summary(), !!flag(rest, '--replay'))
+    return
+  }
+
+  if (cmd === 'queue' && sub === 'report') {
+    const { store } = setup(rest)
+    const m = queueMetrics(store)
+    const ranked = rankedQueue(store)
+    if (rest.includes('--json')) return console.log(JSON.stringify({ metrics: m, ranked: ranked.map((o) => ({ domain: o.prospect.domain, state: o.state, score: o.score, explanation: o.explanation, proofPageToken: o.proofPageToken })) }, null, 2))
+    console.log(JSON.stringify(m, null, 2))
+    ranked.forEach((o, i) => console.log(`${String(i + 1).padStart(2)}. ${o.score?.eligible ? 'READY ' : '      '}${o.prospect.domain.padEnd(30)} ${o.state.padEnd(22)} score ${o.score?.total ?? '-'}  ${o.rejection?.explanation ?? o.proof?.summary ?? ''}`))
+    return
+  }
+
+  if (cmd === 'proof') {
+    const token = rest[0]
+    if (!token) throw new Error('Missing token')
+    const { store } = setup(rest)
+    const page = store.getProofPage(token)
+    if (!page) throw new Error('No proof page with that token')
+    if (sub === 'approve') {
+      const by = flag(rest, '--by')
+      if (!by) throw new Error('Approval requires --by <name>')
+      store.saveProofPage(approve(page, by))
+      return console.log(`Approved by ${by}. The page may now be served. Nothing has been sent to anyone.`)
+    }
+    if (sub === 'revoke') {
+      store.saveProofPage(revoke(page))
+      return console.log('Revoked. The page will no longer be served.')
+    }
+    if (sub === 'export') {
+      const o = store.getOpportunity(page.opportunityId)
+      if (!o) throw new Error('Opportunity not found')
+      const format = flag(rest, '--format') === 'csv' ? 'csv' : 'json'
+      const out = exportData(o, format)
+      const file = flag(rest, '--out')
+      if (file) writeFileSync(file, out)
+      else process.stdout.write(out)
+      return
+    }
+  }
+  console.log(HELP)
+  process.exitCode = 1
+}
+
+main(process.argv.slice(2)).catch((e) => {
+  console.error(`Error: ${e instanceof Error ? e.message : String(e)}`)
+  process.exitCode = 1
+})
+
+export { summarize }

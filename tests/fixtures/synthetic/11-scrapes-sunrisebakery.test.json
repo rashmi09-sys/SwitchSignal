@@ -1,0 +1,17 @@
+{
+  "label": "synthetic",
+  "endpoint": "scrapes",
+  "url": "https://sunrisebakery.test/",
+  "response": {
+    "id": "scrape_synthetic",
+    "url_to_scrape": "https://sunrisebakery.test/",
+    "result": {
+      "html_content": "<html><head><title>Sunrise Bakery | Fresh bread daily</title><meta name=\"description\" content=\"Sourdough, croissants and cakes baked every morning.\"></head><body><nav></nav><h1>Baked fresh every morning</h1></body></html>",
+      "markdown_content": null,
+      "page_metadata": {
+        "status_code": 200
+      }
+    },
+    "credits_consumed": 1
+  }
+}

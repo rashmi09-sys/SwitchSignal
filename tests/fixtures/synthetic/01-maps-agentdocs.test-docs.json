@@ -1,0 +1,20 @@
+{
+  "label": "synthetic",
+  "endpoint": "maps",
+  "url": "https://agentdocs.test/docs",
+  "response": {
+    "id": "map_synthetic",
+    "urls_count": 8,
+    "urls": [
+      "https://agentdocs.test/docs",
+      "https://agentdocs.test/pricing",
+      "https://agentdocs.test/login",
+      "https://agentdocs.test/docs/getting-started/install",
+      "https://agentdocs.test/docs/getting-started/first-agent",
+      "https://agentdocs.test/docs/concepts/retrieval",
+      "https://agentdocs.test/docs/concepts/tools",
+      "https://agentdocs.test/docs/guides/evaluation"
+    ],
+    "credits_consumed": 1
+  }
+}

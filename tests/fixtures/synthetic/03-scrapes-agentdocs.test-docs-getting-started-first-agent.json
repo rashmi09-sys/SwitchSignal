@@ -1,0 +1,17 @@
+{
+  "label": "synthetic",
+  "endpoint": "scrapes",
+  "url": "https://agentdocs.test/docs/getting-started/first-agent",
+  "response": {
+    "id": "scrape_synthetic",
+    "url_to_scrape": "https://agentdocs.test/docs/getting-started/first-agent",
+    "result": {
+      "html_content": null,
+      "markdown_content": "[Home](/)\n[Docs](/docs)\n[Pricing](/pricing)\n\n# Build your first agent\n\nAn agent combines a model, a set of tools and a memory store. This guide walks through creating one that answers questions from your docs.\n\n- [Next](/docs/next)\n\n\nCopyright AgentDocs. All rights reserved. Built for teams who care about grounded answers everywhere.\n",
+      "page_metadata": {
+        "status_code": 200
+      }
+    },
+    "credits_consumed": 1
+  }
+}

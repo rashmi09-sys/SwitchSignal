@@ -1,0 +1,17 @@
+{
+  "label": "synthetic",
+  "endpoint": "scrapes",
+  "url": "https://hirewire.test/",
+  "response": {
+    "id": "scrape_synthetic",
+    "url_to_scrape": "https://hirewire.test/",
+    "result": {
+      "html_content": "<html><head><title>HireWire | Recruiting software for fast-growing teams</title><meta name=\"description\" content=\"HireWire helps recruiters source candidates and manage hiring.\"></head><body><nav><a href=\"https://job-boards.greenhouse.io/hirewiretest\">https://job-boards.greenhouse.io/hirewiretest</a></nav><h1>Hiring, without the spreadsheets</h1></body></html>",
+      "markdown_content": null,
+      "page_metadata": {
+        "status_code": 200
+      }
+    },
+    "credits_consumed": 1
+  }
+}

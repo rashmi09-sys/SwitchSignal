@@ -1,0 +1,112 @@
+# SwitchSignal
+
+**Prove it before you pitch it.**
+
+SwitchSignal is an outbound agent that does a small piece of real work for a prospect with [Olostep](https://www.olostep.com) *before* anyone writes to them. It reads the company's site, picks a sample job that fits what they do, runs it, checks every row against its source page, and only then drafts outreach that points to the finished sample. If the sample doesn't hold up, it says so and drafts nothing. **No proof, no pitch.**
+
+Built for the Olostep *Agents at Work* hackathon, combining problem #8 (Lead Finder) and #3 (Personalized Outreach Agent). The first customer is Olostep itself.
+
+## How Olostep is used
+
+| Step | Olostep endpoint | What it does here |
+|---|---|---|
+| Read the prospect's homepage | `POST /v1/scrapes` (html + markdown) | Title, description, headings and links decide the use case |
+| Find documentation pages | `POST /v1/maps` | Lists the docs site so the knowledge recipe can pick real articles |
+| Collect the sample | `POST /v1/scrapes` | Docs pages (markdown), job boards and catalogs (html) |
+| Large queues (client ready, orchestration in Phase 2) | `POST /v1/batches`, `GET /v1/batches/{id}`, `GET /v1/batches/{id}/items`, `GET /v1/retrieve` | Polling with a deadline, cursor pagination, per-item retrieval |
+| Credit check | `GET /user/credits/info` | `npm run cli -- credits` |
+
+Every call goes through one client (`src/lib/olostep/client.ts`) that logs the endpoint, status, duration, retries, cache use and **the `credits_consumed` Olostep reports**. If Olostep doesn't report a cost, it's recorded as unknown and never counted as zero.
+
+Extraction and verification are plain code, not an LLM. Olostep fetches the pages, and deterministic parsers turn them into rows that can be checked against the page they came from.
+
+## The three proof recipes
+
+| Recipe | For | Sample produced | What verification checks |
+|---|---|---|---|
+| **Knowledge** | AI agents, assistants, AI search, docs products | Source-linked records from their public docs | Excerpts copied word for word, no boilerplate repeated across pages, no duplicates |
+| **Jobs** | Recruiting platforms, job boards | Open roles from Greenhouse or Lever boards | Title and location sit inside the listing their link points to; remote status and salary only when stated |
+| **Pricing** | E-commerce and price intelligence | A dated price snapshot | Each price is found again in exactly one product card; ranges and conflicting prices rejected |
+
+At least 3 verified rows → `VERIFIED`. 1–2 → `PARTIAL` (no outreach). A reachable page with nothing usable → `INSUFFICIENT_EVIDENCE`. Rows that fail are dropped and listed with the reason.
+
+## Run it
+
+Needs Node 22.18 or later (TypeScript runs natively, no build step).
+
+```sh
+npm install
+npm test                 # 70 tests: 49 new + the starter's 21
+npm run typecheck
+
+# Offline demo on synthetic .test sites. Spends nothing.
+npm run cli -- prospect https://agentdocs.test/ --replay tests/fixtures/synthetic
+
+# Live, with your key in .env (see .env.example)
+node --env-file=.env src/cli.ts credits
+node --env-file=.env src/cli.ts estimate
+node --env-file=.env src/cli.ts prospect https://some-company.com
+
+# Monday-morning queue
+node --env-file=.env src/cli.ts queue import prospects.csv --source "YC AI directory 2026-12-12"
+node --env-file=.env src/cli.ts queue run --limit 5
+node --env-file=.env src/cli.ts queue report
+
+# Proof pages are drafts until a named person approves them
+node src/cli.ts proof approve <token> --by "Your Name"
+node src/cli.ts proof export <token> --format csv --out sample.csv
+```
+
+`queue run` saves after every company, so it resumes where it stopped. When credits run out it stops cleanly and leaves the rest pending.
+
+## Spending guards
+
+- Every call has a cost estimate before it runs (`src/lib/credits/ledger.ts`). Calls with no estimate are refused.
+- Per-run and per-prospect limits: `SWITCHSIGNAL_MAX_CREDITS_PER_RUN` (default 60) and `SWITCHSIGNAL_MAX_CREDITS_PER_PROSPECT` (default 25).
+- An HTTP 402 halts all further spending.
+- A chargeable POST that times out or returns 5xx is **never retried**, because it may already have run. GETs, 429s and Olostep's documented `scrape_poll_timeout` are retried with backoff, at most twice.
+- Identical requests are served from a local cache (`.cache/`, 24 hours by default).
+- Replay runs store data in a separate `data-replay/` folder, so synthetic numbers never mix with real ones.
+
+Worst case per prospect is about 7 credits: 1 homepage scrape, plus 1 map and 5 page scrapes for the knowledge recipe. That's an estimate until live runs report actual costs.
+
+## Safety
+
+- API keys stay server-side; the reproducible code on proof pages uses `$OLOSTEP_API_KEY`.
+- Only public http(s) domains are accepted: no IPs, localhost, internal hosts, credentials in URLs, or unusual ports.
+- Scraped text is treated as untrusted. LLM prompts wrap it in delimiters it cannot close, and every model output is schema-validated.
+- Outreach drafts are checked for numbers, links and claims that aren't in the proof, and for hype phrases. Nothing is ever sent automatically.
+- Proof pages have 192-bit random tokens, start as drafts, need a named approver to be served, and can be revoked. Emails and phone numbers are redacted from exports.
+- CSV exports neutralize spreadsheet formulas.
+- Parser test storefronts (Books to Scrape, Web Scraper) can be run with `--allow-fixture` but are always rejected as prospects.
+
+## Project layout
+
+```
+src/
+  cli.ts                  CLI entry point
+  types/index.ts          Shared contracts for the engine and the future frontend
+  schemas/olostep.ts      Zod schemas for Olostep responses
+  lib/olostep/            Client, error classes, offline replay transport
+  lib/credits/            Estimates, budgets, ledger
+  lib/recipes/            knowledge, jobs, pricing (collect -> extract -> verify)
+  lib/verification/       Price parsing
+  lib/research/           Homepage research and recipe selection
+  lib/qualification/      States, rejection reasons, the outreach gate
+  lib/scoring/            Explainable ranking
+  lib/outreach/           Grounded drafts and the fabrication checker
+  lib/proof/              Proof page contract, approval, revocation, exports
+  lib/signals/            Mode A: GitHub issue signals (classification only so far)
+  lib/jobs/               CSV import, resumable queue, metrics
+  lib/storage/            File store and cache (Supabase schema in supabase/migrations)
+  lib/llm/                Optional provider-independent LLM
+tests/unit/               Behaviour tests
+tests/fixtures/captured/  Real Olostep captures
+tests/fixtures/synthetic/ Invented sites on .test domains, labelled synthetic
+legacy/                   The original starter and its 21 tests, unchanged
+docs/                     Status, API contract, original starter README
+```
+
+## Status
+
+See [docs/STATUS.md](docs/STATUS.md) for what is live-verified, what is offline-tested and what is still to build. In short: **the engine is offline-tested end to end, but no full live run has happened yet.**

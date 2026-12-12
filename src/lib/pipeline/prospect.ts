@@ -1,0 +1,164 @@
+import { createHash, randomUUID } from 'node:crypto'
+import type { Opportunity, ProofRecord, Prospect, RecipeRow } from '../../types/index.ts'
+import type { OlostepClient } from '../olostep/client.ts'
+import { OlostepError } from '../olostep/errors.ts'
+import { scrapeCapture } from '../recipes/capture.ts'
+import { RECIPES } from '../recipes/index.ts'
+import { researchFromCapture, selectRecipeWithLlm, type SelectionConfig } from '../research/company.ts'
+import { checkPublicUrl, domainKey, isTestFixtureHost } from '../security/url.ts'
+import { reject, stateAfterProof, transition } from '../qualification/qualify.ts'
+import { generateOutreach } from '../outreach/generate.ts'
+import { buildProofPage } from '../proof/page.ts'
+import { explain, score } from '../scoring/rank.ts'
+import type { LLM } from '../llm/provider.ts'
+import type { Store } from '../storage/store.ts'
+
+export interface PipelineDeps {
+  client: OlostepClient
+  store: Store
+  llm: LLM | null
+  selection: SelectionConfig
+  now?: () => Date
+  /** Lets developers run recipes on parser test sites. Such runs are always rejected as prospects. */
+  allowTestFixtures?: boolean
+}
+
+export function prospectId(domain: string): string {
+  return 'p_' + createHash('sha256').update(domain).digest('hex').slice(0, 16)
+}
+
+export function makeProspect(website: string, source: string, rank: number | null = null, name: string | null = null, now = new Date()): Prospect | { error: string } {
+  const c = checkPublicUrl(website)
+  if (!c.ok) return { error: c.reason }
+  const domain = domainKey(c.url.toString())!
+  return { id: prospectId(domain), domain, website: c.url.origin + '/', name, discoverySource: source, discoveredAt: now.toISOString(), listingRank: rank }
+}
+
+function newOpportunity(p: Prospect, now: Date): Opportunity {
+  return {
+    id: 'o_' + randomUUID().replace(/-/g, '').slice(0, 20),
+    prospect: p,
+    state: 'DISCOVERED',
+    history: [{ state: 'DISCOVERED', at: now.toISOString(), note: `From ${p.discoverySource}` }],
+    research: null,
+    selection: null,
+    proof: null,
+    signals: [],
+    rejection: null,
+    outreach: null,
+    score: null,
+    explanation: null,
+    proofPageToken: null,
+  }
+}
+
+function fatalRejection(e: unknown) {
+  if (e instanceof OlostepError && ['credits_exhausted', 'halted', 'budget_refused'].includes(e.errorClass)) return reject('credit_limit_reached', e.message)
+  return null
+}
+
+/**
+ * Prospect URL -> research -> recipe -> proof -> verification -> qualification -> outreach -> proof page.
+ * Every step is recorded in the opportunity history. Nothing is sent or published.
+ */
+export async function runProspect(prospect: Prospect, deps: PipelineDeps): Promise<Opportunity> {
+  const now = deps.now ?? (() => new Date())
+  const o = newOpportunity(prospect, now())
+  const pid = prospect.id
+  const finish = () => {
+    o.score = score(o, now())
+    o.explanation = explain(o)
+    deps.store.saveOpportunity(o)
+    return o
+  }
+
+  const fixture = isTestFixtureHost(prospect.domain)
+  if (fixture && !deps.allowTestFixtures) {
+    o.rejection = reject('test_fixture_not_a_prospect')
+    transition(o, 'REJECTED', o.rejection.explanation, now())
+    return finish()
+  }
+
+  try {
+    transition(o, 'RESEARCHING', 'Reading the homepage through Olostep', now())
+    const requests: ProofRecord['requests'] = []
+    const home = await scrapeCapture(deps.client, prospect.website, ['html', 'markdown'], pid, now, requests)
+    o.research = researchFromCapture(pid, home)
+    if (!o.research.evidence.length) {
+      o.rejection = reject('insufficient_public_evidence', 'The homepage had no title, description or headings to read.')
+      transition(o, 'INSUFFICIENT_EVIDENCE', o.rejection.explanation, now())
+      return finish()
+    }
+
+    o.selection = await selectRecipeWithLlm(deps.llm, o.research, deps.selection)
+    if (!o.selection.recipe) {
+      const none = Object.values(o.selection.scores).every((s) => s === 0)
+      o.rejection = none ? reject('irrelevant_industry') : reject('unsupported_business_requirement', o.selection.rationale)
+      transition(o, 'REJECTED', o.rejection.explanation, now())
+      return finish()
+    }
+    transition(o, 'RECIPE_SELECTED', o.selection.rationale, now())
+
+    const recipe = RECIPES[o.selection.recipe]
+    transition(o, 'PROOF_RUNNING', `Running ${recipe.label} on ${o.selection.targets.join(', ')}`, now())
+    const startedAt = now().toISOString()
+    const startIdx = deps.client.ledger.events.length
+    const collected = await recipe.collect({ client: deps.client, prospectId: pid, targets: o.selection.targets, now })
+    const candidates = recipe.extract(collected.captures)
+    const v = recipe.verify(candidates, collected.captures)
+    const proofEvents = deps.client.ledger.events.slice(startIdx)
+    o.proof = {
+      id: 'pr_' + randomUUID().replace(/-/g, '').slice(0, 16),
+      prospectId: pid,
+      recipe: recipe.id,
+      status: v.status,
+      rows: v.rows as RecipeRow[],
+      droppedRows: v.dropped,
+      checks: v.checks,
+      sources: collected.captures.map(({ url, capturedAt, via, requestId, statusCode }) => ({ url, capturedAt, via, requestId, statusCode })),
+      requests: collected.requests,
+      startedAt,
+      finishedAt: now().toISOString(),
+      credits: deps.client.ledger.summary((e) => proofEvents.includes(e)),
+      summary: v.summary + (collected.notes.length ? ` Notes: ${collected.notes.join(' ')}` : ''),
+    }
+
+    const next = stateAfterProof(o.proof, candidates.length)
+    o.rejection = next.rejection
+    transition(o, next.state, o.proof.summary, now())
+
+    if (fixture) {
+      // Parser demonstration only. Never an opportunity, never outreach.
+      o.rejection = reject('test_fixture_not_a_prospect')
+      if (o.state !== 'REJECTED') transition(o, 'REJECTED', o.rejection.explanation, now())
+      return finish()
+    }
+
+    if (o.state === 'VERIFIED') {
+      o.outreach = await generateOutreach(o, deps.llm)
+      const page = buildProofPage(o, now())
+      deps.store.saveProofPage(page)
+      o.proofPageToken = page.token
+      transition(o, 'READY_FOR_REVIEW', 'Proof page drafted and outreach written. Waiting for human review. Nothing has been sent.', now())
+    } else {
+      o.outreach = await generateOutreach(o, null)
+    }
+    return finish()
+  } catch (e) {
+    const credit = fatalRejection(e)
+    o.rejection = credit ?? { reason: 'extraction_failure', explanation: e instanceof Error ? e.message : String(e) }
+    o.history.push({ state: 'ERROR', at: now().toISOString(), note: o.rejection.explanation })
+    o.state = 'ERROR'
+    return finish()
+  }
+}
+
+/** Worst-case credit estimate before running, from the documented per-call estimates. */
+export function estimateProspectCredits(): Record<string, { credits: number; basis: string }> {
+  return {
+    research: { credits: 1, basis: '1 homepage scrape' },
+    knowledge: { credits: 6, basis: '1 map (cost undocumented, assumed 1) + up to 5 page scrapes' },
+    jobs: { credits: 2, basis: 'Up to 2 job board scrapes' },
+    pricing: { credits: 2, basis: 'Up to 2 catalog page scrapes' },
+  }
+}

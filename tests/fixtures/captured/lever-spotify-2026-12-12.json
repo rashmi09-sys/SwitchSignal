@@ -1,0 +1,17 @@
+{
+  "label": "captured",
+  "endpoint": "scrapes",
+  "url": "https://jobs.lever.co/spotify",
+  "provenance": "Captured live 2026-12-12 ~12:45 IST through the Olostep MCP scrape_website tool (markdown format, max_characters 4000) on the team's own account. Shape is the MCP tool's, mapped into the REST scrape response shape below. Credits consumed were not reported by the tool.",
+  "response": {
+    "id": null,
+    "url_to_scrape": "https://jobs.lever.co/spotify",
+    "result": {
+      "html_content": null,
+      "markdown_content": "Spotify\n\nCookie Policy\n\n[![Spotify logo](https://lever-client-logos.s3.us-west-2.amazonaws.com/0f50cbb4-b98b-444e-bf90-e2e61463d146-1738001993645.png)](http://spotifyjobs.com)\n\nNo job postings currently open. Check back later!\n\n[Spotify Home Page](http://spotifyjobs.com)\n\nWe may use artificial intelligence (AI) tools to support parts of the hiring process, such as reviewing applications, analyzing resumes, or assessing responses. These tools assist our recruitment team but do not replace human judgment. Final hiring decisions are ultimately made by humans. If you would like more information about how your data is processed, please contact us. Find our AI notice here: https://lifeatspotify.com/ai-notice\n\n[Jobs powered by ![Lever logo](/img/lever-logo-refresh.svg)](https://www.lever.co/job-seeker-support/)",
+      "links_on_page": [],
+      "page_metadata": { "status_code": 200 }
+    },
+    "credits_consumed": null
+  }
+}

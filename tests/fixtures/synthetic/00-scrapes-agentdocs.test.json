@@ -1,0 +1,17 @@
+{
+  "label": "synthetic",
+  "endpoint": "scrapes",
+  "url": "https://agentdocs.test/",
+  "response": {
+    "id": "scrape_synthetic",
+    "url_to_scrape": "https://agentdocs.test/",
+    "result": {
+      "html_content": "<html><head><title>AgentDocs | Knowledge infrastructure for AI agents</title><meta name=\"description\" content=\"AgentDocs gives AI agents grounded answers from your documentation with RAG.\"></head><body><nav><a href=\"https://agentdocs.test/docs\">https://agentdocs.test/docs</a> <a href=\"https://agentdocs.test/pricing\">https://agentdocs.test/pricing</a></nav><h1>Grounded answers for AI agents</h1></body></html>",
+      "markdown_content": null,
+      "page_metadata": {
+        "status_code": 200
+      }
+    },
+    "credits_consumed": 1
+  }
+}

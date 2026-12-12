@@ -12,7 +12,11 @@
     "test:legacy": "node --test legacy/test.mjs",
     "typecheck": "tsc --noEmit",
     "cli": "node src/cli.ts",
-    "check": "npm run typecheck && npm test"
+    "check": "npm run typecheck && npm test",
+    "web:snapshot": "node scripts/build-web-snapshot.ts",
+    "web:dev": "npm run dev -w switchsignal-web",
+    "web:build": "npm run web:snapshot && npm run build -w switchsignal-web",
+    "web:check": "npm run typecheck -w switchsignal-web && npm run lint -w switchsignal-web"
   },
   "dependencies": {
     "cheerio": "^1.2.0",
@@ -22,5 +26,8 @@
   "devDependencies": {
     "@types/node": "^22.20.8",
     "typescript": "^5.9.3"
-  }
+  },
+  "workspaces": [
+    "web"
+  ]
 }

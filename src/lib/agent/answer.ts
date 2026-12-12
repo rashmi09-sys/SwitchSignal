@@ -102,6 +102,8 @@ export function answer(question: string, rows: KnowledgeRow[]): AgentAnswer {
     reason,
   })
   if (!best || terms.length === 0) return decline('No key terms in the question')
+  // One key term is too little to tell meanings apart ("pool" of listings vs a swimming pool): ask, don't guess.
+  if (terms.length < 2) return decline(`Too few key terms to answer reliably (only "${terms[0]![0]}"); a fuller question is needed`)
   if (best.coverage < MIN_COVERAGE || best.hits.length < Math.min(2, terms.length)) {
     const missing = terms.filter((g) => !best!.hits.includes(g)).map((g) => g[0])
     return decline(`No verified section covers the question (best match ${Math.round(best.coverage * 100)}%; not found on the site: ${missing.join(', ')})`)

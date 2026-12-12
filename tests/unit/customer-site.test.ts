@@ -106,6 +106,11 @@ test('agent demo: five caller questions answered by verbatim quotes with sources
   assert.match(elsewhere.answer, /fronts the cost of home improvements before you sell/)
   // ...and with no section that mentions it, the question is declined rather than answered from something unrelated.
   assert.equal(answer(q, rows.filter((r) => !/Concierge/.test(r.title + r.content))).answered, false)
+  // Found while building the web demo: a one-keyword question matched another meaning ("our pool of Private Exclusives").
+  const pool = answer('Do you have a pool?', rows)
+  assert.equal(pool.answered, false)
+  assert.match(pool.reason, /Too few key terms/)
+  assert.equal(answer('Do you do home staging?', rows).citations[0]!.section, 'Home Staging Services Designed To Sell')
 })
 
 test('Rezora end to end: technical proof, business relevance and buying intent stay separate; illustrative label everywhere', async () => {

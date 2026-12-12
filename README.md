@@ -52,6 +52,16 @@ With a public brokerage site as an **illustrative** example (no relationship imp
 
 At least 3 verified rows → `VERIFIED`. 1–2 → `PARTIAL` (no outreach). A reachable page with nothing usable → `INSUFFICIENT_EVIDENCE`. Rows that fail are dropped and listed with the reason.
 
+## Web app
+
+A Next.js console in `web/` (same repo, npm workspace) over the same engine: Overview, Discover, Prospects, opportunity workspaces, Proof Lab with a caller demo, Outreach review, Activity, Credits, Settings, and a shareable proof page that stays private until a named person approves it. It runs on captured Olostep data with no credentials; live research needs a key, an operator token and an explicit spending confirmation.
+
+```sh
+npm ci && npm run web:dev   # http://localhost:3000
+```
+
+Routes, checklist, tests, deployment notes and limitations: [docs/WEB_APP.md](docs/WEB_APP.md). Screenshots: `docs/screenshots/`.
+
 ## Run it
 
 Needs Node 22.18 or later (TypeScript runs natively, no build step).

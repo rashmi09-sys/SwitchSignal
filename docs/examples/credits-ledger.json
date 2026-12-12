@@ -15,7 +15,7 @@
       "duplicate": true
     },
     {
-      "what": "Mode A issue searches, 12 pages across 7 repos (batch_5cw7rwazb46g)",
+      "what": "Mode A issue searches, 12 pages across 9 repositories of 6 competitors (batch_5cw7rwazb46g)",
       "requests": 12,
       "estimated": 12
     },
@@ -136,5 +136,56 @@
       "explanation": "8 credits per the dashboard for 6 requests. The logs do not show cost per request. The likely cause is the map returning 2,439 URLs (earlier maps returned under 100 and cost 1); not confirmed. The pipeline now asks for top_n 500 on customer sites; its cost is unmeasured."
     },
     "rezoraHomepage": "Not re-fetched: replayed from the Phase 2B capture (0 credits)."
+  },
+  "balanceHistory": {
+    "note": "Account balance snapshots read from the Olostep dashboard at the end of each phase on 2026-12-12. Historical, not live.",
+    "start": {
+      "balance": 4989,
+      "source": "Dashboard screenshot shared by Rashmi before any spend"
+    },
+    "phases": [
+      {
+        "phase": "Early probes",
+        "after": 4985,
+        "credits": 4,
+        "requests": 4,
+        "duplicateCredits": 0,
+        "unexplained": 0
+      },
+      {
+        "phase": "Phase 2A",
+        "after": 4961,
+        "credits": 24,
+        "requests": 24,
+        "duplicateCredits": 0,
+        "unexplained": 0
+      },
+      {
+        "phase": "Phase 2B",
+        "after": 4875,
+        "credits": 86,
+        "requests": 86,
+        "duplicateCredits": 23,
+        "unexplained": 0
+      },
+      {
+        "phase": "Phase 2C",
+        "after": 4875,
+        "credits": 0,
+        "requests": 0,
+        "duplicateCredits": 0,
+        "unexplained": 0
+      },
+      {
+        "phase": "Phase 2D",
+        "after": 4867,
+        "credits": 8,
+        "requests": 6,
+        "duplicateCredits": 0,
+        "unexplained": 2
+      }
+    ],
+    "totalCredits": 122,
+    "pendingBatches": 0
   }
 }

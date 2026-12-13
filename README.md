@@ -4,7 +4,9 @@
 
 What if your first cold email already contained the solution?
 
-**Live demo:** https://switchsignal.vercel.app (saved demo, no credentials needed)
+**Live demo:** https://switchsignal.vercel.app (saved demo, no credentials needed)  
+**Code:** https://github.com/rashmi09-sys/SwitchSignal  
+**Launch film:** 1:52 walkthrough of the real app, made reproducibly from `film/` (see [film/NARRATION.md](film/NARRATION.md))
 
 SwitchSignal finds companies that might need web data, does a small piece of their actual work with [Olostep](https://www.olostep.com), checks every row against the page it came from, and only then drafts an email that points to the finished sample. If the sample doesn't hold up, it says so and drafts nothing. No proof, no pitch.
 
@@ -256,6 +258,10 @@ Tests cover discovery parsing and counts, dedupe and directory filtering, search
 - Search returns at most 20 results per call; larger requests need several searches and cost more.
 - Proof sharing uses a local file store. That is not durable on Vercel; a hosted deployment needs a real store, and without one sharing stays off.
 - Buying intent is almost always "none" so far. That's the honest result, not a bug.
+
+## Launch film
+
+The demo film is rendered from this repository: Playwright drives the production build and records Chrome's screencast, original motion scenes are plain HTML/CSS (`film/scenes.mjs`), and `film/post.py` places the narration, an original score, sound effects, captions and the Powered by Olostep lockup. Narration: Cartesia Sonic 3.5 through Speko. Product scenes replay saved Olostep captures and say so on screen; the opening inbox is illustrative.
 
 ## Next
 

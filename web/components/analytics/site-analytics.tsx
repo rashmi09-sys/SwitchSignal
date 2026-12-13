@@ -13,7 +13,16 @@ export function SiteAnalytics() {
     } catch {
       return
     }
-    track('Visit source', { source: classifySource(window.location.search, document.referrer) })
+    const source = classifySource(window.location.search, document.referrer)
+    // The Vercel script loads after hydration; an event sent before it exists is dropped, so wait for it.
+    let tries = 0
+    const t = window.setInterval(() => {
+      if (typeof (window as { va?: unknown }).va === 'function' || ++tries > 50) {
+        window.clearInterval(t)
+        track('Visit source', { source })
+      }
+    }, 200)
+    return () => window.clearInterval(t)
   }, [])
   return <Analytics beforeSend={beforeSend} />
 }

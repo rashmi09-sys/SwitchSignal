@@ -1,8 +1,9 @@
 'use client'
 
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
-import { Check, ChevronLeft, ChevronRight, Loader2, X } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, Loader2, X, Search as SearchIcon, ScanSearch, Hammer, ShieldCheck, PenLine, UserCheck } from 'lucide-react'
 import type { AgentAnswer } from '../../../src/lib/agent/answer.ts'
 import { Logo } from '@/components/shell/logo'
 import { NewResearchDialog, openNewResearch, domainsIn, type ResearchContext } from '@/components/shell/new-research'
@@ -109,6 +110,7 @@ const hit = 'flex w-full items-center gap-[15px] border-b border-[#e7eef7] py-[1
 const more = 'text-[14px] text-[#175888] hover:text-[#1264b5] max-[600px]:text-[12px]'
 
 export function SkyHome({ data }: { data: SkyData }) {
+  const router = useRouter()
   const [panel, setPanel] = useState<Panel | null>(null)
   const [term, setTerm] = useState('')
   const [query, setQuery] = useState('')
@@ -131,6 +133,15 @@ export function SkyHome({ data }: { data: SkyData }) {
     setPanel(p)
     requestAnimationFrame(() => out.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }))
   }
+  function openStage(label: string) {
+    if (label === 'Discover') search('')
+    else if (label === 'Research') show('prospects')
+    else if (label === 'Build') router.push('/proof-lab')
+    else if (label === 'Verify') show('proof')
+    else if (label === 'Write') show('email')
+    else router.push('/outreach')
+  }
+
   function search(v: string) {
     setTerm(v)
     setQuery(v)
@@ -179,7 +190,8 @@ export function SkyHome({ data }: { data: SkyData }) {
       </header>
 
       <main className="mx-auto mt-[11vh] w-[88%] max-w-[818px] pb-16 max-[600px]:mt-[9vh] max-[600px]:w-[91%]">
-        <h1 className="mx-auto mb-[35px] max-w-[310px] text-center font-display text-[38px] font-bold leading-[1.06] tracking-[-0.065em] sm:max-w-none sm:text-[clamp(35px,4.5vw,62px)]">Find your competitor&rsquo;s next unhappy customer.</h1>
+        <h1 className="mx-auto mb-[35px] max-w-[310px] text-center font-display text-[38px] font-bold leading-[1.06] tracking-[-0.065em] sm:max-w-none sm:text-[clamp(35px,4.5vw,62px)]">Prove it before you pitch it.</h1>
+        <p className="mx-auto -mt-5 mb-7 max-w-[560px] text-center text-[17px] leading-[1.5] text-[#455c78] max-[600px]:text-[15px]">Find potential customers. Build something useful for them. Turn proof into your first conversation.</p>
 
         <form
           onSubmit={(e) => { e.preventDefault(); search(term) }}
@@ -201,6 +213,25 @@ export function SkyHome({ data }: { data: SkyData }) {
           <button type="button" onClick={() => search('')} className="cursor-pointer rounded-full border border-[#cfe0f1] bg-white/70 px-3.5 py-1.5 font-semibold text-[#355678] hover:border-[#4c95cd] hover:text-[#0c264e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4c95cd]">Browse companies</button>
           <button type="button" onClick={() => openNewResearch('')} className="cursor-pointer rounded-full border border-[#cfe0f1] bg-white/70 px-3.5 py-1.5 font-semibold text-[#355678] hover:border-[#4c95cd] hover:text-[#0c264e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4c95cd]">Import</button>
         </div>
+
+        <ol aria-label="Workflow" data-testid="workflow" className="mx-auto mt-6 grid max-w-[860px] grid-cols-6 gap-2 max-[700px]:grid-cols-3">
+          {([
+            ['Discover', SearchIcon, `${data.directory.rows.length} saved companies`],
+            ['Research', ScanSearch, `${data.prospects.length} researched`],
+            ['Build', Hammer, '3 proof types'],
+            ['Verify', ShieldCheck, data.proof ? '49 sections verified' : 'No proof yet'],
+            ['Write', PenLine, data.email ? `${data.email.variations.length} drafts` : 'Needs a proof'],
+            ['Review', UserCheck, 'Nothing auto-sent'],
+          ] as const).map(([label, Icon, note], i) => (
+            <li key={label}>
+              <button type="button" aria-label={`Step ${i + 1}, ${label}: ${note}`} onClick={() => openStage(label)} className="group flex h-full w-full flex-col items-center gap-1.5 rounded-2xl border border-white bg-white/75 px-2 py-3 text-center shadow-[0_6px_18px_#17438010] hover:border-[#9fcdf5] hover:bg-white">
+                <span className="flex size-9 items-center justify-center rounded-full bg-[#e6f3ff] text-[#1264b5] group-hover:bg-[#189bff] group-hover:text-white"><Icon className="size-[18px]" aria-hidden="true" /></span>
+                <span className="text-[13px] font-bold text-[#0c264e]"><span className="text-[#7b8ea8]">{i + 1}</span> {label}</span>
+                <span className="text-[11px] leading-tight text-[#536783]">{note}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
 
         <nav aria-label="Shortcuts" className="mx-auto mb-[45px] mt-5 flex flex-wrap justify-center gap-[5px] max-[600px]:mb-[34px] max-[600px]:mt-6 max-[600px]:justify-between max-[600px]:gap-0">
           {SHORTCUTS.map((s) => (

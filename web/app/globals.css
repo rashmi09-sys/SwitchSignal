@@ -175,3 +175,10 @@
   .signal-art { animation: none; }
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
 }
+
+/* Interaction baseline: Tailwind v4 leaves buttons with the default cursor, which made clicks feel dead. */
+@layer base {
+  button:not(:disabled), [role='button'], [role='option'], [role='tab'], summary, select, label[for], a[href] { cursor: pointer; }
+  button:disabled, [aria-disabled='true'] { cursor: not-allowed; }
+  :where(button, a[href], [role='button'], [role='option'], [role='tab'], summary, input, select, textarea):focus-visible { outline: 2px solid #4c95cd; outline-offset: 2px; }
+}

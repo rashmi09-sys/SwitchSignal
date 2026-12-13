@@ -133,6 +133,10 @@ Nothing is ever sent from SwitchSignal. Editing a draft clears its approval.
 
 Mode A found plenty of pain: SPA pages returning nothing, self-hosted timeouts, PDF tables shifting. None qualified, because a technical complaint is not buying intent, an issue author is not a decision-maker, and most had a fix in progress or no company behind them. Every record keeps its reasons. SwitchSignal never contacts anyone through an issue thread.
 
+The first pass merged four questions into one pass/fail. Signals now move through separate stages (`src/lib/signals/stages.ts`): **research needed** (real data-access pain Olostep could address, no company yet), **opportunity** (identified company), **outreach ready** (plus a verified Olostep test) and **dismissed**. Re-running all 161 saved signals: **15 research needed, 0 opportunity, 0 outreach ready, 146 dismissed**. No company was identified for any author, so zero is still the honest number for outreach. Labels were corrected too: the 5-second sitemap idle is Performance, not commercial friction, and a missing `creditsUsed` field is an integration bug, not pricing.
+
+Live demo: https://switchsignal.vercel.app
+
 ## Three proof recipes
 
 | Recipe | For | Sample | What verification checks |

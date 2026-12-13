@@ -366,7 +366,8 @@ export function SkyHome({ data }: { data: SkyData }) {
           )}
 
           {panel === 'proof' && data.proof && (
-            <Card title="What would a caller ask?" onClose={() => setPanel(null)} caption={<>{data.proof.notice}{data.proof.token && <> · <Link href={`/preview/${data.proof.token}`} className="underline">Full proof</Link></>}</>}>
+            <Card title={`Test answers · ${data.proof.company}`} onClose={() => setPanel(null)} caption={<>{data.proof.notice}{data.proof.token && <> · <Link href={`/preview/${data.proof.token}`} className="underline">Full proof</Link></>}</>}>
+              <p className="mt-1 text-[14px] text-[#536783]">Can an AI agent answer customer questions using only verified website information? Pick a question.</p>
               <div data-testid="sky-proof">
                 {data.proof.answers.map((x, k) => (
                   <div key={x.question}>

@@ -51,7 +51,7 @@ export default async function ProspectsPage({ searchParams }: { searchParams: Pr
       seller="Olostep"
       view={alt}
       toolbar={toolbar}
-      footer={<p className="text-[12px] text-[#64758d]">Captured with Olostep · 12 Dec 2026</p>}
+      footer={<p className="text-[12px] text-[#64758d]">Powered by Olostep</p>}
     />
   )
 }

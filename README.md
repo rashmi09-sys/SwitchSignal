@@ -268,6 +268,26 @@ tests/                    Engine tests and captured / synthetic fixtures
 docs/                     Status, web app notes, screenshots, real examples
 ```
 
+## Three ways to try it
+
+Open **New research** and pick what to run with. The active choice and its balance are always shown.
+
+| Choice | Credentials | Whose credits | Limits |
+|---|---|---|---|
+| **Saved demo** | None | None, nothing is spent | Replays real Olostep captures, labelled as saved |
+| **Hackathon credits** | None | A shared hackathon budget | 300 credits in total, kept in a private Vercel Blob ledger that survives restarts; up to 8 per run (never more than 20); one live run at a time; each website or search runs once; 3 runs per visitor per day. The remaining balance is shown |
+| **Your Olostep key** | Your own key ([get 500 free Olostep credits](https://www.olostep.com/auth); Olostep's pricing says no credit card is required) | Yours only; never the shared budget | Cost confirmed before each run, up to 8 credits per run, one run at a time, 10 runs an hour; your Olostep balance is shown and refreshed after each run |
+
+How a personal key is handled:
+- It is checked server-side with Olostep's free balance endpoint before anything is saved. A rejected key is never stored.
+- It then lives only in an encrypted (AES-256-GCM), HttpOnly, SameSite=Strict session cookie scoped to the API, which expires after two hours. JavaScript on the page cannot read it.
+- It is never written to disk, logged, returned to the browser or shared between visitors. **Disconnect** clears it at once.
+- Results from hackathon and personal-key runs are shown in the window, written only to a throwaway folder and deleted after the run, so one visitor never sees another's results.
+
+Live runs use the same Olostep client and research pipeline as everything else. Nothing is ever sent to a prospect in any mode.
+
+Hosting it yourself: set `OLOSTEP_API_KEY` and `SWITCHSIGNAL_EVAL=on` and connect a private Blob store (`BLOB_READ_WRITE_TOKEN`) for hackathon credits. Personal keys need a server secret: `SWITCHSIGNAL_SESSION_SECRET`, or else one derived from the Blob token.
+
 ## Quick start (no credentials, spends nothing)
 
 Needs Node 22.18 or later.
@@ -290,14 +310,14 @@ npm run web:dev          # the result appears as "Live run"
 
 It checks the balance (free), runs one search ("AI voice agent companies serving dental clinics" unless `LIVE_QUERY` is set), drops directories, duplicates and the five companies already researched, researches up to `LIVE_PROSPECTS` (1 to 3) new companies through the full pipeline, checks the balance again and writes a validation record. It stops before exceeding `LIVE_MAX_CREDITS` (hard limit 100).
 
-Live research from the web app also needs `SWITCHSIGNAL_MODE=live`, `SWITCHSIGNAL_OPERATOR_TOKEN` (24+ characters) and an explicit cost confirmation per run, capped at 10 credits per request.
+Operator-only live research from the web app (no public budget) needs `SWITCHSIGNAL_MODE=live`, `SWITCHSIGNAL_OPERATOR_TOKEN` (24+ characters) and an explicit cost confirmation per run, capped at 10 credits per request.
 
 </details>
 
 ## Testing and reproducibility
 
 ```sh
-npm run check            # typecheck + 138 engine tests (117 SwitchSignal + the starter's 21)
+npm run check            # typecheck + 147 engine tests (126 SwitchSignal + the starter's 21)
 npm run web:check        # TypeScript + ESLint for the web app
 npm run web:build
 npm run test:e2e -w switchsignal-web   # 26 Playwright tests
@@ -311,7 +331,7 @@ Tests cover discovery parsing and counts, dedupe and directory filtering, search
 
 ## Privacy and safety
 
-- API keys stay server-side. Proof pages show reproducible code with `$OLOSTEP_API_KEY`, never a key.
+- API keys stay server-side. A visitor's own key is kept only in an encrypted, HttpOnly session cookie and is never stored, logged or shared. Proof pages show reproducible code with `$OLOSTEP_API_KEY`, never a key.
 - Only public http(s) domains are accepted: no IPs, localhost or internal hosts.
 - Scraped text is untrusted. It is wrapped in delimiters before any LLM sees it, and every model output is schema-validated.
 - Emails and phone numbers are removed from exports; personal contact cards are excluded from samples.
@@ -320,7 +340,8 @@ Tests cover discovery parsing and counts, dedupe and directory filtering, search
 
 ## Known limitations
 
-- The REST client, including `/v1/searches` and the credits check, has not made a live call. Everything live in this repo came through Olostep's connected tool.
+- The REST client, including `/v1/searches` and the credits check, has not yet made a live call to api.olostep.com from the deployed app. Everything live in this repo came through Olostep's connected tool. All three ways to try it were checked end to end against a local stand-in for the Olostep API (`tests/e2e-live/fake-olostep.ts`), not against Olostep itself.
+- Personal-key rate limits are kept per server instance, so they are a guard against mistakes, not a hard quota. Olostep's own account limits and the per-run spending cap still apply.
 - Natural-language requests and ICP matching use rules (concept keywords, counts, domains), not an LLM planner. ICP fit in the saved demo is judged from one-line descriptions only; prospect pages do not show ICP fit yet, and the launch film predates the ICP field. The optional LLM only orders outreach sentences.
 - Search returns at most 20 results per call; larger requests need several searches and cost more.
 - Proof sharing uses a local file store. That is not durable on Vercel; a hosted deployment needs a real store, and without one sharing stays off.

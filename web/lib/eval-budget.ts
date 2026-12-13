@@ -111,5 +111,8 @@ export class BlobLedgerStore implements LedgerStore {
   }
 }
 
-export const evalStore = (): LedgerStore => new BlobLedgerStore()
+// A process-local ledger for local end-to-end checks only. Never used on Vercel.
+let localStore: MemoryLedgerStore | null = null
+export const evalStore = (): LedgerStore =>
+  !process.env.VERCEL && process.env.SWITCHSIGNAL_EVAL_STORE === 'memory' ? (localStore ??= new MemoryLedgerStore()) : new BlobLedgerStore()
 export const clientIp = (req: Request) => (req.headers.get('x-forwarded-for') ?? '').split(',')[0]!.trim() || req.headers.get('x-real-ip') || 'unknown'

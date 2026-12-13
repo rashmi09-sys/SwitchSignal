@@ -217,7 +217,7 @@ test('live research refuses without credentials and never shows captured data as
   await page.goto('/overview')
   await page.getByLabel('Company website').first().fill('newco-example.com')
   await page.getByRole('button', { name: 'Research', exact: true }).click()
-  await expect(page.getByText('Live research is off in this workspace')).toBeVisible()
+  await expect(page.getByText('No saved results for this company')).toBeVisible()
   await expect(page.getByText(/Nothing was run and nothing was spent/)).toBeVisible()
   await expect(page.getByText('Actual spend')).toBeVisible()
   await expect(page.getByText('None yet')).toBeVisible()

@@ -1,5 +1,7 @@
 // Server-only. Decides the data mode from the environment. Never returns secrets, only whether they are set.
 
+import { ownKeyAvailable } from './own-key.ts'
+
 export type DataMode = 'captured' | 'live'
 
 export interface ModeInfo {
@@ -13,6 +15,8 @@ export interface ModeInfo {
   budget: { maxPerRun: number; maxPerProspect: number; hardCap: number }
   /** Public evaluation mode: live runs without an operator token, paid from a shared, persistent 300-credit budget. */
   evaluation: boolean
+  /** Visitors may connect their own Olostep key (a session-cookie secret is available). */
+  ownKey: boolean
 }
 
 /** Live research never spends more than this per request, whatever the environment says. */
@@ -40,5 +44,6 @@ export function modeInfo(env: NodeJS.ProcessEnv = process.env): ModeInfo {
     consolePasswordConfigured: !!env.SWITCHSIGNAL_CONSOLE_PASSWORD?.trim(),
     budget,
     evaluation,
+    ownKey: ownKeyAvailable(env),
   }
 }

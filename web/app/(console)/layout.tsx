@@ -39,6 +39,7 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
           mode: mode.mode,
           modeReason: mode.reason,
           evaluation: mode.evaluation,
+          ownKey: mode.ownKey,
           known: rows.map((r) => ({ domain: r.domain, name: r.name, state: STATE_LABEL[r.state] ?? r.state })),
           estimate: { credits: 7, basis: '1 homepage scrape, 1 site map and up to 5 page scrapes; an estimate, not a quote' },
           budget: { maxPerRun: mode.budget.maxPerRun, maxPerProspect: mode.budget.maxPerProspect },

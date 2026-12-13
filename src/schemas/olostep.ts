@@ -79,7 +79,7 @@ export const creditsInfoResponse = z
           .object({
             purchase_kind: z.string().optional(),
             remaining_units: z.number().optional(),
-            expiry_date: z.string().nullable().optional(),
+            expiry_date: z.union([z.number(), z.string()]).nullable().optional(),
           })
           .passthrough(),
       )

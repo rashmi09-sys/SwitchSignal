@@ -1,6 +1,10 @@
 import { NextResponse } from 'next/server'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { modeInfo } from '@/lib/mode'
 import { evalStore, reserve, settle, clientIp } from '@/lib/eval-budget'
+import { allow, begin, end, keyLabel, ownKeyFrom } from '@/lib/own-key'
 import { liveDataDir } from '@/lib/live'
 import { OlostepClient } from '../../../../src/lib/olostep/client.ts'
 import { CreditLedger } from '../../../../src/lib/credits/ledger.ts'
@@ -13,57 +17,74 @@ export const dynamic = 'force-dynamic'
 export const maxDuration = 120
 
 /**
- * Live research. Spends real Olostep credits, so every guard must pass:
- * live mode configured on the server, the operator token, an explicit confirmation of the maximum spend,
- * and a server-side budget that can never exceed the hard cap. In captured mode it refuses and never
- * falls back to captured results.
+ * Live research. Spends real Olostep credits, from one of three sources, each with its own guards:
+ * - "own": the visitor's own key from their sealed session cookie. Never touches the shared budget.
+ * - "shared" in judge testing mode: the hackathon key, paid from the persistent 300-credit budget.
+ * - "shared" in operator mode: the hackathon key, behind the operator token.
+ * Every source needs an explicit confirmation of the maximum spend and is capped per run. Results of
+ * shared and own-key runs are returned inline and written only to a throwaway folder, so one visitor's
+ * results are never shown to another. In saved mode with no key it refuses and never falls back.
  */
 export async function POST(req: Request) {
   const mode = modeInfo()
-  if (mode.mode !== 'live') return NextResponse.json({ error: mode.reason, mode: 'captured' }, { status: 403 })
-  if (!mode.evaluation) {
-    const token = process.env.SWITCHSIGNAL_OPERATOR_TOKEN!.trim()
-    if (req.headers.get('x-switchsignal-operator') !== token) return NextResponse.json({ error: 'Operator token missing or wrong. Nothing was run.' }, { status: 401 })
-  }
-  let b: { website?: unknown; confirmMaxCredits?: unknown }
+  let b: { website?: unknown; confirmMaxCredits?: unknown; source?: unknown }
   try {
     b = await req.json()
   } catch {
     return NextResponse.json({ error: 'Expected JSON.' }, { status: 400 })
   }
+  const own = b.source === 'own'
+  const apiKey = (own ? ownKeyFrom(req) : process.env.OLOSTEP_API_KEY) ?? undefined
+  if (own && !apiKey) return NextResponse.json({ error: 'Connect your Olostep API key first. Nothing was run.' }, { status: 401 })
+  if (!own) {
+    if (mode.mode !== 'live') return NextResponse.json({ error: mode.reason, mode: 'captured' }, { status: 403 })
+    if (!mode.evaluation && req.headers.get('x-switchsignal-operator') !== process.env.SWITCHSIGNAL_OPERATOR_TOKEN!.trim()) return NextResponse.json({ error: 'Operator token missing or wrong. Nothing was run.' }, { status: 401 })
+  }
   if (b.confirmMaxCredits !== mode.budget.maxPerProspect) return NextResponse.json({ error: `Confirm the maximum spend of ${mode.budget.maxPerProspect} credits to run.` }, { status: 400 })
   const p = makeProspect(String(b.website ?? ''), 'web: live research')
   if ('error' in p) return NextResponse.json({ error: p.error }, { status: 400 })
 
+  const label = own ? keyLabel(apiKey!) : ''
+  if (own) {
+    if (!allow(`own-run:${label}`, 10, 60 * 60_000)) return NextResponse.json({ error: 'Limit reached: 10 runs per hour with a personal key.' }, { status: 429 })
+    if (!begin(label)) return NextResponse.json({ error: 'A run with your key is already in progress.' }, { status: 429 })
+  }
   let evalKey: string | null = null
-  if (mode.evaluation) {
+  if (!own && mode.evaluation) {
     const r = await reserve(evalStore(), 'research', p.domain, clientIp(req), mode.budget.maxPerProspect)
     if ('error' in r) return NextResponse.json({ error: r.error }, { status: 429 })
     evalKey = r.key
   }
-  const dataDir = liveDataDir()
+  const throwaway = own || mode.evaluation
+  const dataDir = throwaway ? mkdtempSync(join(tmpdir(), 'ss-run-')) : liveDataDir()
   const store = new FileStore(dataDir)
   const ledger = new CreditLedger({ maxPerRun: mode.budget.maxPerRun, maxPerProspect: mode.budget.maxPerProspect }, (e) => store.appendCreditEvent(e))
-  const client = new OlostepClient({ apiKey: process.env.OLOSTEP_API_KEY, baseUrl: process.env.OLOSTEP_BASE_URL || undefined, ledger, runId: 'web_' + Date.now().toString(36) })
+  const client = new OlostepClient({ apiKey, baseUrl: process.env.OLOSTEP_BASE_URL || undefined, ledger, runId: (own ? 'own_' : 'web_') + Date.now().toString(36) })
   try {
     const o = await runProspect(p, { client, store, llm: null, selection: selectionConfigFromEnv(), customerSites: relevanceConfigFromEnv().customerSites })
     const s = ledger.summary()
     const summary = o.rejection?.explanation ?? o.proof?.summary ?? o.state
     if (evalKey) await settle(evalStore(), evalKey, s.actual + s.estimatedUnreported, true, `${o.state}: ${summary}`)
+    const balance = own ? await client.creditsInfo().then((r) => r.credits).catch(() => null) : undefined
     return NextResponse.json({
       mode: 'live',
+      source: own ? 'own' : 'shared',
       evaluation: mode.evaluation,
       rows: o.proof?.rows.length ?? 0,
       domain: o.prospect.domain,
       state: o.state,
-      summary: o.rejection?.explanation ?? o.proof?.summary ?? o.state,
+      summary,
       technical: o.assessment?.technicalProof.status ?? 'NOT_RUN',
       relevance: o.assessment?.businessRelevance.level ?? 'none',
       intent: o.assessment?.buyingIntent.level ?? 'none',
       credits: `${s.actual} credits reported by Olostep, ${s.estimatedUnreported} estimated, ${s.ambiguousCalls} possibly billed`,
+      ...(balance !== undefined ? { balance } : {}),
     })
   } catch (e) {
     if (evalKey) await settle(evalStore(), evalKey, null, false, 'stopped with an error').catch(() => {})
     return NextResponse.json({ error: `Live research stopped: ${e instanceof Error ? e.message : 'unknown error'}. Check Credits and the Olostep dashboard before retrying.` }, { status: 502 })
+  } finally {
+    if (own) end(label)
+    if (throwaway) rmSync(dataDir, { recursive: true, force: true })
   }
 }

@@ -21,6 +21,8 @@ export interface ResearchContext {
   directory?: Array<{ name: string; domain: string | null; oneLiner: string | null }>
   /** Public evaluation mode: live runs without an operator token, from a shared persistent budget. */
   evaluation?: boolean
+  /** Visitors can connect their own Olostep key on this server. */
+  ownKey?: boolean
 }
 
 /** Opens the New Research dialog from anywhere, optionally with a website filled in. */
@@ -55,6 +57,9 @@ export function domainsIn(text: string): string[] {
 type Step = { domain: string; status: 'queued' | 'running' | 'done' | 'error' | 'cancelled'; note?: string }
 type LiveResult = { ok: true; domain?: string; state: string; summary: string; technical: string; relevance: string; intent: string; credits: string; rows?: number } | { ok: false; error: string }
 type EvalStatus = { evaluation: boolean; total?: number; spent?: number; remaining?: number; perRun?: number; busy?: boolean; error?: string }
+type Source = 'demo' | 'shared' | 'own'
+type OwnStatus = { available: boolean; connected: boolean; credits?: number; allowUsage?: boolean | null; error?: string }
+export const OLOSTEP_SIGNUP = 'https://www.olostep.com/auth'
 type WebFound = { domain: string; title: string | null; description: string | null; fit: IcpFit | null }
 const LIMITS = [5, 10, 20] as const
 
@@ -76,6 +81,31 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
   const [evalStatus, setEvalStatus] = useState<EvalStatus | null>(null)
   const [web, setWeb] = useState<{ query: string; items: WebFound[]; credits: string } | { error: string } | null>(null)
   const [webRunning, setWebRunning] = useState(false)
+  const [source, setSource] = useState<Source>(ctx.evaluation && ctx.mode === 'live' ? 'shared' : 'demo')
+  const [own, setOwn] = useState<OwnStatus | null>(null)
+  const [keyInput, setKeyInput] = useState('')
+  const [keyBusy, setKeyBusy] = useState(false)
+  const [keyError, setKeyError] = useState<string | null>(null)
+  const refreshOwn = () => { if (ctx.ownKey) fetch('/api/own-key', { cache: 'no-store' }).then((r) => r.json()).then(setOwn).catch(() => setOwn({ available: true, connected: false, error: 'Could not check your key status.' })) }
+  async function connectKey() {
+    setKeyBusy(true)
+    setKeyError(null)
+    try {
+      const res = await fetch('/api/own-key', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ apiKey: keyInput }) })
+      const b = await res.json()
+      if (res.ok) setOwn({ available: true, ...b })
+      else setKeyError(b.error ?? `Request failed (${res.status})`)
+    } catch {
+      setKeyError('The server could not be reached. Nothing was saved.')
+    }
+    setKeyInput('')
+    setKeyBusy(false)
+  }
+  async function disconnectKey() {
+    await fetch('/api/own-key', { method: 'DELETE' }).catch(() => {})
+    setOwn({ available: true, connected: false })
+    setConfirm(false)
+  }
   const refreshEval = () => { if (ctx.evaluation) fetch('/api/eval', { cache: 'no-store' }).then((r) => r.json()).then(setEvalStatus).catch(() => setEvalStatus({ evaluation: true, error: 'Budget unavailable' })) }
 
   useEffect(() => {
@@ -93,7 +123,7 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => { if (open) refreshEval() }, [open])
+  useEffect(() => { if (open) { refreshEval(); refreshOwn() } }, [open])
 
   const knownOf = (d: string) => ctx.known.find((k) => k.domain === d)
   const sellerDomain = domainOf(seller)
@@ -109,12 +139,14 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
   const invalid = website.trim() !== '' && typed.length === 0
   const targets = goal === 'find' ? candidates.map((c) => c.domain) : typed
   const evalMode = !!ctx.evaluation && ctx.mode === 'live'
-  const fresh = targets.filter((d) => !knownOf(d)).slice(0, evalMode ? 1 : undefined)
+  const sharedEval = source === 'shared' && evalMode
+  const fresh = targets.filter((d) => !knownOf(d)).slice(0, sharedEval ? 1 : undefined)
   const single = goal === 'prove' && typed.length === 1 ? typed[0]! : null
   const singleKnown = single ? knownOf(single) : undefined
   const estimate = fresh.length * ctx.estimate.credits
   const ceiling = fresh.length * ctx.budget.maxPerProspect
-  const live = ctx.mode === 'live'
+  const ready = source === 'shared' ? ctx.mode === 'live' : source === 'own' ? !!own?.connected : false
+  const inline = source === 'own' || evalMode
 
   async function onCsv(f: File | undefined) {
     if (!f) return
@@ -140,12 +172,13 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
       try {
         const res = await fetch('/api/research', {
           method: 'POST',
-          headers: { 'content-type': 'application/json', ...(evalMode ? {} : { 'x-switchsignal-operator': token }) },
-          body: JSON.stringify({ website: list[i]!.domain, confirmMaxCredits: ctx.budget.maxPerProspect }),
+          headers: { 'content-type': 'application/json', ...(source === 'shared' && !evalMode ? { 'x-switchsignal-operator': token } : {}) },
+          body: JSON.stringify({ website: list[i]!.domain, confirmMaxCredits: ctx.budget.maxPerProspect, source }),
         })
         const body = await res.json()
         const r: LiveResult = res.ok ? { ok: true, ...body } : { ok: false, error: body.error ?? `Request failed (${res.status})` }
         setLast(r)
+        if (r.ok && source === 'own' && typeof body.balance === 'number') setOwn((o) => (o ? { ...o, credits: body.balance } : o))
         if (r.ok) set(i, { status: 'done', note: `${r.state.replace(/_/g, ' ').toLowerCase()} · ${r.credits}` })
         else if (res.status >= 400 && res.status < 500) {
           set(i, { status: 'error', note: r.error }, { status: 'cancelled', note: 'Stopped after a refused request' })
@@ -163,10 +196,11 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
     setWebRunning(true)
     setWeb(null)
     try {
-      const res = await fetch('/api/discover', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ profile, limit, confirmMaxCredits: 5 }) })
+      const res = await fetch('/api/discover', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ profile, limit, confirmMaxCredits: 5, source }), ...(source === 'shared' && !evalMode ? { headers: { 'content-type': 'application/json', 'x-switchsignal-operator': token } } : {}) })
       const b = await res.json()
       if (!res.ok) setWeb({ error: b.error ?? `Request failed (${res.status})` })
-      else setWeb({ query: b.query, credits: b.credits, items: (b.candidates ?? []).slice(0, limit).map((c: { domain: string; title: string | null; description: string | null }) => ({ ...c, fit: b.fit?.[c.domain] ?? null })) })
+      else if (source === 'own' && typeof b.balance === 'number') setOwn((o) => (o ? { ...o, credits: b.balance } : o))
+      if (res.ok) setWeb({ query: b.query, credits: b.credits, items: (b.candidates ?? []).slice(0, limit).map((c: { domain: string; title: string | null; description: string | null }) => ({ ...c, fit: b.fit?.[c.domain] ?? null })) })
     } catch {
       setWeb({ error: 'The server could not be reached. Nothing more was run.' })
     }
@@ -200,14 +234,46 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
           ))}
         </div>
 
-        {evalMode && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-[12px] border border-[#bfe0ff] bg-[#f2f9ff] px-3 py-2 text-[12.5px]" data-testid="eval-budget" aria-live="polite">
-            <span className="font-semibold text-[#0c4f9c]">Live judge testing · real Olostep calls</span>
-            <span className="text-ink-2">
-              {evalStatus?.remaining !== undefined ? <><b>{evalStatus.remaining}</b> of {evalStatus.total} shared credits left · up to {ctx.budget.maxPerProspect} per run{evalStatus.busy ? ' · a run is in progress' : ''}</> : evalStatus?.error ? 'Budget unavailable, live runs are paused' : 'Checking budget…'}
-            </span>
+        <div className="space-y-2" data-testid="source">
+          <div className="flex flex-wrap items-center gap-1.5" role="radiogroup" aria-label="Data source">
+            <span className="mr-1 text-[13px] text-muted">Run with</span>
+            {([
+              ['demo', 'Saved demo', true],
+              ['shared', 'Hackathon credits', ctx.mode === 'live'],
+              ['own', 'Your Olostep key', !!ctx.ownKey],
+            ] as const).map(([id, l, on]) => on && (
+              <button key={id} type="button" role="radio" aria-checked={source === id} disabled={running || webRunning} onClick={() => { setSource(id); setConfirm(false); setLast(null); setSteps([]); setWeb(null) }} className={cn('h-8 rounded-full px-3.5 text-[13px] font-bold', source === id ? 'bg-navy text-white' : 'bg-[#f1f7fc] text-[#30496c]')}>{l}</button>
+            ))}
           </div>
-        )}
+          <div className="rounded-[12px] border border-[#bfe0ff] bg-[#f2f9ff] px-3 py-2 text-[12.5px]" data-testid="source-status" aria-live="polite">
+            {source === 'demo' && <span className="text-ink-2"><b className="text-[#0c4f9c]">Saved demo</b> · no credentials · nothing is spent. Only companies with saved results open.</span>}
+            {source === 'shared' && (evalMode ? (
+              <span className="flex flex-wrap items-center justify-between gap-2" data-testid="eval-budget">
+                <span className="font-semibold text-[#0c4f9c]">Hackathon credits · real Olostep calls</span>
+                <span className="text-ink-2">{evalStatus?.remaining !== undefined ? <><b>{evalStatus.remaining}</b> of {evalStatus.total} shared credits left · up to {ctx.budget.maxPerProspect} per run{evalStatus.busy ? ' · a run is in progress' : ''}</> : evalStatus?.error ? 'Budget unavailable, live runs are paused' : 'Checking budget…'}</span>
+              </span>
+            ) : <span className="text-ink-2"><b className="text-[#0c4f9c]">Hackathon credits</b> · operator runs, token required.</span>)}
+            {source === 'own' && (own?.connected ? (
+              <span className="flex flex-wrap items-center justify-between gap-2" data-testid="own-key-status">
+                <span className="font-semibold text-[#0c4f9c]">Your Olostep key · connected</span>
+                <span className="text-ink-2">{own.credits !== undefined ? <><b>{own.credits}</b> credits on your Olostep account</> : own.error ?? 'Balance unavailable'} · up to {ctx.budget.maxPerProspect} per run · <button type="button" onClick={disconnectKey} disabled={running || webRunning} className="font-bold text-[#115795] hover:underline">Disconnect</button></span>
+              </span>
+            ) : (
+              <span className="block space-y-2" data-testid="own-key-connect">
+                <span className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-semibold text-[#0c4f9c]">Use your own Olostep credits</span>
+                  <a href={OLOSTEP_SIGNUP} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full bg-electric px-3 py-1 text-[12.5px] font-bold text-white hover:opacity-90" data-testid="olostep-signup">Get 500 free Olostep credits <ArrowRight className="size-3" /></a>
+                </span>
+                <span className="flex gap-2">
+                  <input type="password" aria-label="Olostep API key" value={keyInput} onChange={(e) => setKeyInput(e.target.value)} placeholder="Paste your Olostep API key" autoComplete="off" spellCheck={false} className="h-8 min-w-0 flex-1 rounded-full border border-line-strong bg-white px-3 text-[13px] outline-none focus:border-electric" />
+                  <Button type="button" size="sm" variant="primary" disabled={keyBusy || keyInput.trim().length < 16} onClick={connectKey} data-testid="own-key-connect-btn">{keyBusy && <Loader2 className="size-3.5 animate-spin" />} Connect</Button>
+                </span>
+                {keyError && <span className="block text-bad" role="alert">{keyError}</span>}
+                <span className="block text-[11.5px] text-muted">No credit card required, per Olostep’s pricing. Your key is checked with Olostep on our server and kept only in an encrypted cookie for this browser session (2 hours). It is never stored, logged or shown, and your runs never use the shared hackathon credits.</span>
+              </span>
+            ))}
+          </div>
+        </div>
 
         {goal === 'find' ? (
           <div className="space-y-3">
@@ -249,8 +315,8 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
             <Button variant="primary" type="button" disabled={!icp.trim()} onClick={discover} data-testid="nr-discover">
               <Search className="size-3.5" /> Discover
             </Button>
-            {evalMode && (
-              <Button type="button" disabled={!icp.trim() || webRunning || (evalStatus?.remaining ?? 0) < 5} onClick={webDiscover} data-testid="nr-web-discover" className="ml-2">
+            {ready && (
+              <Button type="button" disabled={!icp.trim() || webRunning || (sharedEval && (evalStatus?.remaining ?? 0) < 5) || (source === 'shared' && !evalMode && token.length < 24)} onClick={webDiscover} data-testid="nr-web-discover" className="ml-2">
                 {webRunning ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5" />} Search the live web · 5 credits
               </Button>
             )}
@@ -322,7 +388,7 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
                 </ButtonLink>
               </Notice>
             )}
-            {typed.length > 1 && <p className="text-[12.5px] text-muted">{typed.length} websites · {typed.filter((d) => knownOf(d)).length} already researched{evalMode ? ' · live judge testing runs the first new one only' : ''}</p>}
+            {typed.length > 1 && <p className="text-[12.5px] text-muted">{typed.length} websites · {typed.filter((d) => knownOf(d)).length} already researched{sharedEval ? ' · hackathon credits run the first new one only' : ''}</p>}
           </div>
         )}
 
@@ -348,22 +414,24 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
           </>
         )}
 
-        {fresh.length > 0 && !live && (
-          <Notice tone="neutral" icon={Lock} title="Live research is off in this workspace">
-            <p>{fresh.length === 1 ? `Researching ${fresh[0]}` : `Researching ${fresh.length} companies`} needs a live Olostep run ({ctx.estimate.basis}, per company). Nothing was run and nothing was spent.</p>
-            <Link href="/settings#data-mode" className="mt-1 inline-flex items-center gap-1 font-medium text-[#115795] hover:underline" onClick={() => onOpenChange(false)}>
-              How to enable live research <ArrowRight className="size-3" />
-            </Link>
+        {fresh.length > 0 && !ready && (
+          <Notice tone="neutral" icon={Lock} title={source === 'own' ? 'Connect your Olostep key to run this' : 'No saved results for this company'}>
+            <p>{fresh.length === 1 ? `Researching ${fresh[0]}` : `Researching ${fresh.length} companies`} needs a live Olostep run ({ctx.estimate.basis}, per company).{source === 'demo' && (ctx.mode === 'live' || ctx.ownKey) ? ' Choose Hackathon credits or Your Olostep key above.' : ''} Nothing was run and nothing was spent.</p>
+            {!(ctx.mode === 'live' || ctx.ownKey) && (
+              <Link href="/settings#data-mode" className="mt-1 inline-flex items-center gap-1 font-medium text-[#115795] hover:underline" onClick={() => onOpenChange(false)}>
+                How to enable live research <ArrowRight className="size-3" />
+              </Link>
+            )}
           </Notice>
         )}
 
-        {fresh.length > 0 && live && (
+        {fresh.length > 0 && ready && (
           <div className="space-y-3 rounded-[14px] border border-line p-3">
             <label className="flex items-start gap-2 text-[13px] text-ink-2">
               <input type="checkbox" checked={confirm} onChange={(e) => setConfirm(e.target.checked)} className="mt-0.5 accent-[#06142f]" disabled={running} />
-              I approve spending up to {ceiling} Olostep credits ({ctx.budget.maxPerProspect} per company, {fresh.length} {fresh.length === 1 ? 'company' : 'companies'}). Runs one at a time.
+              I approve spending up to {ceiling} {source === 'own' ? 'of your own ' : ''}Olostep credits ({ctx.budget.maxPerProspect} per company, {fresh.length} {fresh.length === 1 ? 'company' : 'companies'}). Runs one at a time.
             </label>
-            {!evalMode && <details className="rounded-[10px] bg-[#f7faff] px-3 py-2" open={token.length ? true : undefined}>
+            {source === 'shared' && !evalMode && <details className="rounded-[10px] bg-[#f7faff] px-3 py-2" open={token.length ? true : undefined}>
               <summary className="cursor-pointer text-[13px] font-medium text-ink-2">Advanced settings</summary>
               <div className="mt-2 space-y-2">
                 <label htmlFor="nr-token" className="text-xs font-medium text-ink-2">Operator token</label>
@@ -371,9 +439,9 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
                 <p className="text-xs text-muted">Server limits: {ctx.budget.maxPerRun} per run, {ctx.budget.maxPerProspect} per company.</p>
               </div>
             </details>}
-            {evalMode && <p className="text-[12px] text-muted">Runs the real pipeline: scrape, map, page selection and verification. Results appear here and are not saved. No outreach is sent.</p>}
+            {inline && <p className="text-[12px] text-muted">{source === 'own' ? 'Uses your key and your credits. ' : ''}Runs the real pipeline: scrape, map, page selection and verification. Results appear here and are not saved. No outreach is sent.</p>}
             <div className="flex gap-2">
-              <Button variant="primary" data-testid="nr-run-live" disabled={!confirm || (!evalMode && token.length < 24) || running || (evalMode && (evalStatus?.remaining === undefined || evalStatus.remaining < ctx.budget.maxPerProspect))} onClick={runAll}>
+              <Button variant="primary" data-testid="nr-run-live" disabled={!confirm || running || (source === 'shared' && !evalMode && token.length < 24) || (sharedEval && (evalStatus?.remaining === undefined || evalStatus.remaining < ctx.budget.maxPerProspect))} onClick={runAll}>
                 {running && <Loader2 className="size-3.5 animate-spin" />}
                 {running ? 'Running live research' : fresh.length === 1 ? 'Run live research' : `Run live research on ${fresh.length}`}
               </Button>
@@ -390,13 +458,13 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
                 <span className="min-w-0">
                   <span className="font-semibold text-ink">{s.domain}</span> <span className="text-muted">{s.status}</span>
                   {s.note && <span className="block text-[12px] text-muted">{s.note}</span>}
-                  {s.status === 'done' && evalMode && last?.ok && (
+                  {s.status === 'done' && inline && last?.ok && (
                     <span className="mt-1 block rounded-[10px] bg-[#f7faff] px-2.5 py-2 text-[12.5px] text-ink-2" data-testid="nr-live-result">
                       <span className="block">{last.summary}</span>
                       <span className="mt-1 block text-muted">Proof check: {last.technical.replace(/_/g, ' ').toLowerCase()} · relevance: {last.relevance} · intent: {last.intent}{last.rows !== undefined ? ` · ${last.rows} verified sections` : ''}</span>
                     </span>
                   )}
-                  {s.status === 'done' && !evalMode && <Link href={`/prospects/${s.domain}`} onClick={() => onOpenChange(false)} className="block text-[12px] font-bold text-[#115795]">Open the live result ↗</Link>}
+                  {s.status === 'done' && !inline && <Link href={`/prospects/${s.domain}`} onClick={() => onOpenChange(false)} className="block text-[12px] font-bold text-[#115795]">Open the live result ↗</Link>}
                 </span>
               </li>
             ))}

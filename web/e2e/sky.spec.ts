@@ -56,7 +56,7 @@ test('sky: selecting matches shows count and cost, and research never runs in sa
   await page.getByRole('button', { name: 'Review and research' }).click()
   await expect(page.getByRole('heading', { name: 'What would you like to find?' })).toBeVisible()
   await expect(page.getByText('2 new')).toBeVisible()
-  await expect(page.getByText('Live research is off in this workspace')).toBeVisible()
+  await expect(page.getByText('No saved results for this company')).toBeVisible()
   await expect(page.getByRole('button', { name: /Run live research/ })).toHaveCount(0)
 
   const d = await request.post('/api/discover', { data: { query: 'voice ai for dentists', confirmMaxCredits: 5 } })

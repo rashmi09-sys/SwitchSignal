@@ -107,6 +107,6 @@ test('new research: captured candidates, several domains and a CSV, never runs i
   await expect(page.getByText('2 new')).toBeVisible()
   await page.getByLabel('Upload CSV').setInputFiles({ name: 'p.csv', mimeType: 'text/csv', buffer: Buffer.from('domain\nalpha-example.com\nbeta-example.com\nalpha-example.com\n') })
   await expect(page.getByLabel('Prospect websites')).toHaveValue('alpha-example.com\nbeta-example.com')
-  await expect(page.getByText('Live research is off in this workspace')).toBeVisible()
+  await expect(page.getByText('No saved results for this company')).toBeVisible()
   await expect(page.getByRole('button', { name: /Run live research/ })).toHaveCount(0)
 })

@@ -119,7 +119,7 @@ test('captured mode shows no live runs and the dialog never runs research', asyn
   await expect(page.getByText(/Nothing was run and nothing was spent/)).toBeVisible()
   await page.getByRole('radio', { name: /Prove value to a prospect/ }).click()
   await page.getByLabel('Prospect website').fill('newco-example.com')
-  await expect(page.getByText('Live research is off in this workspace')).toBeVisible()
+  await expect(page.getByText('No saved results for this company')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Run live research' })).toHaveCount(0)
   expect((await request.post('/api/research', { data: { website: 'newco-example.com', confirmMaxCredits: 8 } })).status()).toBe(403)
 })

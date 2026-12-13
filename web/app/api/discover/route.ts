@@ -50,7 +50,13 @@ export async function POST(req: Request) {
   }
   let evalKey: string | null = null
   if (!own && mode.evaluation) {
-    const r = await reserve(evalStore(), 'discover', query, clientIp(req), SEARCH_CREDITS)
+    let r: Awaited<ReturnType<typeof reserve>>
+    try {
+      r = await reserve(evalStore(), 'discover', query, clientIp(req), SEARCH_CREDITS)
+    } catch (e) {
+      console.error('eval budget reserve failed', e instanceof Error ? e.message : e)
+      return NextResponse.json({ error: `The shared budget could not be checked (${e instanceof Error ? e.message.slice(0, 160) : 'unknown error'}). Nothing was run or spent.` }, { status: 503 })
+    }
     if ('error' in r) return NextResponse.json({ error: r.error }, { status: 429 })
     evalKey = r.key
   }

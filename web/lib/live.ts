@@ -25,7 +25,8 @@ export interface LiveRunInfo {
 export const LIVE_PREFIX = 'live:'
 
 export function liveDataDir(env: NodeJS.ProcessEnv = process.env): string {
-  return env.SWITCHSIGNAL_DATA_DIR || join(/* turbopackIgnore: true */ process.cwd(), '.data', 'live')
+  // Vercel's deployment folder is read-only; /tmp is writable but per-instance, so live results are also returned inline.
+  return env.SWITCHSIGNAL_DATA_DIR || (env.VERCEL ? '/tmp/switchsignal-live' : join(/* turbopackIgnore: true */ process.cwd(), '.data', 'live'))
 }
 
 export const isLiveRun = (runId: string) => runId.startsWith(LIVE_PREFIX)

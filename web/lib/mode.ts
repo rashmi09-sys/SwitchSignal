@@ -11,6 +11,8 @@ export interface ModeInfo {
   liveRequested: boolean
   consolePasswordConfigured: boolean
   budget: { maxPerRun: number; maxPerProspect: number; hardCap: number }
+  /** Public evaluation mode: live runs without an operator token, paid from a shared, persistent 300-credit budget. */
+  evaluation: boolean
 }
 
 /** Live research never spends more than this per request, whatever the environment says. */
@@ -26,15 +28,17 @@ export function modeInfo(env: NodeJS.ProcessEnv = process.env): ModeInfo {
     maxPerProspect: Math.min(num(env.SWITCHSIGNAL_MAX_CREDITS_PER_PROSPECT, 8), LIVE_HARD_CAP),
     hardCap: LIVE_HARD_CAP,
   }
+  const evaluation = env.SWITCHSIGNAL_EVAL === 'on' && olostepKeyConfigured && !!env.BLOB_READ_WRITE_TOKEN?.trim()
   const missing = [!liveRequested && 'SWITCHSIGNAL_MODE=live', !olostepKeyConfigured && 'OLOSTEP_API_KEY', !operatorTokenConfigured && 'SWITCHSIGNAL_OPERATOR_TOKEN (24+ characters)'].filter(Boolean)
-  const live = missing.length === 0
+  const live = evaluation || missing.length === 0
   return {
     mode: live ? 'live' : 'captured',
-    reason: live ? 'Live research is enabled. Each run needs the operator token and an explicit spending confirmation.' : `Live research is off. Missing: ${missing.join(', ')}.`,
+    reason: evaluation ? 'Live evaluation is on: real Olostep runs from a shared hackathon budget, one at a time, up to 10 credits each.' : live ? 'Live research is enabled. Each run needs the operator token and an explicit spending confirmation.' : `Live research is off. Missing: ${missing.join(', ')}.`,
     olostepKeyConfigured,
     operatorTokenConfigured,
     liveRequested,
     consolePasswordConfigured: !!env.SWITCHSIGNAL_CONSOLE_PASSWORD?.trim(),
     budget,
+    evaluation,
   }
 }

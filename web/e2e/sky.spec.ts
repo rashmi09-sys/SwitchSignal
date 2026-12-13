@@ -16,8 +16,8 @@ function watchConsole(page: Page) {
 test('sky: saved search covers the whole directory, paginates, labels its source and finds nothing honestly', async ({ page }) => {
   const errors = watchConsole(page)
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Who are you looking for?')
-  await page.getByRole('button', { name: `All ${snap.directory.rows.length} companies` }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Find your competitor’s next unhappy customer.')
+  await page.getByRole('button', { name: 'Browse companies' }).click()
   await expect(page.getByTestId('sky-hit')).toHaveCount(10)
   await expect(page.getByText(`1–10 of ${snap.directory.rows.length}`)).toBeVisible()
   await page.getByRole('button', { name: 'Next page' }).click()
@@ -25,7 +25,7 @@ test('sky: saved search covers the whole directory, paginates, labels its source
   await expect(page.getByText(/Saved list · .* · not a live web search/)).toBeVisible()
 
   await page.getByLabel('Search companies by name, website or service').fill('voice')
-  await page.getByRole('button', { name: 'Search ↗' }).click()
+  await page.getByRole('button', { name: 'Discover' }).click()
   const voice = snap.directory.rows.filter((r: { name: string; website: string | null; oneLiner: string | null }) => `${r.name} ${r.website ?? ''} ${r.oneLiner ?? ''}`.toLowerCase().includes('voice')).length
   expect(voice).toBeGreaterThan(5)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
@@ -33,13 +33,13 @@ test('sky: saved search covers the whole directory, paginates, labels its source
   await expect(page.getByTestId('live-off')).toBeVisible()
 
   await page.getByLabel('Search companies by name, website or service').fill('rezora')
-  await page.getByRole('button', { name: 'Search ↗' }).click()
+  await page.getByRole('button', { name: 'Discover' }).click()
   const rez = page.getByTestId('sky-hit').first()
   await expect(rez).toContainText('Researched')
   await expect(rez).toContainText('Verified proof')
 
   await page.getByLabel('Search companies by name, website or service').fill('zzqqxx-nothing')
-  await page.getByRole('button', { name: 'Search ↗' }).click()
+  await page.getByRole('button', { name: 'Discover' }).click()
   await expect(page.getByTestId('no-match')).toBeVisible()
   expect(errors).toEqual([])
 })
@@ -47,7 +47,7 @@ test('sky: saved search covers the whole directory, paginates, labels its source
 test('sky: selecting matches shows count and cost, and research never runs in saved mode', async ({ page, request }) => {
   await page.goto('/')
   await page.getByLabel('Search companies by name, website or service').fill('voice')
-  await page.getByRole('button', { name: 'Search ↗' }).click()
+  await page.getByRole('button', { name: 'Discover' }).click()
   const boxes = page.getByRole('checkbox')
   await boxes.nth(0).click()
   await boxes.nth(1).click()
@@ -67,14 +67,18 @@ test('sky: selecting matches shows count and cost, and research never runs in sa
 test('sky: typed websites become research targets; all five shortcuts open real data', async ({ page }) => {
   await page.goto('/')
   await page.getByLabel('Search companies by name, website or service').fill('rezora.io, newco-example.com')
-  await page.getByRole('button', { name: 'Search ↗' }).click()
+  await page.getByRole('button', { name: 'Discover' }).click()
   await expect(page.getByText('2 websites')).toBeVisible()
   await expect(page.getByText('Already researched')).toBeVisible()
   await expect(page.getByRole('checkbox', { name: 'Select newco-example.com' })).toBeVisible()
 
   const nav = page.getByRole('navigation', { name: 'Shortcuts' })
   await nav.getByRole('button', { name: 'Signals' }).click()
-  await expect(page.getByTestId('sky-card')).toContainText(`${snap.modeA.signals.length} issues reviewed`)
+  await expect(page.getByTestId('signal-stages')).toContainText('15Research needed')
+  await expect(page.getByTestId('signal-stages')).toContainText('0Outreach ready')
+  await expect(page.getByTestId('signal-item')).toHaveCount(snap.modeA.signals.length)
+  await page.getByTestId('signal-item').first().locator('summary').click()
+  await expect(page.getByTestId('signal-item').first()).toContainText('untested competitor-reported claim')
   await nav.getByRole('button', { name: 'Prospects' }).click()
   await expect(page.getByTestId('sky-card')).toContainText('Rezora IO')
   await expect(page.getByRole('link', { name: 'Map view' })).toHaveAttribute('href', '/switchboard')

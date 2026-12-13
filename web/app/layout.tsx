@@ -9,7 +9,10 @@ export const metadata: Metadata = {
   title: { default: 'SwitchSignal', template: '%s · SwitchSignal' },
   description: 'Prove it before you pitch it. Evidence-first prospecting powered by Olostep.',
   robots: { index: false, follow: false },
-  icons: { icon: '/icon.svg' },
+  icons: { icon: '/icon.svg', shortcut: '/icon.svg', apple: '/icon.svg' },
+  manifest: '/manifest.webmanifest',
+  openGraph: { title: 'SwitchSignal', description: 'Prove it before you pitch it. Powered by Olostep.', siteName: 'SwitchSignal', type: 'website' },
+  twitter: { card: 'summary', title: 'SwitchSignal', description: 'Prove it before you pitch it. Powered by Olostep.' },
 }
 
 export const viewport: Viewport = { themeColor: '#06142f' }

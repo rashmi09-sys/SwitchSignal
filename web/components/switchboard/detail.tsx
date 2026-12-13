@@ -137,7 +137,7 @@ export function SwitchboardDetail({ company, node, board, onPick }: { company?: 
 
   const c = company!
   const ready = c.outcome === 'ready'
-  const tabs = ready ? [['caller', 'Caller test'], ['fit', 'Why it fits'], ['email', 'Email draft'], ['journey', 'Journey']] : [['why', c.outcome === 'skipped' ? 'Why it stopped' : c.outcome === 'waiting' ? 'What it needs' : 'Why it stopped'], ['fit', 'Assessment'], ['journey', 'Journey']]
+  const tabs = ready ? [['caller', 'Test answers'], ['fit', 'Why it fits'], ['email', 'Email draft'], ['journey', 'Journey']] : [['why', c.outcome === 'skipped' ? 'Why it stopped' : c.outcome === 'waiting' ? 'What it needs' : 'Why it stopped'], ['fit', 'Assessment'], ['journey', 'Journey']]
   const active = tabs.some(([k]) => k === tab) ? tab : tabs[0]![0]!
 
   return (

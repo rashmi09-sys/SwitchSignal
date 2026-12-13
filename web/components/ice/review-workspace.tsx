@@ -297,7 +297,7 @@ export function CallerPanel({ answers, unsupported, run, allowCustom = true }: {
 
   return (
     <div data-testid="caller-test">
-      <p className="mt-5 text-[10px] font-bold uppercase tracking-[1.6px] text-[#526986]">Caller test &nbsp; / &nbsp; {answered} answered · {declined} declined</p>
+      <p className="mt-5 text-[10px] font-bold uppercase tracking-[1.6px] text-[#526986]">Test answers &nbsp; / &nbsp; {answered} answered · {declined} declined</p>
       <div className="mb-4 mt-3 flex gap-1.5 max-[600px]:gap-1" role="listbox" aria-label="Caller questions">
         {saved.map((q, j) => {
           const t = topicOf(q.question)

@@ -7,6 +7,7 @@ import { liveRuns } from '@/lib/live'
 import { SkyHome, type SkyData } from '@/components/sky/sky-home'
 import { formatDate } from '@/lib/utils'
 import { founderVariations } from '../../src/lib/outreach/generate.ts'
+import { stageSignal, STAGE_LABEL } from '../../src/lib/signals/stages.ts'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'SwitchSignal' }
@@ -20,6 +21,11 @@ export default function Home() {
   const readyEntry = ready ? allEntries().find((e) => e.key === ready.key) : undefined
   const cold = readyEntry?.opportunity.outreach?.drafts.find((d) => d.channel === 'cold_email') ?? null
   const founder = readyEntry?.opportunity.outreach?.eligible && readyEntry.opportunity.proof ? founderVariations(readyEntry.opportunity) : null
+  const sigByUrl = new Map(snapshot.modeA.signals.map((x) => [x.issue.url, x]))
+  const staged = snapshot.modeA.screened.map((x) => {
+    const s = sigByUrl.get(x.url)
+    return stageSignal({ title: x.title, url: x.url, selfHosted: s?.selfHosted, linkedFixes: s?.linkedFixes, companyName: s?.company?.name ?? null, retestOutcome: s?.retest?.outcome ?? null, screenedReason: x.examined ? null : x.reason })
+  })
   const byDomain = Object.fromEntries(rows.map((r) => [r.domain, r]))
   const dir = snapshot.directory
   const runs = [...snapshot.runs, ...liveRuns()]
@@ -50,7 +56,14 @@ export default function Home() {
       listed: snapshot.modeA.listed,
       pain: snapshot.modeA.signals.filter((s) => s.assessment.buyingIntent.level !== 'none').length,
       qualified: snapshot.modeA.counts.qualified,
-      items: snapshot.modeA.signals.map((s) => ({ title: s.issue.title, url: s.issue.url, action: s.action ?? '' })),
+      stages: staged.reduce<Record<string, number>>((a, x) => ({ ...a, [x.stage]: (a[x.stage] ?? 0) + 1 }), {}),
+      items: snapshot.modeA.signals
+        .map((s) => {
+          const st = stageSignal({ title: s.issue.title, url: s.issue.url, selfHosted: s.selfHosted, linkedFixes: s.linkedFixes, companyName: s.company?.name ?? null, retestOutcome: s.retest?.outcome ?? null })
+          const tested = s.retest?.ran ? `run, ${String(s.retest.outcome).toLowerCase().replace(/_/g, ' ')}` : 'not run'
+          return { title: s.issue.title, url: s.issue.url, action: s.action ?? '', stage: st.stage, stageLabel: STAGE_LABEL[st.stage], summary: st.summary, categories: st.categories, layer: st.layer, reason: st.reason, next: st.next, tested }
+        })
+        .sort((a, b) => Number(a.stage === 'dismissed') - Number(b.stage === 'dismissed')),
     },
     prospects: board.companies.map((c) => ({ name: c.name, domain: c.domain, outcome: c.outcome, label: c.stateLabel, rows: c.rows, live: c.runId.startsWith('live:'), demo: !!c.demo })),
     proof: ready?.demo

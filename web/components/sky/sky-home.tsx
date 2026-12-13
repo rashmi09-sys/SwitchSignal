@@ -19,7 +19,13 @@ export interface SkyData {
   researchCredits: number
   budget: { maxPerRun: number; maxPerProspect: number }
   directory: { source: string; capturedAt: string; rows: DirRow[] }
-  signals: { listed: number; pain: number; qualified: number; items: Array<{ title: string; url: string; action: string }> }
+  signals: {
+    listed: number
+    pain: number
+    qualified: number
+    stages: Record<string, number>
+    items: Array<{ title: string; url: string; action: string; stage: string; stageLabel: string; summary: string; categories: string[]; layer: string; reason: string; next: string | null; tested: string }>
+  }
   prospects: Array<{ name: string; domain: string; outcome: string; label: string; rows: number; live: boolean; demo: boolean }>
   proof: { company: string; run: string; token: string | null; answers: AgentAnswer[]; notice: string } | null
   email: {
@@ -173,7 +179,7 @@ export function SkyHome({ data }: { data: SkyData }) {
       </header>
 
       <main className="mx-auto mt-[11vh] w-[88%] max-w-[818px] pb-16 max-[600px]:mt-[9vh] max-[600px]:w-[91%]">
-        <h1 className="mx-auto mb-[35px] max-w-[310px] text-center font-display text-[38px] font-bold leading-[1.06] tracking-[-0.065em] sm:max-w-none sm:text-[clamp(35px,4.5vw,62px)]">Who are you looking for?</h1>
+        <h1 className="mx-auto mb-[35px] max-w-[310px] text-center font-display text-[38px] font-bold leading-[1.06] tracking-[-0.065em] sm:max-w-none sm:text-[clamp(35px,4.5vw,62px)]">Find your competitor&rsquo;s next unhappy customer.</h1>
 
         <form
           onSubmit={(e) => { e.preventDefault(); search(term) }}
@@ -184,20 +190,16 @@ export function SkyHome({ data }: { data: SkyData }) {
             value={term}
             onChange={(e) => setTerm(e.target.value)}
             aria-label="Search companies by name, website or service"
-            placeholder="Companies, websites or who you sell to…"
+            placeholder="Search companies, industries or domains..."
             autoComplete="off"
             className="min-w-0 flex-1 bg-transparent text-[17px] text-[#142f4f] outline-none placeholder:text-[#7b8ea8] max-[600px]:text-[16px]"
           />
-          <button className="rounded-[17px] bg-[#071d3b] px-[21px] py-[13px] text-[15px] font-bold text-white hover:text-[#b8e9ff] max-[600px]:px-3 max-[600px]:text-[14px]">Search ↗</button>
+          <button className="rounded-[17px] bg-[#071d3b] px-[21px] py-[13px] text-[15px] font-bold text-white hover:text-[#b8e9ff] max-[600px]:px-3 max-[600px]:text-[14px]">Discover</button>
         </form>
 
-        <div className="my-3.5 flex flex-wrap items-center justify-center gap-2.5 text-[13px] max-[600px]:gap-2 max-[600px]:text-[12px]">
-          Try
-          {[['Voice AI', 'voice ai'], ['Healthcare', 'healthcare']].map(([l, v]) => (
-            <button key={l} onClick={() => search(v!)} className="text-[#355678] underline underline-offset-[3px]">{l}</button>
-          ))}
-          <button onClick={() => search('')} className="text-[#355678] underline underline-offset-[3px]">All {data.directory.rows.length} companies</button>
-          <button onClick={() => openNewResearch('')} className="text-[#355678] underline underline-offset-[3px]">CSV or domains</button>
+        <div className="my-3.5 flex flex-wrap items-center justify-center gap-2 text-[13px] max-[600px]:text-[12px]">
+          <button type="button" onClick={() => search('')} className="cursor-pointer rounded-full border border-[#cfe0f1] bg-white/70 px-3.5 py-1.5 font-semibold text-[#355678] hover:border-[#4c95cd] hover:text-[#0c264e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4c95cd]">Browse companies</button>
+          <button type="button" onClick={() => openNewResearch('')} className="cursor-pointer rounded-full border border-[#cfe0f1] bg-white/70 px-3.5 py-1.5 font-semibold text-[#355678] hover:border-[#4c95cd] hover:text-[#0c264e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4c95cd]">Import</button>
         </div>
 
         <nav aria-label="Shortcuts" className="mx-auto mb-[45px] mt-5 flex flex-wrap justify-center gap-[5px] max-[600px]:mb-[34px] max-[600px]:mt-6 max-[600px]:justify-between max-[600px]:gap-0">
@@ -321,12 +323,34 @@ export function SkyHome({ data }: { data: SkyData }) {
           )}
 
           {panel === 'signals' && (
-            <Card title={`${data.signals.items.length} issues reviewed`} onClose={() => setPanel(null)} caption={<>From {data.signals.listed} saved issues · {data.signals.pain} real problems · No confirmed buyers · <Link href="/discover" className="underline">All signals</Link></>}>
-              {data.signals.items.map((s) => (
-                <a key={s.url} href={s.url} target="_blank" rel="noreferrer noopener" className={hit}>
-                  <strong className="min-w-0 flex-1 text-[16px] max-[600px]:text-[14px]">{s.title}<small className="mt-1.5 block text-[13px] font-normal text-[#536783]">{s.action}</small></strong>↗
-                </a>
-              ))}
+            <Card title="Competitor signals" onClose={() => setPanel(null)} caption={<>{data.signals.listed} public issues re-checked with the stage rules · Before: 0 qualified, no stages · <Link href="/discover" className="underline">All signals</Link></>}>
+              <div className="mt-2 grid grid-cols-4 gap-2 max-[600px]:grid-cols-2" data-testid="signal-stages">
+                {[['research_needed', 'Research needed'], ['opportunity', 'Opportunity'], ['outreach_ready', 'Outreach ready'], ['dismissed', 'Dismissed']].map(([k, l]) => (
+                  <div key={k} className="rounded-2xl bg-[#eef6ff] px-3 py-2.5"><strong className="block font-display text-[24px] leading-none">{data.signals.stages[k!] ?? 0}</strong><span className="text-[12px] font-semibold text-[#536783]">{l}</span></div>
+                ))}
+              </div>
+              <div className="mt-3 divide-y divide-[#0c264e]/10">
+                {data.signals.items.map((s) => (
+                  <details key={s.url} className="group py-3" data-testid="signal-item">
+                    <summary className="flex cursor-pointer list-none items-start gap-3 rounded-lg hover:bg-[#f3f8ff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4c95cd]">
+                      <span className="min-w-0 flex-1">
+                        <strong className="block text-[15px] max-[600px]:text-[14px]">{s.summary}</strong>
+                        <span className="mt-1.5 flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                          <span className={cn('rounded-full px-2 py-0.5', s.stage === 'dismissed' ? 'bg-[#eef1f5] text-[#5d6f86]' : 'bg-[#e1f0ff] text-[#0c4f9c]')}>{s.stageLabel}</span>
+                          {s.categories.map((c) => <span key={c} className="rounded-full border border-[#d7e3f0] px-2 py-0.5 text-[#455c78]">{c}</span>)}
+                        </span>
+                      </span>
+                      <span aria-hidden="true" className="mt-1 text-[#7b8ea8] transition group-open:rotate-90">›</span>
+                    </summary>
+                    <div className="mt-2 space-y-1.5 pl-0.5 text-[13px] text-[#455c78]">
+                      <p><b className="text-[#142f4f]">Why:</b> {s.reason}</p>
+                      <p><b className="text-[#142f4f]">Where:</b> {s.layer} · <b className="text-[#142f4f]">Olostep test:</b> {s.tested}</p>
+                      {s.next && <p><b className="text-[#142f4f]">Next:</b> {s.next}. Needs live mode with your Olostep key; nothing was researched for this issue in the saved data.</p>}
+                      <p><b className="text-[#142f4f]">Original:</b> <a href={s.url} target="_blank" rel="noreferrer noopener" className="underline">{s.title} ↗</a> <span className="text-[#7b8ea8]">· untested competitor-reported claim</span></p>
+                    </div>
+                  </details>
+                ))}
+              </div>
             </Card>
           )}
 

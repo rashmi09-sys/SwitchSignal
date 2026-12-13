@@ -1,4 +1,4 @@
-# Status (updated 2026-12-12, Phase 3: web app)
+# Status (updated 2026-12-13, Phase 4: frontend redesign)
 
 Labels: **Live-captured** (real page fetched through the Olostep connected tool, saved, parsed by our code) · **Offline tested** · **Implemented, unverified** · **Partial** · **Blocked** · **Not started**
 
@@ -21,8 +21,12 @@ Important distinction: every live result below came through the **Olostep MCP co
 | Batch orchestration and duplicate guard | Offline tested | `src/lib/olostep/batches.ts`: every submission recorded before the POST; same URL set reuses the batch; URLs in an unfinished or unknown batch cannot be resubmitted. Both live incidents are regression tests. Not yet used by a live run |
 | Customer-site proof (agent knowledge) | **Live-captured** | Rezora IO on thegoodhartgroup.com (illustrative): 49 verified sections, 5 caller questions answered with citations, 1 declined |
 | Business relevance assessment | Offline tested on real captures | `src/lib/research/relevance.ts`; runs before recipe selection, costs nothing |
-| Supabase | Partial | Schema only |
-| Frontend (web/) | **Built, captured mode** | 10 console routes + proof page; 12 Playwright tests on the production build; live mode wired but never run (no credits authorized). See docs/WEB_APP.md |
+| Supabase | Partial | Schema only. Proof sharing goes through a `SharingStore` interface; only the file backend exists, any other backend fails closed |
+| Frontend (web/) | **Built, captured mode (Phase 4 redesign)** | Switchboard + 10 console routes + proof page; 18 Playwright tests on the production build; live results render through the same contracts (tested with a mocked transport); live mode never run against the real API (no credits authorized). See docs/WEB_APP.md |
+
+## Phase 4: frontend redesign (0 credits)
+
+Redesigned from the approved Switchboard reference: forest / ivory / lime tokens, Space Grotesk, DM Sans and DM Mono, horizontal navigation, and the interactive Switchboard as the new home. The Switchboard, proof page, Proof Lab, workspace, Prospects, Discover, Outreach and New Research were rebuilt. Outreach now links each sentence to the generator's recorded evidence when the text matches word for word, and never invents a mapping. Live results stored by `/api/research` now appear in the app, labelled Live run. Proof sharing persistence sits behind a fail-closed store interface. Checks: 122/122 engine tests, 18/18 Playwright, TypeScript, ESLint and the production build are clean; no console errors or horizontal overflow from 375 to 1920 px. No Olostep calls, no deployment, nothing sent.
 
 ## Phase 3: web app (0 credits)
 

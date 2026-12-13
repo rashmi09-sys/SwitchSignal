@@ -159,12 +159,12 @@ export function AppShell({ info, search, names, children }: { info: ShellInfo; s
               <span className="font-display text-[14px] font-bold tabular">{info.balance.value.toLocaleString('en-US')}</span>
               <span className="text-[10.5px] text-white/60">credits · {info.balance.asOf}</span>
             </Link>
-            <Link href="/settings#data-mode" title={info.modeReason} className="hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/20 px-3 text-[13px] text-white/85 hover:border-white/40 sm:inline-flex">
+            <Link href="/settings#data-mode" title={info.modeReason} className="hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/20 px-3 text-[13px] text-white/85 hover:border-white/40 sm:inline-flex lg:hidden xl:inline-flex">
               <span className={cn('size-2 rounded-full', info.mode === 'live' ? 'bg-lime' : 'bg-white/45')} aria-hidden="true" />
               {info.mode === 'live' ? 'Live research' : 'Captured demo'}
             </Link>
-            <button onClick={() => setResearchOpen(true)} className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-forest-dark bg-lime px-4 text-[14px] font-semibold text-forest shadow-[0_2px_0_#102e28] transition-transform hover:-translate-y-px active:translate-y-0">
-              <Plus className="size-4" /> <span className="hidden sm:inline">New research</span>
+            <button onClick={() => setResearchOpen(true)} aria-label="New research" className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-forest-dark bg-lime px-4 text-[14px] font-semibold text-forest shadow-[0_2px_0_#102e28] transition-transform hover:-translate-y-px active:translate-y-0">
+              <Plus className="size-4" /> <span className="hidden sm:inline lg:hidden xl:inline">New research</span>
             </button>
             <div className="hidden lg:block">
               <WorkspaceMenu pathname={pathname} />

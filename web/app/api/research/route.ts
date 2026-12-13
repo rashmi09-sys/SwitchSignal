@@ -85,6 +85,14 @@ export async function POST(req: Request) {
       intent: o.assessment?.buyingIntent.level ?? 'none',
       credits: `${s.actual} credits reported by Olostep, ${s.estimatedUnreported} estimated, ${s.ambiguousCalls} possibly billed`,
       ...(balance !== undefined ? { balance } : {}),
+      // Unsent drafts only, never sent. Shown inline because live results are not stored.
+      outreach: o.outreach
+        ? {
+            eligible: o.outreach.eligible,
+            reason: o.outreach.reason,
+            drafts: (o.outreach.variations ?? []).map((v) => ({ label: v.label, channel: v.channel, subject: v.subject, body: v.body, passed: v.validation.every((c) => c.passed) })),
+          }
+        : null,
     })
   } catch (e) {
     if (evalKey) await settle(evalStore(), evalKey, null, false, 'stopped with an error').catch(() => {})

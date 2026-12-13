@@ -12,7 +12,7 @@ export const CREDIT_ESTIMATES: Record<string, { credits: number | null; basis: s
   'GET retrieve': { credits: 0, basis: 'Retrieving stored content. Assumed free, not documented' },
   'GET user/credits/info': { credits: 0, basis: 'Account information. Assumed free' },
   'POST answers': { credits: 20, basis: 'Olostep docs: 20 credits per Answers request' },
-  'POST searches': { credits: 5, basis: 'Olostep: search returns links for 5 credits' },
+  'POST searches': { credits: 15, basis: 'Olostep docs (searches/create): 15 base credits per search without scrape_options; billed 15 live on 2026-12-13' },
 }
 
 export function estimateFor(method: 'GET' | 'POST', path: string, body?: unknown): { credits: number | null; basis: string } {

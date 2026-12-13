@@ -61,7 +61,7 @@ export function domainsIn(text: string): string[] {
 }
 
 type Step = { domain: string; status: 'queued' | 'running' | 'done' | 'error' | 'cancelled'; note?: string }
-type LiveResult = { ok: true; domain?: string; state: string; summary: string; technical: string; relevance: string; intent: string; credits: string; rows?: number } | { ok: false; error: string }
+type LiveResult = { ok: true; domain?: string; state: string; summary: string; technical: string; relevance: string; intent: string; credits: string; rows?: number; outreach?: { eligible: boolean; reason: string; drafts: Array<{ label: string; channel: string; subject: string | null; body: string; passed: boolean }> } | null } | { ok: false; error: string }
 type EvalStatus = { evaluation: boolean; total?: number; spent?: number; remaining?: number; perRun?: number; busy?: boolean; error?: string }
 type Source = 'demo' | 'shared' | 'own'
 type OwnStatus = { available: boolean; connected: boolean; credits?: number; allowUsage?: boolean | null; error?: string }
@@ -191,6 +191,7 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
         if (r.ok) {
           track('Research completed', { source, state: String(r.state) })
           if (r.technical === 'VERIFIED') track('Proof verified', { source })
+          if (r.outreach?.drafts.length) track('Outreach generated', { data: 'live', source })
           if (source === 'own') trackOnce('First personal-key research', 'ss-own-first')
         }
         if (r.ok && source === 'own' && typeof body.balance === 'number') setOwn((o) => (o ? { ...o, credits: body.balance } : o))
@@ -211,7 +212,7 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
     setWebRunning(true)
     setWeb(null)
     try {
-      const res = await fetch('/api/discover', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ profile, limit, confirmMaxCredits: 5, source }), ...(source === 'shared' && !evalMode ? { headers: { 'content-type': 'application/json', 'x-switchsignal-operator': token } } : {}) })
+      const res = await fetch('/api/discover', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ profile, limit, confirmMaxCredits: 15, source }), ...(source === 'shared' && !evalMode ? { headers: { 'content-type': 'application/json', 'x-switchsignal-operator': token } } : {}) })
       const b = await res.json()
       if (!res.ok) setWeb({ error: b.error ?? `Request failed (${res.status})` })
       else if (source === 'own' && typeof b.balance === 'number') setOwn((o) => (o ? { ...o, credits: b.balance } : o))
@@ -337,8 +338,8 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
               <Search className="size-3.5" /> Discover
             </Button>
             {ready && ctx.liveSearch && (
-              <Button type="button" disabled={!icp.trim() || webRunning || (sharedEval && (evalStatus?.remaining ?? 0) < 5) || (source === 'shared' && !evalMode && token.length < 24)} onClick={webDiscover} data-testid="nr-web-discover" className="ml-2">
-                {webRunning ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5" />} Search the live web · 5 credits
+              <Button type="button" disabled={!icp.trim() || webRunning || (sharedEval && (evalStatus?.remaining ?? 0) < 15) || (source === 'shared' && !evalMode && token.length < 24)} onClick={webDiscover} data-testid="nr-web-discover" className="ml-2">
+                {webRunning ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5" />} Search the live web · 15 credits
               </Button>
             )}
             {web && ('error' in web ? (
@@ -483,6 +484,13 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
                     <span className="mt-1 block rounded-[10px] bg-[#f7faff] px-2.5 py-2 text-[12.5px] text-ink-2" data-testid="nr-live-result">
                       <span className="block">{last.summary}</span>
                       <span className="mt-1 block text-muted">Proof check: {last.technical.replace(/_/g, ' ').toLowerCase()} · relevance: {last.relevance} · intent: {last.intent}{last.rows !== undefined ? ` · ${last.rows} verified sections` : ''}</span>
+                      {last.outreach && last.outreach.drafts.length > 0 && (
+                        <details className="mt-1.5" data-testid="nr-live-outreach">
+                          <summary className="cursor-pointer font-semibold text-[#115795]">{last.outreach.drafts.length} unsent outreach drafts · {last.outreach.drafts.filter((d) => d.passed).length} pass every check · nothing is sent</summary>
+                          <p className="mt-1 whitespace-pre-line text-ink-2">{last.outreach.drafts[0]!.subject ? <b className="block">{last.outreach.drafts[0]!.subject}</b> : null}{last.outreach.drafts[0]!.body}</p>
+                        </details>
+                      )}
+                      {last.outreach && !last.outreach.drafts.length && <span className="mt-1 block text-muted">Outreach: {last.outreach.reason}</span>}
                     </span>
                   )}
                   {s.status === 'done' && !inline && <Link href={`/prospects/${s.domain}`} onClick={() => onOpenChange(false)} className="block text-[12px] font-bold text-[#115795]">Open the live result ↗</Link>}

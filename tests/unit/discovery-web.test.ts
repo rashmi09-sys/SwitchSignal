@@ -32,7 +32,7 @@ test('discovery: one search call through the ledger; refused when the budget is 
     calls.push(u)
     return new Response(JSON.stringify({ id: 'search_1', result: { links } }), { status: 200, headers: { 'content-type': 'application/json' } })
   }
-  const ledger = new CreditLedger({ maxPerRun: 10, maxPerProspect: 10 })
+  const ledger = new CreditLedger({ maxPerRun: 20, maxPerProspect: 20 })
   const client = new OlostepClient({ apiKey: 'mock', ledger, runId: 't', fetcher, sleep: async () => {} })
   const r = await discoverCompanies(client, 'AI voice agents for dental clinics', { limit: 20 })
   assert.equal(r.searched, true)

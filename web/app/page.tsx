@@ -33,7 +33,7 @@ export default function Home() {
   const data: SkyData = {
     mode: mode.mode,
     modeReason: mode.reason,
-    searchCredits: 5,
+    searchCredits: 15,
     researchCredits: 7,
     budget: { maxPerRun: mode.budget.maxPerRun, maxPerProspect: mode.budget.maxPerProspect },
     directory: {

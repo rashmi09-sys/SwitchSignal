@@ -14,7 +14,7 @@ test('ICP reaches the Olostep search body as the query, with preferences', async
   assert.match(q, /AI voice agent companies serving healthcare and real estate businesses in United States/)
   const bodies: string[] = []
   const fetcher = async (_u: string, init?: RequestInit) => { bodies.push(String(init?.body)); return new Response(JSON.stringify({ id: 's', result: { links: [] } }), { status: 200, headers: { 'content-type': 'application/json' } }) }
-  const client = new OlostepClient({ apiKey: 'mock', ledger: new CreditLedger({ maxPerRun: 10, maxPerProspect: 10 }), runId: 't', fetcher, sleep: async () => {} })
+  const client = new OlostepClient({ apiKey: 'mock', ledger: new CreditLedger({ maxPerRun: 20, maxPerProspect: 20 }), runId: 't', fetcher, sleep: async () => {} })
   await discoverCompanies(client, q, { limit: 10 })
   assert.match(JSON.parse(bodies[0]!).query, /healthcare and real estate/)
 })

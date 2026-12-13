@@ -1,17 +1,17 @@
 # Interaction audit (13 Dec 2026)
 
-A script opened 12 routes of the production build at 1440 px, reloaded the page before each control, clicked every visible button, link, tab, option, checkbox and disclosure (up to 70 per page), and recorded what happened.
+A script opened 12 routes of the production build at 1440 px, reloaded the page before each control, clicked every visible button, link, tab, option, checkbox and disclosure (up to 70 per page), and compared the page text, URL, downloads and open/selected state before and after.
 
 - Controls clicked: **385**
-- Outcomes: NO 24, navigated 149, UI 146, download 5, disabled 4, external 57
-- Click failures: **0**. Browser console errors: **0**. Every enabled control has a pointer cursor.
-- 24 clicks showed no change. Each was checked by hand: they select something that is already selected (default tab, current page, selected company, default question) or reorder a table without changing its text (sort headers, verified to reorder). None is a dead control.
-- Disabled controls are intentional: live research and "Run with Olostep" need live mode and a spending confirmation.
+- Outcomes: navigated 149, UI changed 148, download 5, external link 57, disabled 4, no visible change 22
+- Click failures: **0**. Browser console errors: **0**. Every enabled control shows a pointer cursor.
+- Each "no visible change" was checked by hand. Every one selects what is already selected (the current page, the default tab, the selected company, the default question, the current sort). None is a dead control.
+- The 4 disabled controls are intentional: live actions need live mode, an Olostep key and a spending confirmation.
 
-| Route | Controls | No visible change (explained above) |
+| Route | Controls | No visible change |
 |---|---|---|
 | / | 17 | 1 |
-| /prospects | 36 | 9 |
+| /prospects | 36 | 7 |
 | /prospects/rezora.io | 20 | 1 |
 | /switchboard | 39 | 3 |
 | /discover | 68 | 3 |
@@ -22,3 +22,28 @@ A script opened 12 routes of the production build at 1440 px, reloaded the page 
 | /credits | 9 | 0 |
 | /settings | 10 | 0 |
 | /overview | 35 | 0 |
+
+Already-selected controls:
+
+- /: SwitchSignal home
+- /prospects: SwitchSignal home
+- /prospects: Prospects
+- /prospects: Review Rezora ↗
+- /prospects: Table
+- /prospects: Sections
+- /prospects: Rezora IO rezora.io Verified 49
+- /prospects: Areas
+- /prospects/rezora.io: Overview
+- /switchboard: Rezora IO: Ready
+- /switchboard: Test answers
+- /switchboard: Service areas
+- /discover: Signals · 161
+- /discover: Examined signals 24
+- /discover: All 24
+- /proof-lab: Proof lab
+- /proof-lab: Service areas
+- /outreach?prospect=rezora.io: R Rezora IO 4 drafts
+- /outreach?prospect=rezora.io: Cold email
+- /preview/<token>: Areas
+- /preview/<token>: cURL
+- /activity: Olostep requests

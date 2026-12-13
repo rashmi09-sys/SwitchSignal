@@ -227,7 +227,7 @@ npm run web:build
 npm run test:e2e -w switchsignal-web   # 26 Playwright tests
 ```
 
-An interaction audit clicked all 385 visible controls across 12 routes of the production build: no failed clicks, no console errors (`docs/INTERACTION_AUDIT.md`).
+An interaction audit clicked all 385 visible controls across 12 routes of the production build: no failed clicks, no console errors, no dead controls (`docs/INTERACTION_AUDIT.md`).
 
 Tests cover discovery parsing and counts, dedupe and directory filtering, search cost refusal before the network, proof selection on the real 2,439-URL map, the 49/7 verification, the caller test and refusal, outreach grounding, subject lines, banned openers, closing questions, best/worst wording, meeting times, disclosures, the credit ledger, duplicate batches, proof approval and revocation, partial results, CSV import and cancellation. Pages were checked for horizontal overflow at 1920, 1440, 1280, 1024, 768, 390 and 375 px.
 

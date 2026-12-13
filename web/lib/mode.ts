@@ -17,6 +17,8 @@ export interface ModeInfo {
   evaluation: boolean
   /** Visitors may connect their own Olostep key (a session-cookie secret is available). */
   ownKey: boolean
+  /** Where the "Get 500 free Olostep credits" button points. */
+  signupUrl: string
 }
 
 /** Live research never spends more than this per request, whatever the environment says. */
@@ -45,5 +47,13 @@ export function modeInfo(env: NodeJS.ProcessEnv = process.env): ModeInfo {
     budget,
     evaluation,
     ownKey: ownKeyAvailable(env),
+    signupUrl: signupUrl(env),
   }
+}
+
+/** OLOSTEP_REFERRAL_URL when Olostep issues an attributed link; until then the signup page tagged as SwitchSignal traffic. */
+export function signupUrl(env: NodeJS.ProcessEnv = process.env): string {
+  const u = env.OLOSTEP_REFERRAL_URL?.trim()
+  if (u && /^https:\/\/([a-z0-9-]+\.)*olostep\.com\//i.test(u)) return u
+  return 'https://www.olostep.com/auth?utm_source=switchsignal&utm_medium=referral&utm_campaign=agents_at_work'
 }

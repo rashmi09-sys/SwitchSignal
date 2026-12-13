@@ -1,3 +1,4 @@
+import { TrackOnMount } from '@/components/analytics/site-analytics'
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { entryForDomain, prospectRows, runById } from '@/lib/data'
@@ -32,6 +33,7 @@ export default function OutreachPage() {
   prospects.sort((a, b) => Number(b.eligible) - Number(a.eligible))
   return (
     <div className="space-y-6">
+      <TrackOnMount event="Outreach generated" props={{ data: 'saved', where: 'outreach' }} />
       <PageHeader
         eyebrow="Outreach"
         title="Every sentence, backed by evidence."

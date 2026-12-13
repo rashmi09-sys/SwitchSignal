@@ -8,6 +8,7 @@ import { Button, ButtonLink } from '@/components/ui/button'
 import { matchIcp, buildDiscoveryQuery, SUGGESTED_ICPS, ICP_LABEL, type IcpFit } from '../../../src/lib/discovery/icp.ts'
 import { Notice } from '@/components/ui/states'
 import { cn } from '@/lib/utils'
+import { track, trackOnce } from '@/lib/analytics'
 
 export interface ResearchContext {
   mode: 'captured' | 'live'
@@ -23,6 +24,8 @@ export interface ResearchContext {
   evaluation?: boolean
   /** Visitors can connect their own Olostep key on this server. */
   ownKey?: boolean
+  /** Olostep signup link: OLOSTEP_REFERRAL_URL, or the signup page with SwitchSignal UTM tags. */
+  signupUrl?: string
 }
 
 /** Opens the New Research dialog from anywhere, optionally with a website filled in. */
@@ -59,7 +62,7 @@ type LiveResult = { ok: true; domain?: string; state: string; summary: string; t
 type EvalStatus = { evaluation: boolean; total?: number; spent?: number; remaining?: number; perRun?: number; busy?: boolean; error?: string }
 type Source = 'demo' | 'shared' | 'own'
 type OwnStatus = { available: boolean; connected: boolean; credits?: number; allowUsage?: boolean | null; error?: string }
-export const OLOSTEP_SIGNUP = 'https://www.olostep.com/auth'
+export const OLOSTEP_SIGNUP = 'https://www.olostep.com/auth?utm_source=switchsignal&utm_medium=referral&utm_campaign=agents_at_work'
 type WebFound = { domain: string; title: string | null; description: string | null; fit: IcpFit | null }
 const LIMITS = [5, 10, 20] as const
 
@@ -93,7 +96,10 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
     try {
       const res = await fetch('/api/own-key', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ apiKey: keyInput }) })
       const b = await res.json()
-      if (res.ok) setOwn({ available: true, ...b })
+      if (res.ok) {
+        setOwn({ available: true, ...b })
+        track('Personal key connected')
+      }
       else setKeyError(b.error ?? `Request failed (${res.status})`)
     } catch {
       setKeyError('The server could not be reached. Nothing was saved.')
@@ -131,6 +137,7 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
   const profile = { sellerWebsite: seller.trim(), icp: icp.trim(), prefs }
   function discover() {
     if (!icp.trim()) return
+    track('ICP submitted', { search: 'saved', prefs: Object.values(prefs).some((v) => v.trim()) })
     const rows = (ctx.directory ?? []).map((r) => ({ ...r, fit: matchIcp(r.oneLiner ?? '', profile) }))
     const rank = { match: 0, partial: 1, unknown: 2, not_a_match: 3 } as const
     setFound(rows.filter((r) => r.fit.verdict === 'match' || r.fit.verdict === 'partial').sort((a, b) => rank[a.fit.verdict] - rank[b.fit.verdict]).slice(0, limit))
@@ -178,6 +185,11 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
         const body = await res.json()
         const r: LiveResult = res.ok ? { ok: true, ...body } : { ok: false, error: body.error ?? `Request failed (${res.status})` }
         setLast(r)
+        if (r.ok) {
+          track('Research completed', { source, state: String(r.state) })
+          if (r.technical === 'VERIFIED') track('Proof verified', { source })
+          if (source === 'own') trackOnce('First personal-key research', 'ss-own-first')
+        }
         if (r.ok && source === 'own' && typeof body.balance === 'number') setOwn((o) => (o ? { ...o, credits: body.balance } : o))
         if (r.ok) set(i, { status: 'done', note: `${r.state.replace(/_/g, ' ').toLowerCase()} · ${r.credits}` })
         else if (res.status >= 400 && res.status < 500) {
@@ -200,6 +212,8 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
       const b = await res.json()
       if (!res.ok) setWeb({ error: b.error ?? `Request failed (${res.status})` })
       else if (source === 'own' && typeof b.balance === 'number') setOwn((o) => (o ? { ...o, credits: b.balance } : o))
+      if (res.ok) track('ICP submitted', { search: 'live', source })
+      if (res.ok) track('Live search completed', { source, results: (b.candidates ?? []).length })
       if (res.ok) setWeb({ query: b.query, credits: b.credits, items: (b.candidates ?? []).slice(0, limit).map((c: { domain: string; title: string | null; description: string | null }) => ({ ...c, fit: b.fit?.[c.domain] ?? null })) })
     } catch {
       setWeb({ error: 'The server could not be reached. Nothing more was run.' })
@@ -262,11 +276,11 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
               <span className="block space-y-2" data-testid="own-key-connect">
                 <span className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-semibold text-[#0c4f9c]">Use your own Olostep credits</span>
-                  <a href={OLOSTEP_SIGNUP} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full bg-electric px-3 py-1 text-[12.5px] font-bold text-white hover:opacity-90" data-testid="olostep-signup">Get 500 free Olostep credits <ArrowRight className="size-3" /></a>
+                  <a href={ctx.signupUrl ?? OLOSTEP_SIGNUP} target="_blank" rel="noopener" onClick={() => track('Olostep signup clicked', { where: 'new-research' })} className="inline-flex items-center gap-1 rounded-full bg-electric px-3 py-1 text-[12.5px] font-bold text-white hover:opacity-90" data-testid="olostep-signup">Get 500 free Olostep credits <ArrowRight className="size-3" /></a>
                 </span>
                 <span className="flex gap-2">
                   <input type="password" aria-label="Olostep API key" value={keyInput} onChange={(e) => setKeyInput(e.target.value)} placeholder="Paste your Olostep API key" autoComplete="off" spellCheck={false} className="h-8 min-w-0 flex-1 rounded-full border border-line-strong bg-white px-3 text-[13px] outline-none focus:border-electric" />
-                  <Button type="button" size="sm" variant="primary" disabled={keyBusy || keyInput.trim().length < 16} onClick={connectKey} data-testid="own-key-connect-btn">{keyBusy && <Loader2 className="size-3.5 animate-spin" />} Connect</Button>
+                  <Button type="button" size="sm" variant="primary" disabled={keyBusy || keyInput.trim().length < 16} onClick={() => { track('Connect Olostep clicked'); connectKey() }} data-testid="own-key-connect-btn">{keyBusy && <Loader2 className="size-3.5 animate-spin" />} Connect</Button>
                 </span>
                 {keyError && <span className="block text-bad" role="alert">{keyError}</span>}
                 <span className="block text-[11.5px] text-muted">No credit card required, per Olostep’s pricing. Your key is checked with Olostep on our server and kept only in an encrypted cookie for this browser session (2 hours). It is never stored, logged or shown, and your runs never use the shared hackathon credits.</span>

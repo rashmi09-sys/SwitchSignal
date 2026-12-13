@@ -8,6 +8,7 @@ import type { AgentAnswer } from '../../../src/lib/agent/answer.ts'
 import { Logo } from '@/components/shell/logo'
 import { NewResearchDialog, openNewResearch, domainsIn, type ResearchContext } from '@/components/shell/new-research'
 import { cn } from '@/lib/utils'
+import { track } from '@/lib/analytics'
 
 type Panel = 'search' | 'signals' | 'prospects' | 'proof' | 'email' | 'history'
 interface DirRow { name: string; domain: string | null; website: string | null; oneLiner: string | null; status: string | null; ycUrl: string | null; researched: { state: string; verified: boolean; intent: string } | null }
@@ -131,9 +132,11 @@ export function SkyHome({ data }: { data: SkyData }) {
 
   function show(p: Panel) {
     setPanel(p)
+    track(p === 'email' ? 'Outreach generated' : 'Demo started', p === 'email' ? { data: 'saved', where: 'home' } : { panel: String(p) })
     requestAnimationFrame(() => out.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }))
   }
   function openStage(label: string) {
+    track('Demo started', { panel: label.toLowerCase() })
     if (label === 'Discover') search('')
     else if (label === 'Research') show('prospects')
     else if (label === 'Build') router.push('/proof-lab')

@@ -288,6 +288,26 @@ Live runs use the same Olostep client and research pipeline as everything else. 
 
 Hosting it yourself: set `OLOSTEP_API_KEY` and `SWITCHSIGNAL_EVAL=on` and connect a private Blob store (`BLOB_READ_WRITE_TOKEN`) for hackathon credits. Personal keys need a server secret: `SWITCHSIGNAL_SESSION_SECRET`, or else one derived from the Blob token.
 
+## Measuring whether SwitchSignal brings customers to Olostep
+
+The production site uses Vercel Web Analytics (cookie-free; SwitchSignal stores no IP addresses or visitor identifiers). Page views and unique visitors come from Vercel. The app adds these custom events, which carry only fixed labels such as `source: own` and never an API key, a typed website, a search text or anything personal:
+
+| Event | When |
+|---|---|
+| Visit source | Once per browser session: `linkedin`, `x`, `community`, `search`, `direct` or `other`, from UTM tags or the referring site |
+| Demo started | A saved-demo panel or the proof lab is opened |
+| ICP submitted | Discover is run on an ideal customer description (saved or live) |
+| Live search completed | A live Olostep search returns |
+| Research completed / Proof verified | A live research run finishes / its proof passes verification |
+| Outreach generated | Drafts are produced from the saved proof |
+| Olostep signup clicked | The "Get 500 free Olostep credits" button is clicked |
+| Connect Olostep clicked / Personal key connected | A visitor tries / succeeds in connecting their own key |
+| First personal-key research | A browser's first successful run on its own key |
+
+A signup click is a click, not a signup: only Olostep's referral reporting can confirm signups. The button points to `OLOSTEP_REFERRAL_URL` when set (any olostep.com link), otherwise to Olostep's signup page tagged `utm_source=switchsignal&utm_medium=referral&utm_campaign=agents_at_work`.
+
+Only switchsignal.vercel.app is counted: previews, local builds and obvious bots send nothing. Open `/?internal=1` once in a browser to stop counting your own visits (`/?internal=0` undoes it). When sharing, tag links, for example `?utm_source=linkedin`, `?utm_source=x` or `?utm_source=community`.
+
 ## Quick start (no credentials, spends nothing)
 
 Needs Node 22.18 or later.
@@ -317,7 +337,7 @@ Operator-only live research from the web app (no public budget) needs `SWITCHSIG
 ## Testing and reproducibility
 
 ```sh
-npm run check            # typecheck + 147 engine tests (126 SwitchSignal + the starter's 21)
+npm run check            # typecheck + 151 engine tests (130 SwitchSignal + the starter's 21)
 npm run web:check        # TypeScript + ESLint for the web app
 npm run web:build
 npm run test:e2e -w switchsignal-web   # 26 Playwright tests

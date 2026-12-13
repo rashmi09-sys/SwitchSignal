@@ -1,3 +1,4 @@
+import { TrackOnMount } from '@/components/analytics/site-analytics'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { Briefcase, Eye, FileText, Tags, TriangleAlert } from 'lucide-react'
@@ -44,6 +45,7 @@ export default async function ProofLabPage({ searchParams }: { searchParams: Pro
 
   return (
     <div className="space-y-7">
+      <TrackOnMount event="Demo started" props={{ panel: 'proof-lab' }} />
       <PageHeader
         eyebrow="Proof Lab"
         title="See what we built for them."

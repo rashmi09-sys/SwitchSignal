@@ -2,7 +2,7 @@ import { cn } from '@/lib/utils'
 
 export function Panel({ className, children, as: As = 'section', ...rest }: { className?: string; children: React.ReactNode; as?: 'section' | 'div' | 'article' } & React.HTMLAttributes<HTMLElement>) {
   return (
-    <As className={cn('rounded-lg border border-line bg-surface', className)} {...rest}>
+    <As className={cn('overflow-hidden rounded-2xl border border-line bg-surface', className)} {...rest}>
       {children}
     </As>
   )
@@ -10,13 +10,13 @@ export function Panel({ className, children, as: As = 'section', ...rest }: { cl
 
 export function PanelHeader({ title, description, actions, className, icon }: { title: React.ReactNode; description?: React.ReactNode; actions?: React.ReactNode; className?: string; icon?: React.ReactNode }) {
   return (
-    <header className={cn('flex flex-wrap items-start justify-between gap-3 border-b border-line px-4 py-3', className)}>
+    <header className={cn('flex flex-wrap items-start justify-between gap-3 border-b border-line bg-surface-warm px-5 py-3.5', className)}>
       <div className="min-w-0">
-        <h2 className="flex items-center gap-2 text-[13px] font-semibold text-ink">
+        <h2 className="flex items-center gap-2 font-display text-[17px] font-bold tracking-[-0.02em] text-ink">
           {icon}
           {title}
         </h2>
-        {description && <p className="mt-0.5 text-[13px] text-muted">{description}</p>}
+        {description && <p className="mt-0.5 text-[13.5px] text-muted">{description}</p>}
       </div>
       {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
     </header>

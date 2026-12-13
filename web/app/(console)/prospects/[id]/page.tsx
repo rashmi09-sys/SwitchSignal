@@ -4,16 +4,19 @@ import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import { Eye, FlaskConical, Globe, Send, TriangleAlert } from 'lucide-react'
 import { snapshot } from '@/lib/snapshot'
-import { entryForDomain, runById, runsForDomain, STATE_LABEL, labelForUseCase } from '@/lib/data'
+import { entryForDomain, latestEntries, runById, runsForDomain, STATE_LABEL, labelForUseCase } from '@/lib/data'
 import { Panel, PanelHeader, KeyValue } from '@/components/ui/panel'
 import { Badge } from '@/components/ui/badge'
-import { StateBadge, CheckBadge } from '@/components/ui/status'
+import { CheckBadge } from '@/components/ui/status'
 import { ButtonLink } from '@/components/ui/button'
 import { EmptyState, Notice } from '@/components/ui/states'
-import { AssessmentPanels, ChecksList, DroppedList, SourcesList } from '@/components/domain/proof-parts'
+import { ChecksList, DroppedList, SourcesList } from '@/components/domain/proof-parts'
 import { RowsTable } from '@/components/domain/rows-table'
 import { WorkspaceTabs } from '@/components/domain/workspace-tabs'
 import { cn, formatDateTime } from '@/lib/utils'
+import { buildBoard } from '@/lib/board'
+import { Assessments, Journey } from '@/components/switchboard/detail'
+import { Avatar, StatePill } from '@/components/switchboard/switchboard'
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params
@@ -21,14 +24,6 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return { title: e?.opportunity.prospect.name ?? 'Prospect' }
 }
 
-const PLAIN: Array<[keyof NonNullable<import('../../../../../src/types/index.ts').Opportunity['explanation']>, string]> = [
-  ['whyThisCompany', 'Who they are'],
-  ['whyThisProblem', 'Why this proof'],
-  ['whatWeProved', 'What we proved'],
-  ['whyNow', 'Why now'],
-  ['whatIsUncertain', 'What we do not know'],
-  ['nextStep', 'Next step'],
-]
 
 export default async function WorkspacePage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ run?: string }> }) {
   const { id } = await params
@@ -50,21 +45,43 @@ export default async function WorkspacePage({ params, searchParams }: { params: 
       ? `${proof.summary}.${demo ? ` A test calling agent answered ${demo.answers.filter((a) => a.answered).length} of ${demo.answers.length} caller questions from this data alone, quoting the source each time, and declined a question the website does not answer.` : ''}`
       : `${proof.summary}. ${o.rejection?.explanation ?? ''}`.trim()
 
+  const bc = buildBoard('workspace', info.label, [entry], buildBoard('latest', '', latestEntries())).companies[0]!
+  const intentText = bc.assessments.intent.text
+  const five: Array<[string, string]> = o.explanation
+    ? [
+        ['Who are they?', o.explanation.whyThisCompany],
+        ['What could they use?', o.explanation.whyThisProblem],
+        ['What did we prove?', proved],
+        ['Should we reach out?', o.outreach?.eligible ? `A person can review ${o.outreach.drafts.length} drafts. ${intentText}` : `Not now. ${o.outreach?.reason ?? o.rejection?.explanation ?? 'No verified, relevant proof.'}`],
+        ['What happens next?', o.explanation.nextStep],
+      ]
+    : []
+
   const overview = (
     <div className="space-y-4">
       {proof?.illustrative && <Notice tone="warn" icon={TriangleAlert} title="Illustrative sample">{proof.illustrative.notice}</Notice>}
       {o.explanation ? (
-        <Panel>
-          <PanelHeader title="In plain language" description="What happened and what to do, without the jargon." />
-          <dl className="grid grid-cols-1 gap-px bg-line sm:grid-cols-2">
-            {PLAIN.map(([k, label]) => (
-              <div key={k} className="min-w-0 bg-surface px-4 py-3">
-                <dt className="text-xs font-medium text-muted">{label}</dt>
-                <dd className="mt-1 break-words text-[13px] leading-relaxed text-ink-2">{k === 'whatWeProved' ? proved : o.explanation![k]}</dd>
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
+          <Panel>
+            <PanelHeader title="Five questions, answered" description="What happened and what to do, in plain language." />
+            <dl className="divide-y divide-line" data-testid="five-questions">
+              {five.map(([q, a]) => (
+                <div key={q} className="grid gap-1 px-5 py-4 sm:grid-cols-[190px_minmax(0,1fr)] sm:gap-5">
+                  <dt className="font-display text-[16px] font-bold tracking-[-0.02em] text-ink">{q}</dt>
+                  <dd className="break-words text-[15px] leading-relaxed text-ink-2">{a}</dd>
+                </div>
+              ))}
+              <div className="grid gap-1 bg-surface-warm px-5 py-4 sm:grid-cols-[190px_minmax(0,1fr)] sm:gap-5">
+                <dt className="text-[14px] font-semibold text-muted">What we do not know</dt>
+                <dd className="text-[14px] leading-relaxed text-muted">{o.explanation.whatIsUncertain}</dd>
               </div>
-            ))}
-          </dl>
-        </Panel>
+            </dl>
+          </Panel>
+          <Panel className="self-start">
+            <PanelHeader title="Journey" description={info.label} />
+            <div className="px-5 py-4"><Journey steps={bc.journey} /></div>
+          </Panel>
+        </div>
       ) : (
         <EmptyState title="No explanation recorded for this run" />
       )}
@@ -216,16 +233,18 @@ export default async function WorkspacePage({ params, searchParams }: { params: 
   )
 
   return (
-    <div className="mx-auto max-w-[1240px] space-y-5">
+    <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-xl font-semibold tracking-[-0.015em] text-ink">{o.prospect.name}</h1>
-            <StateBadge state={o.state} />
+          <p className="mb-2 font-mono text-[12px] uppercase tracking-[0.12em] text-muted">Prospect</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <Avatar c={bc} size={44} />
+            <h1 className="font-display text-[32px] font-bold leading-none tracking-[-0.035em] text-ink sm:text-[38px]">{o.prospect.name}</h1>
+            <StatePill outcome={bc.outcome} label={bc.stateLabel} />
           </div>
-          <p className="mt-1 max-w-2xl text-[13.5px] text-muted">{company?.oneLiner ?? o.research?.description}</p>
+          <p className="mt-3 max-w-2xl text-[15.5px] text-muted">{company?.oneLiner ?? o.research?.description}</p>
           <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-            <KeyValue label="Website"><a href={o.prospect.website} target="_blank" rel="noreferrer noopener" className="text-ink hover:text-accent">{domain}</a></KeyValue>
+            <KeyValue label="Website"><a href={o.prospect.website} target="_blank" rel="noreferrer noopener" className="text-ink hover:text-forest">{domain}</a></KeyValue>
             <KeyValue label="Industry">AI assistant (YC{company?.batch ? `, ${company.batch}` : ''})</KeyValue>
             <KeyValue label="Use case">{labelForUseCase(o)}</KeyValue>
             <KeyValue label="Last run">{formatDateTime(info.capturedAt)}</KeyValue>
@@ -244,7 +263,7 @@ export default async function WorkspacePage({ params, searchParams }: { params: 
             const ri = runById(r.runId)!
             const active = r.runId === entry.runId
             return (
-              <Link key={r.runId} href={`/prospects/${domain}?run=${r.runId}`} aria-current={active ? 'true' : undefined} className={cn('inline-flex h-7 items-center gap-2 rounded-md px-2.5 text-xs font-medium transition-colors', active ? 'bg-ink text-white' : 'text-ink-2 hover:bg-subtle')}>
+              <Link key={r.runId} href={`/prospects/${domain}?run=${r.runId}`} aria-current={active ? 'true' : undefined} className={cn('inline-flex h-7 items-center gap-2 rounded-md px-2.5 text-xs font-medium transition-colors', active ? 'bg-forest text-white' : 'text-ink-2 hover:bg-subtle')}>
                 {ri.label}
                 <span className={cn('font-normal', active ? 'text-white/70' : 'text-faint')}>{STATE_LABEL[r.opportunity.state]}</span>
               </Link>
@@ -254,7 +273,7 @@ export default async function WorkspacePage({ params, searchParams }: { params: 
         </nav>
       )}
 
-      <AssessmentPanels o={o} />
+      <Assessments c={bc} />
 
       <Suspense>
         <WorkspaceTabs
@@ -263,7 +282,7 @@ export default async function WorkspacePage({ params, searchParams }: { params: 
             { value: 'evidence', label: 'Evidence', count: o.research?.evidence.length ?? 0, content: evidence },
             { value: 'proof', label: 'Proof', count: proof?.rows.length ?? 0, content: proofTab },
             { value: 'outreach', label: 'Outreach', count: o.outreach?.drafts.length ?? 0, content: outreach },
-            { value: 'history', label: 'Execution history', count: o.history.length, content: history },
+            { value: 'history', label: 'History', count: o.history.length, content: history },
           ]}
         />
       </Suspense>

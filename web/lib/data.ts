@@ -81,6 +81,8 @@ export interface ProspectRow {
   intent: string
   state: string
   stateNote: string
+  /** Outreach status: drafts waiting for a person, or blocked. Never 'sent'. */
+  outreach: string
   credits: { value: number | null; note: string }
   lastResearched: string
 }
@@ -113,6 +115,7 @@ export function prospectRows(): ProspectRow[] {
       intent: a?.buyingIntent.level ?? 'none',
       state: o.state,
       stateNote: o.rejection?.explanation ?? o.proof?.summary ?? '',
+      outreach: o.outreach?.eligible ? `${o.outreach.drafts.length} drafts · unsent` : 'Blocked',
       credits: confirmed
         ? { value: snapshot.credits.phase2d.totals.actual, note: 'Dashboard-confirmed for this run (1 map + 5 scrapes)' }
         : { value: null, note: 'Captured in shared Phase 2B batches; not attributable to one company' },

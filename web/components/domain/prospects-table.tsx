@@ -132,16 +132,15 @@ export function ProspectsTable({ rows, liveMode }: { rows: ProspectRow[]; liveMo
 
       <div className="overflow-x-auto rounded-lg border border-line bg-surface">
         <table className="w-full min-w-[1080px] text-[13px]">
-          <thead className="border-b border-line bg-subtle/60 text-xs text-muted">
+          <thead className="sticky top-0 z-10 border-b border-line bg-surface-warm text-[12.5px] text-muted">
             <tr>
               <SortableTh k="name" sort={sort} onSort={setSort}>Company</SortableTh>
-              <SortableTh sort={sort} onSort={setSort}>Website</SortableTh>
               <SortableTh sort={sort} onSort={setSort}>Industry</SortableTh>
-              <SortableTh sort={sort} onSort={setSort}>Selected use case</SortableTh>
+              <SortableTh sort={sort} onSort={setSort}>Use case</SortableTh>
               <SortableTh k="technical" sort={sort} onSort={setSort}>Technical proof</SortableTh>
               <SortableTh k="relevance" sort={sort} onSort={setSort}>Business relevance</SortableTh>
               <SortableTh sort={sort} onSort={setSort}>Buying intent</SortableTh>
-              <SortableTh k="state" sort={sort} onSort={setSort}>Status</SortableTh>
+              <SortableTh k="state" sort={sort} onSort={setSort}>Outreach</SortableTh>
               <SortableTh sort={sort} onSort={setSort} className="text-right">Credits</SortableTh>
               <SortableTh sort={sort} onSort={setSort}>Last researched (IST)</SortableTh>
             </tr>
@@ -150,11 +149,9 @@ export function ProspectsTable({ rows, liveMode }: { rows: ProspectRow[]; liveMo
             {visible.map((r) => (
               <tr key={r.domain} className="group align-top transition-colors hover:bg-subtle/60">
                 <td className="px-3 py-2.5">
-                  <Link href={`/prospects/${r.domain}`} className="font-medium text-ink group-hover:text-accent">{r.name}</Link>
+                  <Link href={`/prospects/${r.domain}`} className="font-semibold text-ink group-hover:text-forest">{r.name}</Link>
+                  <a href={r.website} target="_blank" rel="noreferrer noopener" className="block font-mono text-[12px] text-muted hover:text-forest">{r.domain}</a>
                   {r.runs.length > 1 && <p className="mt-0.5 text-2xs text-faint">{r.runs.length} runs, latest shown</p>}
-                </td>
-                <td className="whitespace-nowrap px-3 py-2.5">
-                  <a href={r.website} target="_blank" rel="noreferrer noopener" className="text-muted hover:text-accent">{r.domain}</a>
                 </td>
                 <td className="max-w-[180px] px-3 py-2.5 text-muted">
                   <p className="text-ink-2">{r.industry}</p>
@@ -164,7 +161,7 @@ export function ProspectsTable({ rows, liveMode }: { rows: ProspectRow[]; liveMo
                 <td className="px-3 py-2.5"><TechnicalBadge status={r.technical} /></td>
                 <td className="px-3 py-2.5"><RelevanceBadge level={r.relevance} /></td>
                 <td className="px-3 py-2.5"><IntentBadge level={r.intent} /></td>
-                <td className="px-3 py-2.5"><StateBadge state={r.state} /></td>
+                <td className="px-3 py-2.5"><StateBadge state={r.state} /><p className="mt-1 whitespace-nowrap text-2xs text-muted">{r.outreach}</p></td>
                 <td className="px-3 py-2.5 text-right tabular">
                   <Tip content={r.credits.note}>
                     <span className="cursor-help border-b border-dotted border-line-strong">{r.credits.value ?? '—'}</span>

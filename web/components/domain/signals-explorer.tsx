@@ -48,7 +48,7 @@ type SortKey = 'competitor' | 'date' | 'category'
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="border-b border-line py-3.5 first:pt-0 last:border-0">
-      <h3 className="mb-1.5 text-xs font-medium uppercase tracking-[0.05em] text-faint">{title}</h3>
+      <h3 className="mb-1.5 font-mono text-[11.5px] uppercase tracking-[0.12em] text-forest">{title}</h3>
       <div className="text-[13px] leading-relaxed text-ink-2">{children}</div>
     </section>
   )
@@ -122,15 +122,15 @@ export function SignalsExplorer({ signals, screened, searches }: { signals: Row[
               <thead className="border-b border-line bg-subtle/60 text-xs text-muted">
                 <tr>
                   <SortableTh k="competitor" sort={sort} onSort={setSort}>Competitor</SortableTh>
-                  <th className="px-3 py-2 text-left font-medium">Problem</th>
-                  <SortableTh k="category" sort={sort} onSort={setSort}>Signal</SortableTh>
-                  <th className="px-3 py-2 text-left font-medium">Source</th>
+                  <th className="px-3 py-2 text-left font-medium">Reported problem</th>
+                  <SortableTh k="category" sort={sort} onSort={setSort}>Signal type</SortableTh>
+                  <th className="px-3 py-2 text-left font-medium">Evidence</th>
                   <SortableTh k="date" sort={sort} onSort={setSort}>Updated</SortableTh>
                   <th className="px-3 py-2 text-left font-medium">Buying intent</th>
-                  <th className="px-3 py-2 text-left font-medium">Company</th>
-                  <th className="px-3 py-2 text-left font-medium">Testability</th>
+                  <th className="px-3 py-2 text-left font-medium">Company association</th>
+                  <th className="px-3 py-2 text-left font-medium">Technical testability</th>
                   <th className="px-3 py-2 text-left font-medium">Verification</th>
-                  <th className="px-3 py-2 text-left font-medium">Action</th>
+                  <th className="px-3 py-2 text-left font-medium">Decision</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
@@ -242,9 +242,9 @@ export function SignalsExplorer({ signals, screened, searches }: { signals: Row[
               <Badge tone="neutral">{CATEGORY[open.category ?? ''] ?? '—'}</Badge>
               <IntentBadge level={open.assessment.buyingIntent.level} />
             </div>
-            <Section title="Original observation">{(open.observation ?? '').replace(/(\d{4}-\d{2}-\d{2})T00:00:00\.000Z/g, '$1')}</Section>
-            <Section title="Supporting source">
-              <a href={open.issue.url} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 font-medium text-accent hover:underline">
+            <Section title="Observed">
+              <p>{(open.observation ?? '').replace(/(\d{4}-\d{2}-\d{2})T00:00:00\.000Z/g, '$1')}</p>
+              <a href={open.issue.url} target="_blank" rel="noreferrer noopener" className="mt-2 inline-flex items-center gap-1 font-medium text-forest underline underline-offset-2">
                 {open.repo}#{open.issue.number} <ExternalLink className="size-3" />
               </a>
               <p className="mt-1 text-xs text-muted">Opened {formatDate(open.issue.openedAt)} · updated {formatDate(open.issue.updatedAt)} · author {open.issue.author} (anonymized)</p>
@@ -252,43 +252,38 @@ export function SignalsExplorer({ signals, screened, searches }: { signals: Row[
                 <p className="mt-1 text-xs text-muted">
                   Linked fixes:{' '}
                   {open.linkedFixes.map((u, i) => (
-                    <a key={u} href={u} target="_blank" rel="noreferrer noopener" className="text-accent hover:underline">
+                    <a key={u} href={u} target="_blank" rel="noreferrer noopener" className="text-forest hover:underline">
                       {i > 0 && ', '}#{u.split('/').pop()}
                     </a>
                   ))}
                 </p>
               )}
             </Section>
-            <Section title="Interpretation">{open.interpretation}</Section>
-            <Section title="Reported problem">{open.issue.title}</Section>
-            <Section title="Evidence strength">
-              <ul className="space-y-1">
+            <Section title="What it could mean">
+              <p>{open.interpretation}</p>
+              <ul className="mt-2 space-y-1 text-[13px] text-muted">
                 <li>Signal: {CATEGORY[open.category ?? ''] ?? '—'}</li>
                 <li>Buying intent: {open.assessment.buyingIntent.note}</li>
                 <li>Company association: {open.company.name ? `${open.company.name} (${open.company.confidence})` : 'None found on the author’s public profile'}</li>
                 {open.selfHosted && <li>The author runs the self-hosted version.</li>}
               </ul>
             </Section>
-            <Section title="What was tested">
-              {open.retest?.ran ?? (open.assessment.technicalProof.status === 'NOT_TESTABLE' ? 'Nothing: the report names no public page to re-run.' : 'No re-test was run: the issue was already ruled out by the checks below.')}
-            </Section>
-            <Section title="What happened">
-              <p>{open.retest?.observed ?? open.assessment.technicalProof.summary}</p>
+            <Section title="What we tested">
+              <p>{open.retest?.ran ?? (open.assessment.technicalProof.status === 'NOT_TESTABLE' ? 'Nothing: the report names no public page to re-run.' : 'No re-test was run: the issue was already ruled out by the checks below.')}</p>
+              <p className="mt-1.5 text-muted">{open.retest?.observed ?? open.assessment.technicalProof.summary}</p>
               {open.retest && open.retest.limitations.length > 0 && (
                 <ul className="mt-1.5 list-disc space-y-0.5 pl-4 text-xs text-muted">
                   {open.retest.limitations.map((l) => <li key={l}>{l}</li>)}
                 </ul>
               )}
             </Section>
-            <Section title="Qualification decision">
+            <Section title="Decision">
               <p className="font-medium text-ink">{open.decision === 'QUALIFIED' ? 'Qualified' : 'Rejected: not a sales lead'}</p>
-              <p className="mt-0.5">{open.action}</p>
-            </Section>
-            <Section title="Why">
-              <ul className="list-disc space-y-1 pl-4">
+              <ul className="mt-1 list-disc space-y-1 pl-4">
                 {open.reasons.map((r) => <li key={r}>{r}</li>)}
               </ul>
             </Section>
+            <Section title="Next step">{open.action}</Section>
           </div>
         )}
       </Sheet>

@@ -97,7 +97,7 @@ function layout(board: Board): Layout {
   return { H, companies, hidden: board.companies.length - visible.length, nodes, paths, stamp }
 }
 
-export function Switchboard({ boards, initialBoard }: { boards: Board[]; initialBoard?: string }) {
+export function Switchboard({ boards, initialBoard, embedded = false }: { boards: Board[]; initialBoard?: string; embedded?: boolean }) {
   const [boardId, setBoardId] = useState(initialBoard ?? boards[0]!.id)
   const board = boards.find((b) => b.id === boardId) ?? boards[0]!
   const [selected, setSelected] = useState<{ kind: 'company' | 'node'; id: string } | null>(board.readyKey ? { kind: 'company', id: board.readyKey } : board.companies[0] ? { kind: 'company', id: board.companies[0].key } : null)
@@ -133,7 +133,7 @@ export function Switchboard({ boards, initialBoard }: { boards: Board[]; initial
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-5">
+      {!embedded && <div className="flex flex-wrap items-end justify-between gap-5">
         <div className="min-w-0">
           <h1 className="font-display text-[clamp(30px,3.4vw,48px)] font-bold leading-[1.08] tracking-[-0.055em] text-ink" data-testid="board-headline">
             {board.headline}
@@ -154,7 +154,7 @@ export function Switchboard({ boards, initialBoard }: { boards: Board[]; initial
             </Link>
           )}
         </div>
-      </div>
+      </div>}
 
       <div className="flex flex-wrap items-center gap-2">
         {boards.length > 1 && (

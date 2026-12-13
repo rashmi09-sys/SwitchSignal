@@ -77,14 +77,14 @@ function ExplanationView({ e }: { e: Explanation }) {
   )
 }
 
-function Assessments({ c }: { c: BoardCompany }) {
+export function Assessments({ c }: { c: BoardCompany }) {
   const items = [
     { q: 'Technical proof', v: c.assessments.technical.status === 'VERIFIED' ? 'Verified' : c.assessments.technical.status === 'PARTIAL' ? 'Partial' : 'Not run', good: c.assessments.technical.status === 'VERIFIED', t: c.assessments.technical.text },
     { q: 'Business relevance', v: c.assessments.relevance.level.charAt(0).toUpperCase() + c.assessments.relevance.level.slice(1), good: c.assessments.relevance.level === 'strong', t: c.assessments.relevance.text },
     { q: 'Buying intent', v: c.assessments.intent.level === 'none' ? 'None observed' : c.assessments.intent.level, good: c.assessments.intent.level === 'explicit', t: c.assessments.intent.text },
   ]
   return (
-    <div className="grid gap-px overflow-hidden rounded-[14px] border border-line bg-line md:grid-cols-3">
+    <div className="grid gap-px overflow-hidden rounded-[14px] border border-line bg-line md:grid-cols-3" data-testid="assessments">
       {items.map((x) => (
         <section key={x.q} className="bg-surface-warm p-5">
           <h3 className="text-[12px] font-semibold uppercase tracking-[0.08em] text-muted">{x.q}</h3>

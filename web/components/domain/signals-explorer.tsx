@@ -6,20 +6,11 @@ import { ExternalLink, Search, SearchX } from 'lucide-react'
 import type { CompetitorSignalView } from '../../../src/lib/api/contracts.ts'
 import { Badge } from '@/components/ui/badge'
 import { SortableTh } from '@/components/ui/sortable-th'
-import { IntentBadge } from '@/components/ui/status'
 import { Sheet } from '@/components/ui/sheet'
 import { EmptyState } from '@/components/ui/states'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { cn, formatDate } from '@/lib/utils'
 
-const CATEGORY: Record<string, string> = {
-  A_explicit_switching_intent: 'Explicit switching intent',
-  B_active_technical_pain: 'Technical frustration',
-  C_commercial_friction: 'Pricing or cost concern',
-  D_potential_fit: 'Potential fit only',
-  E_insufficient_evidence: 'Insufficient evidence',
-}
-const RETEST: Record<string, string> = { VERIFIED: 'Re-test succeeded', FAILED: 'Re-test failed', INCONCLUSIVE: 'Not reproduced', NOT_RUN: 'Not run' }
 
 export interface ScreenedIssue {
   url: string
@@ -31,16 +22,24 @@ export interface ScreenedIssue {
   competitor: string
 }
 
-type Row = CompetitorSignalView & { competitor: string; repo: string }
+export interface Staged {
+  stage: string
+  stageLabel: string
+  summary: string
+  categories: string[]
+  layer: string
+  reason: string
+  next: string | null
+  research: { read: boolean; companyNote: string; affectedUrls: string[]; cost: string | null; switching: string | null; fix: string | null } | null
+}
+type Row = CompetitorSignalView & { competitor: string; repo: string; staged: Staged }
 
 const FILTERS = [
-  { id: 'all', label: 'All signals', test: () => true },
-  { id: 'explicit', label: 'Explicit switching intent', test: (r: Row) => r.category === 'A_explicit_switching_intent' },
-  { id: 'technical', label: 'Technical frustration', test: (r: Row) => r.category === 'B_active_technical_pain' },
-  { id: 'pricing', label: 'Pricing concerns', test: (r: Row) => r.category === 'C_commercial_friction' },
-  { id: 'testable', label: 'Testable', test: (r: Row) => r.assessment.technicalProof.status !== 'NOT_TESTABLE' },
-  { id: 'insufficient', label: 'Insufficient evidence', test: (r: Row) => r.assessment.buyingIntent.level === 'none' },
-  { id: 'rejected', label: 'Rejected', test: (r: Row) => r.decision === 'REJECTED' },
+  { id: 'all', label: 'All', test: () => true },
+  { id: 'research', label: 'Research needed', test: (r: Row) => r.staged.stage === 'research_needed' },
+  { id: 'testable', label: 'Has a page to test', test: (r: Row) => (r.staged.research?.affectedUrls.length ?? 0) > 0 },
+  { id: 'opportunity', label: 'Opportunity', test: (r: Row) => r.staged.stage === 'opportunity' || r.staged.stage === 'outreach_ready' },
+  { id: 'dismissed', label: 'Dismissed', test: (r: Row) => r.staged.stage === 'dismissed' },
 ] as const
 
 type SortKey = 'competitor' | 'date' | 'category'
@@ -70,9 +69,9 @@ export function SignalsExplorer({ signals, screened, searches }: { signals: Row[
     const needle = q.trim().toLowerCase()
     return signals
       .filter((r) => f.test(r))
-      .filter((r) => !needle || `${r.issue.title} ${r.competitor} ${r.repo} ${r.issue.number} ${CATEGORY[r.category ?? ''] ?? ''}`.toLowerCase().includes(needle))
+      .filter((r) => !needle || `${r.issue.title} ${r.competitor} ${r.repo} ${r.issue.number} ${r.staged.summary} ${r.staged.categories.join(' ')}`.toLowerCase().includes(needle))
       .sort((a, b) => {
-        const v = sort.key === 'competitor' ? a.competitor.localeCompare(b.competitor) : sort.key === 'category' ? (a.category ?? '').localeCompare(b.category ?? '') : (a.issue.updatedAt ?? '').localeCompare(b.issue.updatedAt ?? '')
+        const v = sort.key === 'competitor' ? a.competitor.localeCompare(b.competitor) : sort.key === 'category' ? a.staged.stage.localeCompare(b.staged.stage) : (a.issue.updatedAt ?? '').localeCompare(b.issue.updatedAt ?? '')
         return v * sort.dir
       })
   }, [signals, filter, q, sort])
@@ -118,15 +117,14 @@ export function SignalsExplorer({ signals, screened, searches }: { signals: Row[
           </div>
 
           <div className="overflow-x-auto rounded-lg border border-line bg-surface">
-            <table className="w-full min-w-[1100px] text-[13px]">
+            <table className="w-full min-w-[860px] text-[13px]">
               <thead className="border-b border-line bg-subtle/60 text-xs text-muted">
                 <tr>
                   <SortableTh k="competitor" sort={sort} onSort={setSort}>Competitor</SortableTh>
-                  <th className="px-3 py-2 text-left font-medium">Reported problem</th>
-                  <SortableTh k="category" sort={sort} onSort={setSort}>Signal type</SortableTh>
+                  <th className="px-3 py-2 text-left font-medium">Problem</th>
+                  <th className="px-3 py-2 text-left font-medium">Type</th>
+                  <SortableTh k="category" sort={sort} onSort={setSort}>Stage</SortableTh>
                   <th className="px-3 py-2 text-left font-medium">Source</th>
-                  <th className="px-3 py-2 text-left font-medium">Evidence</th>
-                  <th className="px-3 py-2 text-left font-medium">Decision</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
@@ -135,25 +133,24 @@ export function SignalsExplorer({ signals, screened, searches }: { signals: Row[
                     <td className="whitespace-nowrap px-3 py-2.5 font-medium text-ink">{r.competitor}</td>
                     <td className="max-w-[320px] px-3 py-2.5">
                       <button className="line-clamp-2 text-left text-ink hover:text-accent" onClick={(e) => { e.stopPropagation(); setOpen(r.issue.url) }}>
-                        {r.issue.title}
+                        {r.staged.summary.replace(/^[^:]+:\s*/, '')}
                       </button>
                     </td>
-                    <td className="px-3 py-2.5"><Badge tone={r.category === 'D_potential_fit' ? 'outline' : 'neutral'}>{CATEGORY[r.category ?? ''] ?? '—'}</Badge></td>
+                    <td className="px-3 py-2.5"><span className="flex flex-wrap gap-1">{r.staged.categories.map((c) => <Badge key={c} tone="outline">{c}</Badge>)}</span></td>
+                    <td className="whitespace-nowrap px-3 py-2.5"><Badge tone={r.staged.stage === 'dismissed' ? 'neutral' : 'ok'}>{r.staged.stageLabel}</Badge></td>
                     <td className="whitespace-nowrap px-3 py-2.5">
                       <a href={r.issue.url} target="_blank" rel="noreferrer noopener" onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-1 font-mono text-xs text-muted hover:text-accent">
                         {r.repo.split('/')[1]}#{r.issue.number} <ExternalLink className="size-3" />
                       </a>
                     </td>
-                    <td className="whitespace-nowrap px-3 py-2.5 text-muted">{r.retest ? RETEST[r.retest.outcome] ?? r.retest.outcome : 'Not run'}</td>
-                    <td className="px-3 py-2.5" title={r.action ?? undefined}><Badge tone={r.decision === 'QUALIFIED' ? 'ok' : 'neutral'}>{r.decision === 'QUALIFIED' ? 'Qualified' : 'Rejected'}</Badge></td>
                   </tr>
                 ))}
               </tbody>
             </table>
             {rows.length === 0 && (
               <EmptyState icon={SearchX} title="No signals match">
-                {filter === 'explicit'
-                  ? 'None of the 24 examined issues says the author is looking for an alternative or switching. That is a real result, not a missing feature.'
+                {filter === 'opportunity'
+                  ? 'No reporter names a company, so no signal is an opportunity yet. That is the honest result.'
                   : 'Try another filter or clear the search.'}
               </EmptyState>
             )}
@@ -226,54 +223,47 @@ export function SignalsExplorer({ signals, screened, searches }: { signals: Row[
         </TabsContent>
       </Tabs>
 
-      <Sheet open={!!open} onOpenChange={(o) => !o && setOpen(null)} title={open?.issue.title ?? ''} description={open ? `${open.competitor} · ${open.repo}#${open.issue.number}` : undefined}>
+      <Sheet open={!!open} onOpenChange={(o) => !o && setOpen(null)} title={open ? open.competitor : ''} description={open ? open.staged.summary : undefined}>
         {open && (
-          <div>
-            <div className="mb-4 flex flex-wrap gap-1.5">
-              <Badge tone="bad">{open.decision === 'REJECTED' ? 'Rejected' : open.decision}</Badge>
-              <Badge tone="neutral">{CATEGORY[open.category ?? ''] ?? '—'}</Badge>
-              <IntentBadge level={open.assessment.buyingIntent.level} />
+          <div className="space-y-5 text-[14px]">
+            <div className="flex flex-wrap gap-1.5">
+              <Badge tone={open.staged.stage === 'dismissed' ? 'neutral' : 'ok'}>{open.staged.stageLabel}</Badge>
+              {open.staged.categories.map((c) => <Badge key={c} tone="outline">{c}</Badge>)}
             </div>
-            <Section title="What happened?">
-              <p>{(open.observation ?? '').replace(/(\d{4}-\d{2}-\d{2})T00:00:00\.000Z/g, '$1')}</p>
-              <a href={open.issue.url} target="_blank" rel="noreferrer noopener" className="mt-2 inline-flex items-center gap-1 font-medium text-forest underline underline-offset-2">
-                {open.repo}#{open.issue.number} <ExternalLink className="size-3" />
-              </a>
-              <p className="mt-1 text-xs text-muted">Opened {formatDate(open.issue.openedAt)} · updated {formatDate(open.issue.updatedAt)} · author {open.issue.author} (anonymized)</p>
-              {open.linkedFixes.length > 0 && (
-                <p className="mt-1 text-xs text-muted">
-                  Linked fixes:{' '}
-                  {open.linkedFixes.map((u, i) => (
-                    <a key={u} href={u} target="_blank" rel="noreferrer noopener" className="text-forest hover:underline">
-                      {i > 0 && ', '}#{u.split('/').pop()}
-                    </a>
+            <Section title="Evidence">
+              <ul className="space-y-2">
+                <li><b className="text-ink">Complaint:</b> {open.staged.reason} <span className="text-muted">Untested competitor-reported claim.</span></li>
+                <li><b className="text-ink">Company:</b> {open.company.name ?? open.staged.research?.companyNote ?? 'None found.'}</li>
+                <li><b className="text-ink">Olostep test:</b> {open.retest?.ran ? open.retest.observed ?? open.retest.outcome : 'Not run.'}</li>
+                {open.staged.research?.cost && <li><b className="text-ink">Cost mentioned:</b> {open.staged.research.cost}</li>}
+              </ul>
+            </Section>
+            <Section title="Next">
+              {open.staged.next ? (
+                <div className="space-y-2">
+                  <p className="font-medium text-ink">{open.staged.next}</p>
+                  {(open.staged.research?.affectedUrls ?? []).slice(0, 3).map((u) => (
+                    <a key={u} href={u} target="_blank" rel="noreferrer noopener" className="flex items-center gap-1 break-all text-[13px] text-forest underline underline-offset-2">{u} <ExternalLink className="size-3 shrink-0" /></a>
                   ))}
-                </p>
+                  <button type="button" disabled title="Needs live mode and approval to spend about 1 Olostep credit" className="inline-flex h-8 items-center rounded-md border border-line bg-subtle px-3 text-[13px] text-muted">Run with Olostep · needs live mode</button>
+                </div>
+              ) : (
+                <p className="text-muted">No action. {open.staged.reason}</p>
               )}
             </Section>
-            <Section title="What did we verify?">
-              <p>{open.retest?.ran ?? (open.assessment.technicalProof.status === 'NOT_TESTABLE' ? 'Nothing: the report names no public page to re-run.' : 'No re-test was run: the issue was already ruled out by the checks below.')}</p>
-              <p className="mt-1.5 text-muted">{open.retest?.observed ?? open.assessment.technicalProof.summary}</p>
-              {open.retest && open.retest.limitations.length > 0 && (
-                <ul className="mt-1.5 list-disc space-y-0.5 pl-4 text-xs text-muted">
-                  {open.retest.limitations.map((l) => <li key={l}>{l}</li>)}
-                </ul>
-              )}
-              <p className="mt-2 text-[13px] text-ink-2">{open.interpretation}</p>
-              <ul className="mt-2 space-y-1 text-[13px] text-muted">
-                <li>Signal: {CATEGORY[open.category ?? ''] ?? '—'}</li>
-                <li>Buying intent: {open.assessment.buyingIntent.note}</li>
-                <li>Company association: {open.company.name ? `${open.company.name} (${open.company.confidence})` : 'None found on the author’s public profile'}</li>
-                {open.selfHosted && <li>The author runs the self-hosted version.</li>}
-              </ul>
-            </Section>
-            <Section title="Why did we accept or reject it?">
-              <p className="font-medium text-ink">{open.decision === 'QUALIFIED' ? 'Qualified' : 'Rejected: not a sales lead'}</p>
-              <ul className="mt-1 list-disc space-y-1 pl-4">
-                {open.reasons.map((r) => <li key={r}>{r}</li>)}
-              </ul>
-            </Section>
-            <Section title="What should happen next?">{open.action}</Section>
+            <a href={open.issue.url} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 font-medium text-forest underline underline-offset-2">Original issue {open.repo}#{open.issue.number} <ExternalLink className="size-3" /></a>
+            <details className="rounded-lg border border-line px-3 py-2 text-[13px] text-muted">
+              <summary className="font-medium text-ink">Evidence details</summary>
+              <div className="mt-2 space-y-1.5">
+                <p><b>Original title:</b> {open.issue.title}</p>
+                <p><b>Where:</b> {open.staged.layer}{open.selfHosted ? ' · self-hosted' : ''}</p>
+                <p>Opened {formatDate(open.issue.openedAt)} · updated {formatDate(open.issue.updatedAt)} · author anonymized</p>
+                {open.linkedFixes.length > 0 && <p>Linked fixes: {open.linkedFixes.map((u) => `#${u.split('/').pop()}`).join(', ')}</p>}
+                {open.staged.research && <p>Issue re-read 13 Dec 2026{open.staged.research.read ? '' : ' (not re-read: fetch limit)'}{open.staged.research.fix ? ` · ${open.staged.research.fix}` : ''}{open.staged.research.switching ? ` · ${open.staged.research.switching}` : ''}</p>}
+                <p><b>First-pass decision:</b> {open.decision === 'QUALIFIED' ? 'Qualified' : 'Rejected'}. {open.reasons.join(' ')}</p>
+                {open.retest && open.retest.limitations.length > 0 && <p>{open.retest.limitations.join(' ')}</p>}
+              </div>
+            </details>
           </div>
         )}
       </Sheet>

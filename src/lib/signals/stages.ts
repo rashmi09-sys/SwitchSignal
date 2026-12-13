@@ -28,6 +28,8 @@ export interface SignalInput {
   linkedFixes?: string[]
   companyName?: string | null
   retestOutcome?: string | null
+  /** Public pages the reporter says are affected, from reading the issue. */
+  affectedUrls?: string[]
   /** Screening reason for signals that were never examined. */
   screenedReason?: string | null
 }
@@ -113,7 +115,13 @@ export function stageSignal(s: SignalInput): StagedSignal {
     return { stage: 'dismissed', categories, layer, olostepFit, summary, reason: `${layer} problem that a different data provider would not fix.`, next: null, priority }
   }
   if (!s.companyName) {
-    return { stage: 'research_needed', categories, layer, olostepFit, summary, reason: 'Genuine data-access problem; no public link between the author and a company.', next: 'Research the company', priority }
+    const repro = (s.affectedUrls?.length ?? 0) > 0
+    return {
+      stage: 'research_needed', categories, layer, olostepFit, summary,
+      reason: repro ? 'Genuine data-access problem with a public page to test; no company named by the reporter.' : 'Genuine data-access problem; no company named and no public page to test.',
+      next: repro ? 'Test the affected public page with Olostep' : 'Find an affected public URL',
+      priority,
+    }
   }
   if (s.retestOutcome !== 'OLOSTEP_SUCCEEDED') {
     return { stage: 'opportunity', categories, layer, olostepFit, summary, reason: 'Identified company with relevant pain; Olostep result not verified yet.', next: 'Test with Olostep', priority }

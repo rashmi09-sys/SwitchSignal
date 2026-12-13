@@ -9,6 +9,8 @@ import { Notice } from '@/components/ui/states'
 import { DiscoverInput } from '@/components/domain/discover-input'
 import { SignalsExplorer } from '@/components/domain/signals-explorer'
 import { cn } from '@/lib/utils'
+import research from '@/data/signal-research.json'
+import { stageSignal, STAGE_LABEL } from '../../../../src/lib/signals/stages.ts'
 
 export const metadata: Metadata = { title: 'Discover' }
 
@@ -17,18 +19,26 @@ export default function DiscoverPage() {
   const mode = modeInfo()
   const competitors = [...new Set(Object.values(COMPETITORS))]
   const repos = [...new Set(m.searches.map((s) => s.repo))]
-  const pain = m.signals.filter((s) => s.assessment.buyingIntent.level !== 'none').length
-  const testable = m.signals.filter((s) => s.assessment.technicalProof.status !== 'NOT_TESTABLE').length
   const named = m.signals.filter((s) => s.company.name).length
+  const searches = m.searches.map((s) => ({ ...s, competitor: COMPETITORS[s.repo] ?? s.repo }))
+  const notes = research.results as Record<string, { read: boolean; companyNote: string; affectedUrls: string[]; cost: string | null; switching: string | null; fix: string | null }>
+  const signals = m.signals.map((s) => {
+    const r = notes[s.issue.url] ?? null
+    const st = stageSignal({ title: s.issue.title, url: s.issue.url, selfHosted: s.selfHosted, linkedFixes: s.linkedFixes, companyName: s.company?.name ?? null, retestOutcome: s.retest?.outcome ?? null, affectedUrls: r?.affectedUrls })
+    return { ...s, competitor: competitorOf(s.issue.url), repo: repoOf(s.issue.url), staged: { ...st, stageLabel: STAGE_LABEL[st.stage], research: r } }
+  })
+  const staged = m.screened.map((x) => {
+    const s = m.signals.find((y) => y.issue.url === x.url)
+    return stageSignal({ title: x.title, url: x.url, selfHosted: s?.selfHosted, linkedFixes: s?.linkedFixes, companyName: s?.company?.name ?? null, retestOutcome: s?.retest?.outcome ?? null, screenedReason: x.examined ? null : x.reason })
+  })
+  const stageCount = (k: string) => staged.filter((x) => x.stage === k).length
   const funnel = [
     { value: m.listed, label: 'Issues listed', detail: `${m.searches.length} GitHub searches`, zero: false },
     { value: m.screenedOut, label: 'Screened out', detail: 'Ruled out from the list alone', zero: false },
     { value: m.signals.length, label: 'Examined', detail: 'Read in full', zero: false },
-    { value: pain, label: 'Real pain', detail: `${named} tied to a named company`, zero: false },
-    { value: m.counts.qualified, label: 'Qualified', detail: `${m.counts.proofsRun} re-tests; ${testable} named a public page`, zero: true },
+    { value: stageCount('research_needed'), label: 'Research needed', detail: `${signals.filter((s) => s.staged.research?.affectedUrls.length).length} with a public page to test`, zero: false },
+    { value: stageCount('opportunity') + stageCount('outreach_ready'), label: 'Opportunities', detail: `${named} reporters named a company`, zero: true },
   ]
-  const searches = m.searches.map((s) => ({ ...s, competitor: COMPETITORS[s.repo] ?? s.repo }))
-  const signals = m.signals.map((s) => ({ ...s, competitor: competitorOf(s.issue.url), repo: repoOf(s.issue.url) }))
   const screened = m.screened.map((s) => ({ ...s, competitor: competitorOf(s.url) }))
 
   return (
@@ -57,14 +67,14 @@ export default function DiscoverPage() {
         </ol>
       </section>
 
-      <Notice tone="accent" icon={Info} title={`${pain} real problems. No verified buyers yet.`}>
-        Real pain, but no named company behind it. Each decision lists its reasons.
+      <Notice tone="accent" icon={Info} title={`${stageCount('research_needed')} problems worth researching. No company identified yet.`}>
+        A complementary channel to company discovery. Open a signal for its evidence and next step.
       </Notice>
 
       <Suspense>
         <SignalsExplorer signals={signals} screened={screened} searches={searches} />
       </Suspense>
-      <p className="text-xs text-muted">Captured {new Date(m.startedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })} through the Olostep connected tool. Author handles are anonymized; no personal data is stored.</p>
+      <p className="text-xs text-muted">Saved Olostep capture, replayed. Author handles anonymized.</p>
     </div>
   )
 }

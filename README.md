@@ -71,6 +71,22 @@ Two ways in:
 - **Mode A, find new customers.** From a plain-English request ("Find 10 AI voice agent companies serving dental clinics") SwitchSignal reads the count, runs one Olostep search, removes directories, duplicates and companies already researched, and shows requested / found / duplicates / already researched / new / estimated cost / ceiling before anything is spent. A search result is a candidate, never a lead. It also watches competitors' public issue trackers for pain signals (below).
 - **Mode B, research companies you already have.** Paste websites, upload a CSV, or pick from the saved directory of 172 YC "AI assistant" companies. Select, remove, review the estimate, cancel mid-run, and see every failure with its reason.
 
+## What is an agent here, and what isn't
+
+SwitchSignal is one pipeline with one decision loop, not a swarm. Being precise about which parts decide things:
+
+| Stage | Component | What it is |
+|---|---|---|
+| Discover | `lib/discovery/web.ts`, saved yc-oss directory, `lib/signals/` | Deterministic: request parsing, Olostep search, dedupe, directory filter; signal stage rules |
+| Research | `lib/research/company.ts` | Deterministic recipe choice from homepage evidence. **Optional LLM** may pick the recipe, accepted only if every phrase it quotes is on the page |
+| Build | `lib/recipes/` (knowledge, jobs, pricing) | Deterministic collect → extract with Olostep scrapes and maps |
+| Verify | `lib/recipes/*` verify steps, `lib/agent/answer.ts` | Deterministic checks against the source page. The "test agent" that answers caller questions is deterministic retrieval with quotes, a demonstration, not an LLM agent |
+| Write | `lib/outreach/generate.ts` | Deterministic sentence library and validators. **Optional LLM** only chooses and orders sentence ids; any free text fails validation |
+| Review | Web app, proof approval | A human approves; nothing is sent |
+| Orchestration | `lib/pipeline/prospect.ts`, `lib/jobs/` queue | The agent loop: for each company it decides whether to continue, which recipe to run, when to stop spending, and whether outreach is allowed, recording the reason at each step |
+
+No LLM was configured for the saved demo, so every result shown came from the deterministic paths.
+
 ## Three answers, never one score
 
 1. **Technical proof**: did the extraction work and survive verification?

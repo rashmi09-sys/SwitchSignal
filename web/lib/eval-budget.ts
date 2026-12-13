@@ -53,7 +53,7 @@ export async function reserve(store: LedgerStore, kind: EvalRun['kind'], input: 
   return update(store, (l) => {
     if (l.active && now.getTime() - Date.parse(l.active.at) < STALE_RUN_S * 1000) return { error: 'Another live evaluation run is in progress. Try again in a minute.' }
     const prev = l.runs[key]
-    if (prev) return { error: `This ${kind === 'research' ? 'website' : 'search'} was already run live${prev.summary ? `: ${prev.summary}` : ''}. Try a different one.` }
+    if (prev) return { error: `This ${kind === 'research' ? 'website' : 'search'} was already run live${prev.summary ? `: ${prev.summary.replace(/\.+$/, '')}` : ''}. Try a different one.` }
     const today = now.toISOString().slice(0, 10)
     if (Object.values(l.runs).filter((r) => r.visitor === visitor && r.at.startsWith(today)).length >= EVAL_PER_VISITOR_PER_DAY) return { error: `Live evaluation is limited to ${EVAL_PER_VISITOR_PER_DAY} runs per visitor per day.` }
     if (l.spent + max > EVAL_TOTAL) return { error: `The shared evaluation budget is used up (${Math.max(0, EVAL_TOTAL - l.spent)} of ${EVAL_TOTAL} credits left). The saved demo still works.` }

@@ -17,7 +17,7 @@ export const dynamic = 'force-dynamic'
 export const maxDuration = 60
 
 /** The estimated cost of one search, from the ledger's price table. The caller must confirm exactly this. */
-const SEARCH_CREDITS = estimateFor('POST', 'v1/searches').credits ?? 5
+const SEARCH_CREDITS = estimateFor('POST', 'v1/searches', { query: '', limit: 20 }).credits ?? 15
 
 /**
  * Fresh public discovery (POST /v1/searches through the engine's client). Same guards as live research:
@@ -66,7 +66,8 @@ export async function POST(req: Request) {
   const throwaway = own || mode.evaluation
   const dataDir = throwaway ? mkdtempSync(join(tmpdir(), 'ss-disc-')) : liveDataDir()
   const store = new FileStore(dataDir)
-  const ledger = new CreditLedger({ maxPerRun: mode.budget.maxPerRun, maxPerProspect: mode.budget.maxPerRun }, (e) => store.appendCreditEvent(e))
+  // One search, capped at exactly its documented price: the general per-request cap (10) is below it.
+  const ledger = new CreditLedger({ maxPerRun: SEARCH_CREDITS, maxPerProspect: SEARCH_CREDITS }, (e) => store.appendCreditEvent(e))
   const client = new OlostepClient({ apiKey, baseUrl: process.env.OLOSTEP_BASE_URL || undefined, ledger, runId: 'discover_' + Date.now().toString(36) })
   try {
     const r = await discoverCompanies(client, query, { limit: Number(b.limit) || 20, exclude: prospectRows().map((p) => p.domain) })

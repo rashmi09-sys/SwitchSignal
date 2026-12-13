@@ -2,6 +2,7 @@
 // budget path. It does not show that the live Olostep search behaves the same way.
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { OlostepClient } from '../../src/lib/olostep/client.ts'
 import { CreditLedger } from '../../src/lib/credits/ledger.ts'
 import { candidatesFrom, classify, discoverCompanies, domainsInRequest, requestedCount } from '../../src/lib/discovery/web.ts'
@@ -56,4 +57,18 @@ test('discovery: every result is accounted for, and requested counts are read fr
   assert.equal(requestedCount('Find 15 AI voice agent companies serving dental clinics'), 15)
   assert.equal(requestedCount('recruitment software that needs job data'), null)
   assert.equal(requestedCount('show 12 startups'), 12)
+})
+
+test('search pricing: 15 credits as documented; unbounded variants are refused before the network', async () => {
+  const { estimateFor } = await import('../../src/lib/credits/ledger.ts')
+  assert.equal(estimateFor('POST', 'v1/searches', { query: 'x', limit: 5 }).credits, 15)
+  assert.equal(estimateFor('POST', 'v1/searches', { query: 'x', limit: 25 }).credits, 15, 'limit does not change the price')
+  assert.equal(estimateFor('POST', 'v1/searches', { query: 'x', scrape_options: { formats: ['markdown'] } }).credits, null)
+  assert.equal(estimateFor('POST', 'v1/searches', { query: 'x', category: { type: 'companies' } }).credits, null)
+  let sent = 0
+  const client = new OlostepClient({ apiKey: 'mock', ledger: new CreditLedger({ maxPerRun: 100, maxPerProspect: 100 }), runId: 't', fetcher: async () => { sent++; return new Response('{}') }, sleep: async () => {} })
+  await assert.rejects(() => (client as unknown as { request: (s: unknown, c: unknown) => Promise<unknown> }).request({ method: 'POST', path: 'v1/searches', body: { query: 'x', category: { type: 'companies' } }, schema: { safeParse: () => ({ success: false }) }, idempotent: false }, {}))
+  assert.equal(sent, 0)
+  const body = readFileSync('src/lib/discovery/web.ts', 'utf8')
+  assert.match(body, /client\.search\(\{ query, limit \}\)/, 'discovery sends only query and limit')
 })

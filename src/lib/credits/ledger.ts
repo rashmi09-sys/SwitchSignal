@@ -26,6 +26,11 @@ export function estimateFor(method: 'GET' | 'POST', path: string, body?: unknown
       ? { credits: items.length, basis: `About 1 credit per URL x ${items.length} URLs` }
       : { credits: null, basis: 'Batch without items' }
   }
+  // Olostep docs (searches/create): 15 base credits, plus per-page scrape credits with scrape_options; a people or
+  // companies category search costs 40. Those variants have no bounded estimate here, so they are refused.
+  if (key === 'POST searches' && body && typeof body === 'object' && ('scrape_options' in body || 'category' in body)) {
+    return { credits: null, basis: 'Search with scrape_options or a people/companies category: cost not bounded here' }
+  }
   if (key === 'POST scrapes' && body && typeof body === 'object' && 'llm_extract' in body) {
     return { credits: 20, basis: 'Scrape with LLM extraction: 20 credits' }
   }

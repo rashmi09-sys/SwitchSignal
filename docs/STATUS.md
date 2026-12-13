@@ -24,6 +24,14 @@ Important distinction: every live result below came through the **Olostep MCP co
 | Supabase | Partial | Schema only. Proof sharing goes through a `SharingStore` interface; only the file backend exists, any other backend fails closed |
 | Frontend (web/) | **Built, captured mode (Phase 4 redesign)** | Switchboard + 10 console routes + proof page; 18 Playwright tests on the production build; live results render through the same contracts (tested with a mocked transport); live mode never run against the real API (no credits authorized). See docs/WEB_APP.md |
 
+## Final completion phase (13 Dec 2026)
+
+- Founder-style outreach (`founderVariations` in `src/lib/outreach/generate.ts`): 3 subject angles, 4 variations, 5 channels, all from the verified-fact library. Validator adds one-question, 45-90 words, banned openers and generic CTAs, LinkedIn 300 characters and the illustrative-example disclosure. Shown in the Sky Email panel.
+- Fresh discovery: `POST /v1/searches` client, request count parsing, dedupe, directory filter and already-researched exclusion, with stats. Mock-tested; **not called live**.
+- `npm run live:validate`: the first direct REST run, for a machine with a key. Dry-run against a local mock server only.
+- Credits spent in this phase: **0**. The workspace had no key and cannot reach api.olostep.com.
+- Checks: 131/131 engine tests, 26/26 Playwright, TypeScript, ESLint and build clean.
+
 ## Ice Edition (0 credits)
 
 Final design applied across every route: white header, navy waveform hero (supplied Signal.svg), review queue + prospect inspector with the six-topic caller test, Switchboard as an alternate view (fully visible on load; animation only on labelled replay), Signals, Proof Lab (results first, technical detail folded), Outreach, proof page ("Built for Rezora IO."), New Research with multi-prospect and CSV workflows, live proof pages behind the same approval gates. Visible copy cut substantially. Checks: 123/123 engine tests, 22/22 Playwright, TypeScript, ESLint and build clean; no overflow or console errors at 1920, 1440, 1280, 1024, 768, 390 and 375 px. No Olostep calls, no deployment, nothing sent.

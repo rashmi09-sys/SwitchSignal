@@ -2,146 +2,239 @@
 
 **Prove it before you pitch it.**
 
-SwitchSignal is an outbound agent that does a small piece of real work for a prospect with [Olostep](https://www.olostep.com) *before* anyone writes to them. It reads the company's site, picks a sample job that fits what they do, runs it, checks every row against its source page, and only then drafts outreach that points to the finished sample. If the sample doesn't hold up, it says so and drafts nothing. **No proof, no pitch.**
+What if your first cold email already contained the solution?
 
-Built for the Olostep *Agents at Work* hackathon, combining problem #8 (Lead Finder) and #3 (Personalized Outreach Agent). The first customer is Olostep itself.
+SwitchSignal finds companies that might need web data, does a small piece of their actual work with [Olostep](https://www.olostep.com), checks every row against the page it came from, and only then drafts an email that points to the finished sample. If the sample doesn't hold up, it says so and drafts nothing. No proof, no pitch.
 
-## How Olostep is used
+Built for the Olostep **Agents at Work** hackathon, combining problem #8 (Lead Finder) and #3 (Personalized Outreach Agent). The first customer is Olostep itself: every good SwitchSignal email is also a working Olostep demo.
 
-| Step | Olostep endpoint | What it does here |
-|---|---|---|
-| Read the prospect's homepage | `POST /v1/scrapes` (html + markdown) | Title, description, headings and links decide the use case |
-| Find documentation pages | `POST /v1/maps` | Lists the docs site so the knowledge recipe can pick real articles |
-| Collect the sample | `POST /v1/scrapes` | Docs pages (markdown), job boards and catalogs (html) |
-| Large queues (client ready, orchestration in Phase 2) | `POST /v1/batches`, `GET /v1/batches/{id}`, `GET /v1/batches/{id}/items`, `GET /v1/retrieve` | Polling with a deadline, cursor pagination, per-item retrieval |
-| Credit check | `GET /user/credits/info` | `npm run cli -- credits` |
+![SwitchSignal home](docs/screenshots/sky/desktop-1440-01-home.png)
 
-Every call goes through one client (`src/lib/olostep/client.ts`) that logs the endpoint, status, duration, retries, cache use and **the `credits_consumed` Olostep reports**. If Olostep doesn't report a cost, it's recorded as unknown and never counted as zero.
+## Quick start (no credentials, spends nothing)
 
-Extraction and verification are plain code, not an LLM. Olostep fetches the pages, and deterministic parsers turn them into rows that can be checked against the page they came from.
+Needs Node 22.18 or later.
 
-## Mode A: competitor pain discovery
-
-`node src/cli.ts competitors github firecrawl/firecrawl --query "scrape empty" --max 4`
-
-Olostep reads GitHub's issue search page, each issue, and the author's public profile, then re-runs the reported public page through Olostep. Every issue gets an observation, an interpretation and an action, and a decision with all its reasons. A lead qualifies only if the issue is open, recently active, has no fix in progress, the author's profile names a company, and the Olostep re-test worked. Across 7 competitor repositories (Firecrawl, Crawl4AI, Crawlee, Tavily, Exa, Jina Reader), 161 issues were screened and 24 examined in full; **none qualified**, and every record says why (see `docs/STATUS.md`). On five real YC companies, Mode B's one technically verified proof (Rezora IO's own docs) was later judged commercially weak; proven again on an illustrative customer website, it became a strong, verified opportunity (see below).
-
-## Three questions, never one score
-
-Before any proof runs, SwitchSignal decides what would matter to the company (`src/lib/research/relevance.ts`). Each opportunity then carries three separate answers:
-
-1. **Technical proof**: did extraction work?
-2. **Business relevance**: why would this company care?
-3. **Buying intent**: is there public evidence of demand? Product fit alone counts as none.
-
-Outreach needs a verified proof **and** strong or moderate relevance. Example from a real run: Rezora IO sells AI calling agents to real-estate and home-services businesses. A clean copy of its own docs verified technically but is commercially weak. The sample that would matter is one of *its customers'* websites turned into knowledge its calling agent can answer from. Without such a site configured, the run stops before spending:
-
-```bash
-node src/cli.ts prospect https://rezora.io --customer-site "real estate=https://www.thegoodhartgroup.com/|https://www.thegoodhartgroup.com/selling-your-home/"
+```sh
+npm ci
+npm run web:build
+npm run web:start        # http://localhost:3000, the saved demo
 ```
 
-With a public brokerage site as an **illustrative** example (no relationship implied; not contacted), the real run produced 49 verified, source-linked sections. A demo calling agent answered 5 realistic caller questions with word-for-word quotes and sources, and declined to answer the commission question the site never addresses. Technical proof: VERIFIED. Business relevance: strong. Buying intent: none. Cost: 8 Olostep credits. See `docs/examples/real/rezora-customer-site-*.json`.
+Everything you see without credentials is replayed from real Olostep captures and is labelled that way. Nothing is sent, published or charged.
 
-## The three proof recipes
+## How we used Olostep
 
-| Recipe | For | Sample produced | What verification checks |
+| Capability | Endpoint | Used for | Why | Status | Cost |
+|---|---|---|---|---|---|
+| Scrape | `POST /v1/scrapes` | Prospect homepages, sample pages (docs, customer sites, job boards, catalogs), GitHub issues | Clean markdown and html that deterministic parsers can verify | Real pages captured through Olostep's connected tool, replayed through our REST client code in tests and the demo | Reported per call; ~1 credit per page |
+| Map | `POST /v1/maps` | Listing a site so the recipe picks real fact pages (2,439 URLs on the Rezora example site) | Page selection without crawling everything | Connected-tool capture, replayed | ~1 credit |
+| Batch | `POST /v1/batches`, `GET /v1/batches/{id}` and `/items`, `GET /v1/retrieve` | Mode B and Mode A collection at volume | One job instead of dozens of calls | Used through the connected tool in Phase 2B; REST orchestration offline-tested with a duplicate guard | Billed on completion |
+| Search | `POST /v1/searches` | Fresh company discovery from a plain-English request | The saved directory is not the whole web | REST client implemented and mock-tested. **Not yet called live** | Estimated 5 credits; reserved before sending |
+| Credits | `GET /user/credits/info` | Balance before and after a live run | Real numbers, not our estimate | Implemented; **not yet called live from the app** | Free |
+
+Four kinds of data appear in this repo, and the app labels each one:
+
+- **Connected-tool captures**: real Olostep responses collected through Olostep's MCP tool during the hackathon. They prove the pages and the parsers, not our HTTP client.
+- **Direct REST**: our own client (`src/lib/olostep/client.ts`) talking to `api.olostep.com`. Run it with `npm run live:validate` (below). Results show up in the app as "Live run".
+- **Offline replay**: the captures fed back through the real client and pipeline in tests and the demo.
+- **Synthetic**: invented `.test` sites, used only in tests and labelled synthetic.
+
+The REST client has not made a live call yet. The build environment for this submission had no key and blocks `api.olostep.com`, so the first direct call is one command on a machine with a key.
+
+## The problem
+
+Cold outreach for a data product says "we can help with your data". Every vendor says that. The buyer has no way to tell who can actually do the work, so they ignore all of it. Meanwhile the real proof (a sample on their own kind of data) only shows up after a sales call, which most prospects never take.
+
+## The idea
+
+Do the sample first. Pick the piece of work that would matter to this specific company, run it with Olostep, verify it like an auditor, and make the email about that result. If there's nothing that would matter, or the result is weak, don't write.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[Request<br/>'voice AI companies for dental clinics'<br/>or a list of websites] --> B[Discover<br/>search or saved list<br/>dedupe, drop directories]
+  B --> C[Research<br/>homepage scrape]
+  C --> D{What would matter<br/>to this company?}
+  D -- nothing --> R[Rejected,<br/>with the reason]
+  D -- recipe --> E[Collect<br/>map + scrapes]
+  E --> F[Verify every row<br/>against its source page]
+  F -- weak or partial --> R
+  F -- verified --> G[Three separate answers:<br/>technical proof, business relevance, buying intent]
+  G -- relevant --> H[Draft outreach<br/>from verified facts only]
+  H --> I[Human review<br/>nothing is sent]
+  I --> J[Private proof page<br/>approve, share, revoke]
+```
+
+Two ways in:
+
+- **Mode A, find new customers.** From a plain-English request ("Find 10 AI voice agent companies serving dental clinics") SwitchSignal reads the count, runs one Olostep search, removes directories, duplicates and companies already researched, and shows requested / found / duplicates / already researched / new / estimated cost / ceiling before anything is spent. A search result is a candidate, never a lead. It also watches competitors' public issue trackers for pain signals (below).
+- **Mode B, research companies you already have.** Paste websites, upload a CSV, or pick from the saved directory of 172 YC "AI assistant" companies. Select, remove, review the estimate, cancel mid-run, and see every failure with its reason.
+
+## Three answers, never one score
+
+1. **Technical proof**: did the extraction work and survive verification?
+2. **Business relevance**: why would this company care about this sample?
+3. **Buying intent**: is there public evidence they want to buy? Product fit alone counts as none.
+
+Outreach needs a verified proof **and** strong or moderate relevance. Buying intent is reported, never assumed.
+
+## Case study: Rezora IO
+
+Rezora IO sells AI calling agents to real-estate and home-services businesses.
+
+1. **First attempt.** SwitchSignal mapped Rezora's site, found its docs subdomain, and turned the docs into 4 verified, source-linked records. Technically clean. Commercially weak: nobody at Rezora needs their own docs read back to them.
+2. **What would matter.** Rezora's work is getting each new customer's website into an agent. So the sample should be one of *its customers'* sites.
+3. **Second attempt.** Using a public brokerage website, The Goodhart Group, purely as an **illustrative, independent example** (no relationship with Rezora known or implied; nobody contacted), Olostep mapped 2,439 URLs. SwitchSignal picked 5 fact pages and verified **49 usable sections**, leaving out 7 from a 2018 page that were out of date.
+4. **The demo.** A test calling agent, answering only from those 49 sections, answered 5 realistic caller questions with a word-for-word quote and its source page. Asked about the commission rate, which the site never states, it declined instead of guessing.
+5. **Result.** Technical proof: VERIFIED. Business relevance: strong. Buying intent: none. Cost: 8 Olostep credits.
+
+This is a test agent on public data. Rezora's actual product was not tested.
+
+![Caller test with the declined commission question](docs/screenshots/sky/desktop-1440-10-proof-refusal.png)
+
+## Founder-style outreach
+
+Every draft is assembled from a library of sentences, each tied to a verified fact, or a question or hedge that claims nothing. An optional LLM can only choose and order sentence ids. A validator then checks every draft:
+
+- every sentence comes from the library, so no invented numbers, savings, relationships or availability
+- one specific closing question; no "Thoughts?", "15 minutes?", "Hope you're doing well", "Quick question" or em dashes
+- 45 to 90 words for a cold email; a LinkedIn connection note under 300 characters
+- the illustrative example is disclosed in every cold email
+
+For each eligible opportunity it produces three subject lines with different angles, four variations (proof-first, best case / worst case, problem-first, founder to founder) and five channels (cold email, LinkedIn connection, LinkedIn message, two follow-ups). A suggested meeting time ("Tuesday Dec 15 at 11:10 AM ET") is editable and never implies a calendar was checked. For Rezora:
+
+> **Subject:** The question I wouldn't let the agent answer
+>
+> I gave a test agent five pages from a public real estate website.
+>
+> It answered five caller questions with sources.
+>
+> The last one asked: "What commission rate do you charge sellers?"
+>
+> It refused to guess.
+>
+> The 49 verified sections and the working example are here: {{PROOF_URL}}
+>
+> The real estate business is an independent example. I have not contacted them or tested your product.
+>
+> When a real estate business joins Rezora IO, who decides which questions should still go to a human?
+
+Nothing is ever sent from SwitchSignal. Editing a draft clears its approval.
+
+![Best case / worst case variation](docs/screenshots/sky/desktop-1440-14-email-best-worst.png)
+
+## Rejected leads are results too
+
+| Where | Outcome |
+|---|---|
+| Five newest active YC "AI assistant" companies | Rezora IO: verified (above). Sisyphus Labs and Luminary: PARTIAL, only a homepage or a waitlist, so no outreach. Opsis (autocomplete app) and Vexo (AI wristband): rejected before spending on a proof |
+| Competitor pain signals: 6 competitors across 9 public GitHub repositories | **161 issues listed, 137 screened out, 24 examined in full, 17 with real pain, 0 qualified** |
+
+Mode A found plenty of pain: SPA pages returning nothing, self-hosted timeouts, PDF tables shifting. None qualified, because a technical complaint is not buying intent, an issue author is not a decision-maker, and most had a fix in progress or no company behind them. Every record keeps its reasons. SwitchSignal never contacts anyone through an issue thread.
+
+## Three proof recipes
+
+| Recipe | For | Sample | What verification checks |
 |---|---|---|---|
-| **Knowledge** | AI agents, assistants, AI search, docs products | Source-linked records from their public docs | Excerpts copied word for word, no boilerplate repeated across pages, no duplicates |
-| **Jobs** | Recruiting platforms, job boards | Open roles from Greenhouse or Lever boards | Title and location sit inside the listing their link points to; remote status and salary only when stated |
-| **Pricing** | E-commerce and price intelligence | A dated price snapshot | Each product is found again in exactly one card, and its price, link and availability must all match that card; ranges and conflicting prices rejected |
+| **Knowledge** | AI agents, assistants, support and search products | Their docs, or an illustrative customer website, as cited knowledge sections | Text copied word for word, no repeated page chrome, no stale dated content, no personal contact details |
+| **Jobs** | Recruiting platforms, job boards | Open roles from public Greenhouse or Lever boards | Title and location sit inside the listing the link points to; remote and salary only when stated |
+| **Pricing** | E-commerce and price intelligence | A dated price snapshot | Each product found in exactly one card with a matching price, link and availability; ranges and conflicts rejected |
 
-At least 3 verified rows → `VERIFIED`. 1–2 → `PARTIAL` (no outreach). A reachable page with nothing usable → `INSUFFICIENT_EVIDENCE`. Rows that fail are dropped and listed with the reason.
+At least 3 verified rows is `VERIFIED`; 1 or 2 is `PARTIAL` with no outreach. Rows that fail are kept with the reason.
 
-## Web app
+## Credit economics
 
-A Next.js console in `web/` (same repo, npm workspace) over the same engine: Overview, Discover, Prospects, opportunity workspaces, Proof Lab with a caller demo, Outreach review, Activity, Credits, Settings, and a shareable proof page that stays private until a named person approves it. It runs on captured Olostep data with no credentials; live research needs a key, an operator token and an explicit spending confirmation.
+| | Credits |
+|---|---|
+| Starting balance (dashboard) | 4,989 |
+| Balance after all hackathon work | 4,867 |
+| Spent | **122** (4 + 24 + 86 + 0 + 8 across phases) |
+| Paid for duplicate work | 23 |
+| Unexplained | 2 |
+| Spent in the final phase | 0 |
 
-```sh
-npm ci && npm run web:dev   # http://localhost:3000
-```
+The 23 duplicate credits came from two batch mistakes. A discovery batch whose connection dropped was recorded as "not run", and we sent it again; it had run (12 credits). Pages from a batch that looked stuck were resubmitted (11 credits). Olostep bills batches on completion, so an unchanged balance proved nothing.
 
-Routes, checklist, tests, deployment notes and limitations: [docs/WEB_APP.md](docs/WEB_APP.md). Screenshots: `docs/screenshots/ice/`. The app opens on the Prospects workspace (`/prospects`); the Switchboard is an alternate view.
+The fix is in code (`src/lib/olostep/batches.ts`): every batch is recorded before it is sent, the same URL set reuses the existing batch, and URLs in an unfinished or unknown batch cannot be sent again until a person checks Developer > Logs. Both incidents are regression tests.
 
-## Run it
+Other guards: every call reserves its estimated cost before it is sent, inside per-run and per-prospect ceilings; a chargeable POST that times out is never retried; an unknown cost counts at its estimate, never as zero; a 402 stops all spending. Researching one company costs about 7 credits (1 homepage, 1 map, up to 5 pages). A search is estimated at 5.
 
-Needs Node 22.18 or later (TypeScript runs natively, no build step).
-
-```sh
-npm install
-npm test                 # 116 tests: 95 new + the starter's 21
-npm run typecheck
-
-# Offline demo on synthetic .test sites. Spends nothing.
-npm run cli -- prospect https://agentdocs.test/ --replay tests/fixtures/synthetic
-
-# Live, with your key in .env (see .env.example)
-node --env-file=.env src/cli.ts credits
-node --env-file=.env src/cli.ts estimate
-node --env-file=.env src/cli.ts prospect https://some-company.com
-
-# Monday-morning queue
-node --env-file=.env src/cli.ts queue import prospects.csv --source "YC AI directory 2026-12-12"
-node --env-file=.env src/cli.ts queue run --limit 5
-node --env-file=.env src/cli.ts queue report
-
-# Proof pages are drafts until a named person approves them
-node src/cli.ts proof approve <token> --by "Your Name"
-node src/cli.ts proof export <token> --format csv --out sample.csv
-```
-
-`queue run` saves after every company, so it resumes where it stopped. When credits run out it stops cleanly and leaves the rest pending.
-
-## Spending guards
-
-- Every call reserves its estimated cost before it is sent and settles it after (`src/lib/credits/ledger.ts`). The check and the hold happen in one step, so simultaneous calls cannot overspend. Calls with no estimate are refused.
-- Each attempt is recorded as charged, not charged (4xx, 429, failed GETs) or ambiguous (a chargeable POST with no answer or a 5xx). Ambiguous calls stay counted at their estimate.
-- Per-run and per-prospect limits: `SWITCHSIGNAL_MAX_CREDITS_PER_RUN` (default 60) and `SWITCHSIGNAL_MAX_CREDITS_PER_PROSPECT` (default 25).
-- An HTTP 402 halts all further spending.
-- A chargeable POST that times out or returns 5xx is **never retried**, because it may already have run. GETs, 429s and Olostep's documented `scrape_poll_timeout` are retried with backoff, at most twice.
-- Identical requests are served from a local cache (`.cache/`, 24 hours by default).
-- Replay runs store data in a separate `data-replay/` folder, so synthetic numbers never mix with real ones.
-- Batches are recorded before they are submitted (`src/lib/olostep/batches.ts`). The same URL set returns the existing batch; URLs in an unfinished batch, or one whose submission lost its connection, cannot be submitted again until a person checks Developer > Logs and runs `batch resolve`. Olostep bills batches on completion, so an unchanged balance proves nothing.
-- No credits are spent on a weak proof when a relevant one needs input (`needs_customer_sample`).
-
-Worst case per prospect is about 7 credits: 1 homepage scrape, plus 1 map and 5 page scrapes for the knowledge recipe. That's an estimate until live runs report actual costs.
-
-## Safety
-
-- API keys stay server-side; the reproducible code on proof pages uses `$OLOSTEP_API_KEY`.
-- Only public http(s) domains are accepted: no IPs, localhost, internal hosts, credentials in URLs, or unusual ports.
-- Scraped text is treated as untrusted. LLM prompts wrap it in delimiters it cannot close, and every model output is schema-validated.
-- Outreach is assembled only from a fixed library of sentences built from verified facts, plus neutral questions and courtesy lines. An LLM can only choose and order sentence ids. Any text outside the library fails validation, so a draft cannot claim something the proof doesn't show. Nothing is ever sent automatically.
-- Proof pages have 192-bit random tokens, start as drafts, need a named approver to be served, and can be revoked. Emails and phone numbers are redacted from exports.
-- CSV exports neutralize spreadsheet formulas.
-- Parser test storefronts (Books to Scrape, Web Scraper) can be run with `--allow-fixture` but are always rejected as prospects.
-
-## Project layout
+## Architecture
 
 ```
-src/
-  cli.ts                  CLI entry point
-  types/index.ts          Shared contracts for the engine and the future frontend
-  schemas/olostep.ts      Zod schemas for Olostep responses
-  lib/olostep/            Client, error classes, offline replay transport
-  lib/credits/            Estimates, budgets, ledger
-  lib/recipes/            knowledge, jobs, pricing (collect -> extract -> verify)
-  lib/verification/       Price parsing
-  lib/research/           Homepage research and recipe selection
+src/                      Engine (TypeScript on Node 22, zod, cheerio)
+  lib/olostep/            REST client, batches with duplicate guard, offline replay
+  lib/credits/            Estimates, ceilings, the reservation ledger
+  lib/discovery/          Search, request parsing, dedupe, directory filter
+  lib/research/           Homepage research, relevance, recipe selection
+  lib/recipes/            knowledge, jobs, pricing: collect, extract, verify
+  lib/agent/              Test calling agent that answers only from verified rows
   lib/qualification/      States, rejection reasons, the outreach gate
-  lib/scoring/            Explainable ranking
-  lib/outreach/           Grounded drafts and the fabrication checker
-  lib/proof/              Proof page contract, approval, revocation, exports
-  lib/signals/            Mode A: GitHub issue signals (classification only so far)
-  lib/jobs/               CSV import, resumable queue, metrics
-  lib/storage/            File store and cache (Supabase schema in supabase/migrations)
-  lib/llm/                Optional provider-independent LLM
-tests/unit/               Behaviour tests
-tests/fixtures/captured/  Real Olostep captures
-tests/fixtures/synthetic/ Invented sites on .test domains, labelled synthetic
-legacy/                   The original starter and its 21 tests, unchanged
-docs/                     Status, API contract, original starter README
+  lib/outreach/           Sentence library, founder variations, validators
+  lib/proof/              Proof pages: draft, approve, revoke, export
+  lib/signals/            Competitor issue signals
+web/                      Next.js 16 app over the same engine (Sky home + workspace)
+scripts/live-validate.ts  The direct REST validation run
+tests/                    Engine tests and captured / synthetic fixtures
+docs/                     Status, web app notes, screenshots, real examples
 ```
 
-## Status
+## Run a live validation (your key, your machine)
 
-See [docs/STATUS.md](docs/STATUS.md) for what is live-verified, what is offline-tested and what is still to build. In short: all three recipes and Mode A have run on real pages captured through Olostep's connected tool, but our REST client has not yet made a live call, and the YC directory is replaced by the yc-oss export. To make that first live call on a Mac, follow [docs/LOCAL_SETUP_MAC.md](docs/LOCAL_SETUP_MAC.md).
+```sh
+cp .env.example .env     # put OLOSTEP_API_KEY in .env; never commit it
+OLOSTEP_API_KEY=... LIVE_CONFIRM=yes LIVE_MAX_CREDITS=40 npm run live:validate
+npm run web:dev          # the result appears as "Live run"
+```
+
+It checks the balance (free), runs one search ("AI voice agent companies serving dental clinics" unless `LIVE_QUERY` is set), drops directories, duplicates and the five companies already researched, researches up to `LIVE_PROSPECTS` (1 to 3) new companies through the full pipeline, checks the balance again and writes a validation record. It stops before exceeding `LIVE_MAX_CREDITS` (hard limit 100).
+
+Live research from the web app also needs `SWITCHSIGNAL_MODE=live`, `SWITCHSIGNAL_OPERATOR_TOKEN` (24+ characters) and an explicit cost confirmation per run, capped at 10 credits per request.
+
+## Testing
+
+```sh
+npm run check            # typecheck + 131 engine tests (110 SwitchSignal + the starter's 21)
+npm run web:check        # TypeScript + ESLint for the web app
+npm run web:build
+npm run test:e2e -w switchsignal-web   # 26 Playwright tests
+```
+
+Tests cover discovery parsing and counts, dedupe and directory filtering, search cost refusal before the network, proof selection on the real 2,439-URL map, the 49/7 verification, the caller test and refusal, outreach grounding, subject lines, banned openers, closing questions, best/worst wording, meeting times, disclosures, the credit ledger, duplicate batches, proof approval and revocation, partial results, CSV import and cancellation. Pages were checked for horizontal overflow at 1920, 1440, 1280, 1024, 768, 390 and 375 px.
+
+## Privacy and responsible outreach
+
+- API keys stay server-side. Proof pages show reproducible code with `$OLOSTEP_API_KEY`, never a key.
+- Only public http(s) domains are accepted: no IPs, localhost or internal hosts.
+- Scraped text is untrusted. It is wrapped in delimiters before any LLM sees it, and every model output is schema-validated.
+- Emails and phone numbers are removed from exports; personal contact cards are excluded from samples.
+- Proof pages start as private drafts with 192-bit random tokens, need a named approver, and can be revoked. Without a configured store, sharing fails closed. No proof page is public.
+- No message is ever sent automatically, and nobody is contacted through a competitor's issue tracker.
+
+## Engineering decisions
+
+- **Relevance separate from intent.** A perfect sample for a company with no demand is still a cold email. Keeping the two apart stopped us calling 17 complaints "leads".
+- **Deterministic verification.** Rows are checked by code against the captured page, not by asking a model whether they look right.
+- **Refusing unsupported outreach.** If a sentence can't be traced to evidence, the draft fails. A shorter honest email beats a persuasive invented one.
+- **Keeping rejected leads.** Rejections, with reasons, are how you trust the one that passed.
+- **Credit reservation.** Cost is held before a call is sent, so parallel calls can't overspend and a lost response is never treated as free.
+- **Why the Rezora proof changed.** Its own docs verified but wouldn't matter to Rezora. Re-proving it on the kind of site its customers have turned a weak lead into a strong one for 8 credits.
+
+## Known limitations
+
+- The REST client, including `/v1/searches` and the credits check, has not made a live call. Everything live in this repo came through Olostep's connected tool.
+- Natural-language requests are parsed by rules (count, domains, keywords), not by an LLM planner. The optional LLM only orders outreach sentences.
+- Search returns at most 20 results per call; larger requests need several searches and cost more.
+- Proof sharing uses a local file store. That is not durable on Vercel; a hosted deployment needs a real store, and without one sharing stays off.
+- Buying intent is almost always "none" so far. That's the honest result, not a bug.
+
+## Next
+
+A live search loop with pagination across several queries, a hosted store for proof pages, and per-recipe value estimates checked against a prospect's own numbers.
+
+## Built by
+
+Rashmi Basavaraj ([GitHub](https://github.com/rashmi09-sys)).
+
+Thanks to [Olostep](https://www.olostep.com) for the hackathon, the credits and the [API docs](https://docs.olostep.com).

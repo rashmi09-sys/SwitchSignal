@@ -14,7 +14,7 @@ import { selectionConfigFromEnv } from '../../../../src/lib/research/company.ts'
 import { relevanceConfigFromEnv } from '../../../../src/lib/research/relevance.ts'
 
 export const dynamic = 'force-dynamic'
-export const maxDuration = 120
+export const maxDuration = 300
 
 /**
  * Live research. Spends real Olostep credits, from one of three sources, each with its own guards:

@@ -12,7 +12,7 @@ export const EVAL_PER_RUN = 20
 /** Per-visitor daily runs. SWITCHSIGNAL_EVAL_PER_VISITOR can raise it briefly for an approved validation run. */
 export const EVAL_PER_VISITOR_PER_DAY = 3
 const perVisitor = () => Math.max(1, Math.min(10, Number(process.env.SWITCHSIGNAL_EVAL_PER_VISITOR) || EVAL_PER_VISITOR_PER_DAY))
-const STALE_RUN_S = 180
+const STALE_RUN_S = 360
 
 export interface EvalRun { kind: 'research' | 'discover'; input: string; visitor: string; at: string; reserved: number; charged: number | null; status: 'running' | 'done' | 'error'; summary?: string }
 export interface EvalLedger { spent: number; runs: Record<string, EvalRun>; active: { key: string; at: string } | null }

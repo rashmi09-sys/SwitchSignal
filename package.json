@@ -16,7 +16,8 @@
     "web:snapshot": "node scripts/build-web-snapshot.ts",
     "web:dev": "npm run dev -w switchsignal-web",
     "web:build": "npm run web:snapshot && npm run build -w switchsignal-web",
-    "web:check": "npm run typecheck -w switchsignal-web && npm run lint -w switchsignal-web"
+    "web:check": "npm run typecheck -w switchsignal-web && npm run lint -w switchsignal-web",
+    "live:validate": "node scripts/live-validate.ts"
   },
   "dependencies": {
     "cheerio": "^1.2.0",

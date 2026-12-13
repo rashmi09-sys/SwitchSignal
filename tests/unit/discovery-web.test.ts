@@ -4,7 +4,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { OlostepClient } from '../../src/lib/olostep/client.ts'
 import { CreditLedger } from '../../src/lib/credits/ledger.ts'
-import { candidatesFrom, discoverCompanies, domainsInRequest } from '../../src/lib/discovery/web.ts'
+import { candidatesFrom, classify, discoverCompanies, domainsInRequest, requestedCount } from '../../src/lib/discovery/web.ts'
 
 const links = [
   { url: 'https://www.acme-voice.com/pricing', title: 'Acme Voice', description: 'AI receptionist for dentists' },
@@ -47,4 +47,13 @@ test('discovery: one search call through the ledger; refused when the budget is 
   const poor = new OlostepClient({ apiKey: 'mock', ledger: new CreditLedger({ maxPerRun: 2, maxPerProspect: 2 }), runId: 't', fetcher, sleep: async () => {} })
   await assert.rejects(() => discoverCompanies(poor, 'voice ai', {}))
   assert.equal(calls.length, 1, 'over-budget search never reaches the network')
+})
+
+test('discovery: every result is accounted for, and requested counts are read from the request', () => {
+  const r = classify(links, ['rezora.io'])
+  assert.deepEqual(r.stats, { links: 6, directories: 2, duplicates: 1, alreadyResearched: 1, candidates: 2 })
+  assert.equal(r.directories.length, 2)
+  assert.equal(requestedCount('Find 15 AI voice agent companies serving dental clinics'), 15)
+  assert.equal(requestedCount('recruitment software that needs job data'), null)
+  assert.equal(requestedCount('show 12 startups'), 12)
 })

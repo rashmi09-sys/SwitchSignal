@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, CircleCheck, CircleX, FileUp, Loader2, Lock, Search, ShieldCheck, Sparkles, Square } from 'lucide-react'
 import { Modal } from '@/components/ui/sheet'
 import { Button, ButtonLink } from '@/components/ui/button'
+import { matchIcp, buildDiscoveryQuery, SUGGESTED_ICPS, ICP_LABEL, type IcpFit } from '../../../src/lib/discovery/icp.ts'
 import { Notice } from '@/components/ui/states'
 import { cn } from '@/lib/utils'
 
@@ -16,6 +17,8 @@ export interface ResearchContext {
   budget: { maxPerRun: number; maxPerProspect: number }
   candidates?: Array<{ name: string; domain: string; rank: number }>
   candidateSource?: string
+  /** Saved directory rows (one-line descriptions) used for ICP matching in saved mode. */
+  directory?: Array<{ name: string; domain: string | null; oneLiner: string | null }>
 }
 
 /** Opens the New Research dialog from anywhere, optionally with a website filled in. */
@@ -54,6 +57,9 @@ const LIMITS = [5, 10, 20] as const
 export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; onOpenChange: (o: boolean) => void; ctx: ResearchContext }) {
   const [goal, setGoal] = useState<'find' | 'prove'>('prove')
   const [seller, setSeller] = useState('')
+  const [icp, setIcp] = useState('')
+  const [prefs, setPrefs] = useState({ industry: '', geography: '', companySize: '', buyerRole: '', exclusions: '' })
+  const [found, setFound] = useState<Array<{ name: string; domain: string | null; oneLiner: string | null; fit: IcpFit }> | null>(null)
   const [limit, setLimit] = useState<number>(5)
   const [custom, setCustom] = useState(false)
   const [website, setWebsite] = useState('')
@@ -79,7 +85,14 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
 
   const knownOf = (d: string) => ctx.known.find((k) => k.domain === d)
   const sellerDomain = domainOf(seller)
-  const candidates = sellerDomain === 'olostep.com' ? (ctx.candidates ?? []).slice(0, limit) : []
+  const candidates = (found ?? []).filter((f) => f.domain).map((f) => ({ name: f.name, domain: f.domain! }))
+  const profile = { sellerWebsite: seller.trim(), icp: icp.trim(), prefs }
+  function discover() {
+    if (!icp.trim()) return
+    const rows = (ctx.directory ?? []).map((r) => ({ ...r, fit: matchIcp(r.oneLiner ?? '', profile) }))
+    const rank = { match: 0, partial: 1, unknown: 2, not_a_match: 3 } as const
+    setFound(rows.filter((r) => r.fit.verdict === 'match' || r.fit.verdict === 'partial').sort((a, b) => rank[a.fit.verdict] - rank[b.fit.verdict]).slice(0, limit))
+  }
   const typed = domainsIn(website)
   const invalid = website.trim() !== '' && typed.length === 0
   const targets = goal === 'find' ? candidates.map((c) => c.domain) : typed
@@ -164,6 +177,29 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
               <label htmlFor="nr-seller" className="text-[13px] font-medium text-ink-2">Your website</label>
               <input id="nr-seller" value={seller} onChange={(e) => setSeller(e.target.value)} placeholder="e.g. olostep.com" autoComplete="off" className={cn('mt-1', pill)} />
             </div>
+            <div>
+              <label htmlFor="nr-icp" className="text-[13px] font-medium text-ink-2">Who are your ideal customers?</label>
+              <textarea id="nr-icp" value={icp} onChange={(e) => { setIcp(e.target.value); setFound(null) }} rows={2} placeholder="e.g. AI voice agent companies serving healthcare and real estate businesses" className="mt-1 w-full resize-none rounded-[14px] border border-line-strong bg-white px-3.5 py-2 text-[14px] outline-none focus:border-electric" />
+              {(SUGGESTED_ICPS[sellerDomain ?? ''] ?? []).length > 0 && (
+                <div className="mt-1.5 flex flex-wrap gap-1.5" aria-label="Suggested customer profiles">
+                  {SUGGESTED_ICPS[sellerDomain!]!.map((x) => (
+                    <button key={x} type="button" onClick={() => { setIcp(x); setFound(null) }} className={cn('rounded-full border px-2.5 py-1 text-[12px] hover:border-electric', icp === x ? 'border-electric bg-[#e8f4ff] text-[#0c4f9c]' : 'border-line text-ink-2')}>{x}</button>
+                  ))}
+                  <span className="w-full text-[11.5px] text-muted">Suggested starting points for {sellerDomain}, editable. Your website was not analysed live.</span>
+                </div>
+              )}
+            </div>
+            <details className="rounded-[12px] border border-line px-3 py-2">
+              <summary className="text-[13px] font-medium text-ink-2">Targeting preferences (optional)</summary>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                {([['industry', 'Industry'], ['geography', 'Geography'], ['companySize', 'Company size'], ['buyerRole', 'Target buyer role'], ['exclusions', 'Exclusions (comma-separated)']] as const).map(([k, l]) => (
+                  <label key={k} className="text-[12px] text-muted">{l}
+                    <input value={prefs[k]} onChange={(e) => { setPrefs({ ...prefs, [k]: e.target.value }); setFound(null) }} className="mt-0.5 h-8 w-full rounded-md border border-line-strong px-2.5 text-[13px] text-ink outline-none focus:border-electric" />
+                  </label>
+                ))}
+              </div>
+              <p className="mt-1.5 text-[11.5px] text-muted">Size and geography are only used when a website states them; otherwise they stay unknown.</p>
+            </details>
             <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Prospect limit">
               <span className="mr-1 text-[13px] text-muted">Prospects</span>
               {LIMITS.map((n) => (
@@ -172,29 +208,29 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
               <button type="button" aria-pressed={custom} onClick={() => setCustom(true)} className={cn('h-8 rounded-full px-3.5 text-[13px] font-bold', custom ? 'bg-navy text-white' : 'bg-[#f1f7fc] text-[#30496c]')}>Custom</button>
               {custom && <input aria-label="Custom prospect limit" type="number" min={1} max={50} value={limit} onChange={(e) => setLimit(Math.max(1, Math.min(50, Number(e.target.value) || 1)))} className="h-8 w-20 rounded-full border border-line-strong px-3 text-[13px]" />}
             </div>
-            {sellerDomain === 'olostep.com' && (
-              <>
-                <Notice tone="ok" icon={ShieldCheck} title="Captured discovery exists for olostep.com">
-                  <p>6 competitors, 9 repositories, 161 issues. Prospects below come from the {ctx.candidateSource}.</p>
-                  <ButtonLink href="/discover" variant="secondary" size="sm" className="mt-2" onClick={() => onOpenChange(false)}>Open Signals <ArrowRight className="size-3.5" /></ButtonLink>
-                </Notice>
-                <ul className="max-h-48 divide-y divide-line overflow-y-auto rounded-[12px] border border-line text-[13px]" aria-label="Candidate prospects">
-                  {candidates.map((c) => {
-                    const k = knownOf(c.domain)
+            <Button variant="primary" type="button" disabled={!icp.trim()} onClick={discover} data-testid="nr-discover">
+              <Search className="size-3.5" /> Discover
+            </Button>
+            {found && (
+              <div className="space-y-2" data-testid="nr-results">
+                <p className="text-[12px] text-muted">{found.length} of {(ctx.directory ?? []).length} saved companies match · compared with their one-line descriptions · not a live web search. Live discovery searches Olostep for: “{buildDiscoveryQuery(profile)}”</p>
+                <ul className="max-h-56 divide-y divide-line overflow-y-auto rounded-[12px] border border-line text-[13px]" aria-label="ICP matches">
+                  {found.length === 0 && <li className="px-3 py-2 text-muted">No saved company matches this profile. Try broader wording.</li>}
+                  {found.map((f) => {
+                    const k = f.domain ? knownOf(f.domain) : undefined
                     return (
-                      <li key={c.domain} className="flex items-center justify-between gap-3 px-3 py-2">
-                        <span className="min-w-0 truncate"><span className="font-semibold text-ink">{c.name}</span> <span className="text-muted">{c.domain}</span></span>
-                        {k ? <Link href={`/prospects/${k.domain}`} onClick={() => onOpenChange(false)} className="shrink-0 text-[12px] font-bold text-[#115795]">Researched ↗</Link> : <span className="shrink-0 text-[12px] text-muted">New</span>}
+                      <li key={f.name} className="px-3 py-2">
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="min-w-0 truncate"><span className="font-semibold text-ink">{f.name}</span> <span className="text-muted">{f.domain}</span></span>
+                          <span className={cn('shrink-0 rounded-full px-2 py-0.5 text-[11.5px] font-semibold', f.fit.verdict === 'match' ? 'bg-[#e1f0ff] text-[#0c4f9c]' : 'bg-[#f1f5f9] text-[#455c78]')}>{ICP_LABEL[f.fit.verdict]}</span>
+                        </div>
+                        <p className="text-[12px] text-muted">{f.fit.reason} Buyer: {f.fit.suggestedBuyerRole}.{f.fit.unknown.length ? ` Unknown: ${f.fit.unknown.join(', ')}.` : ''}</p>
+                        {k && <Link href={`/prospects/${k.domain}`} onClick={() => onOpenChange(false)} className="text-[12px] font-bold text-[#115795]">Already researched ↗</Link>}
                       </li>
                     )
                   })}
                 </ul>
-              </>
-            )}
-            {sellerDomain && sellerDomain !== 'olostep.com' && (
-              <Notice tone="neutral" icon={Lock} title="Not available for this seller yet">
-                Competitor and prospect discovery exists for olostep.com only. Nothing was run and nothing was spent.
-              </Notice>
+              </div>
             )}
           </div>
         ) : (

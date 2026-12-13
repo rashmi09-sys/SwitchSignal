@@ -43,6 +43,7 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
           budget: { maxPerRun: mode.budget.maxPerRun, maxPerProspect: mode.budget.maxPerProspect },
           candidates: (snapshot.candidates ?? []).map((c) => ({ name: c.name, domain: c.domain, rank: c.rank })),
           candidateSource: 'yc-oss “AI assistant” list, captured 12 Dec 2026',
+      directory: (snapshot.directory?.rows ?? []).map((r) => ({ name: r.name, domain: r.domain, oneLiner: r.oneLiner })),
         },
       }}
     >

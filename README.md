@@ -41,6 +41,22 @@ Every opportunity then gets three separate answers, never one score:
 
 Outreach needs a verified proof **and** strong or moderate relevance. Buying intent is reported, never assumed.
 
+## Seller profile and ideal customer profile
+
+Option A of **New research** now asks three things: your website, **who your ideal customers are** (plain language, for example "AI voice agent companies serving healthcare and real estate businesses"), and how many prospects. Industry, geography, company size, target buyer role and exclusions sit under an optional "Targeting preferences" section. For olostep.com it offers four editable starting profiles (AI voice agents, AI search, recruitment platforms, e-commerce intelligence); these are suggestions, not a live analysis of your website.
+
+How matching works (`src/lib/discovery/icp.ts`):
+
+- The ICP and preferences become the actual Olostep search query (`buildDiscoveryQuery`), which `/api/discover` sends to `/v1/searches` in live mode.
+- Each company is compared with the ICP using only its own website text: **Match**, **Partial match**, **Not a match** or **Unknown**, with a one-line reason. Exclusions rule a company out.
+- Company size and geography are never guessed: if a website does not state them they are listed as unknown and do not count either way.
+- The buyer role is labelled **suggested, not identified**. No people are looked up.
+- ICP fit is a separate answer from proof relevance, buying intent and technical verification.
+
+In the saved demo, Discover filters the 172 saved companies by their one-line descriptions and says so; live discovery needs an Olostep key.
+
+<p align="center"><img src="docs/screenshots/final/desktop-13-icp-discover.png" alt="New research: your website, ideal customer profile, Discover and ICP matches" width="560"></p>
+
 ## How SwitchSignal works
 
 ```mermaid
@@ -58,7 +74,7 @@ flowchart LR
   I --> J[Private proof page<br/>approve, share, revoke]
 ```
 
-In the app the journey is one strip: **Discover → Research → Build → Verify → Write → Review**. Each step opens its real output: the company list, the researched prospects, the three proof recipes, the verified answer test, the drafts, and the review queue.
+The full journey is **Understand seller → Define ICP → Discover → Research → Build → Verify → Write → Review**; in the app the last six are one strip. Each step opens its real output: the company list, the researched prospects, the three proof recipes, the verified answer test, the drafts, and the review queue.
 
 Two ways in:
 
@@ -281,7 +297,7 @@ Live research from the web app also needs `SWITCHSIGNAL_MODE=live`, `SWITCHSIGNA
 ## Testing and reproducibility
 
 ```sh
-npm run check            # typecheck + 134 engine tests (113 SwitchSignal + the starter's 21)
+npm run check            # typecheck + 138 engine tests (117 SwitchSignal + the starter's 21)
 npm run web:check        # TypeScript + ESLint for the web app
 npm run web:build
 npm run test:e2e -w switchsignal-web   # 26 Playwright tests
@@ -305,7 +321,7 @@ Tests cover discovery parsing and counts, dedupe and directory filtering, search
 ## Known limitations
 
 - The REST client, including `/v1/searches` and the credits check, has not made a live call. Everything live in this repo came through Olostep's connected tool.
-- Natural-language requests are parsed by rules (count, domains, keywords), not by an LLM planner. The optional LLM only orders outreach sentences.
+- Natural-language requests and ICP matching use rules (concept keywords, counts, domains), not an LLM planner. ICP fit in the saved demo is judged from one-line descriptions only; prospect pages do not show ICP fit yet, and the launch film predates the ICP field. The optional LLM only orders outreach sentences.
 - Search returns at most 20 results per call; larger requests need several searches and cost more.
 - Proof sharing uses a local file store. That is not durable on Vercel; a hosted deployment needs a real store, and without one sharing stays off.
 - Buying intent is almost always "none" so far. That's the honest result, not a bug.

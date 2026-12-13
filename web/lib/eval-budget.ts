@@ -9,7 +9,9 @@ import { createHash } from 'node:crypto'
 
 export const EVAL_TOTAL = 300
 export const EVAL_PER_RUN = 20
+/** Per-visitor daily runs. SWITCHSIGNAL_EVAL_PER_VISITOR can raise it briefly for an approved validation run. */
 export const EVAL_PER_VISITOR_PER_DAY = 3
+const perVisitor = () => Math.max(1, Math.min(10, Number(process.env.SWITCHSIGNAL_EVAL_PER_VISITOR) || EVAL_PER_VISITOR_PER_DAY))
 const STALE_RUN_S = 180
 
 export interface EvalRun { kind: 'research' | 'discover'; input: string; visitor: string; at: string; reserved: number; charged: number | null; status: 'running' | 'done' | 'error'; summary?: string }
@@ -62,7 +64,7 @@ export async function reserve(store: LedgerStore, kind: EvalRun['kind'], input: 
     const prev = l.runs[key]
     if (prev) return { error: `This ${kind === 'research' ? 'website' : 'search'} was already run live${prev.summary ? `: ${prev.summary.replace(/\.+$/, '')}` : ''}. Try a different one.` }
     const today = now.toISOString().slice(0, 10)
-    if (Object.values(l.runs).filter((r) => r.visitor === visitor && r.at.startsWith(today)).length >= EVAL_PER_VISITOR_PER_DAY) return { error: `Live evaluation is limited to ${EVAL_PER_VISITOR_PER_DAY} runs per visitor per day.` }
+    if (Object.values(l.runs).filter((r) => r.visitor === visitor && r.at.startsWith(today)).length >= perVisitor()) return { error: `Live evaluation is limited to ${perVisitor()} runs per visitor per day.` }
     if (l.spent + correction() + max > EVAL_TOTAL) return { error: `The shared evaluation budget is used up (${Math.max(0, EVAL_TOTAL - l.spent - correction())} of ${EVAL_TOTAL} credits left). The saved demo still works.` }
     l.spent += max
     l.runs[key] = { kind, input: input.slice(0, 200), visitor, at: now.toISOString(), reserved: max, charged: null, status: 'running' }

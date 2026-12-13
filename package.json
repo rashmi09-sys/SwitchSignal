@@ -17,6 +17,7 @@
     "web:dev": "npm run dev -w switchsignal-web",
     "web:build": "npm run web:snapshot && npm run build -w switchsignal-web",
     "web:check": "npm run typecheck -w switchsignal-web && npm run lint -w switchsignal-web",
+    "web:start": "npm run start -w switchsignal-web",
     "live:validate": "node scripts/live-validate.ts"
   },
   "dependencies": {

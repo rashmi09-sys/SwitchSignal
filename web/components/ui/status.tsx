@@ -1,5 +1,5 @@
 import { Badge, type Tone } from './badge'
-import { STATE_LABEL, stateTone } from '@/lib/data'
+import { STATE_LABEL, stateTone } from '@/lib/labels'
 
 const TECH: Record<string, [string, Tone]> = {
   VERIFIED: ['Verified', 'ok'],

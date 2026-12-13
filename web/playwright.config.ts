@@ -20,9 +20,9 @@ export default defineConfig({
   ],
   webServer: {
     command: 'npx next start --port 3100',
-    url: 'http://localhost:3100/overview',
+    url: 'http://localhost:3100/switchboard',
     reuseExistingServer: false,
     timeout: 60_000,
-    env: { SWITCHSIGNAL_WEB_DATA_DIR: dataDir, OLOSTEP_API_KEY: '', SWITCHSIGNAL_MODE: '', SWITCHSIGNAL_OPERATOR_TOKEN: '', SWITCHSIGNAL_CONSOLE_PASSWORD: '' },
+    env: { SWITCHSIGNAL_WEB_DATA_DIR: dataDir, SWITCHSIGNAL_DATA_DIR: join(dataDir, 'live'), SWITCHSIGNAL_STORE: '', OLOSTEP_API_KEY: '', SWITCHSIGNAL_MODE: '', SWITCHSIGNAL_OPERATOR_TOKEN: '', SWITCHSIGNAL_CONSOLE_PASSWORD: '' },
   },
 })

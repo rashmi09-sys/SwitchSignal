@@ -15,27 +15,34 @@ function watchConsole(page: Page) {
 }
 
 const ROUTES = [
+  ['/switchboard', 'Five prospects. One ready for review.'],
   ['/overview', 'Who should you reach out to today?'],
-  ['/discover', 'Discover'],
-  ['/prospects', 'Prospects'],
+  ['/discover', 'Who’s looking for a better solution?'],
+  ['/prospects', '5 companies researched.'],
   ['/prospects/rezora.io', 'Rezora IO'],
-  ['/proof-lab', 'Proof Lab'],
-  ['/outreach', 'Outreach'],
+  ['/proof-lab', 'See what we built for them.'],
+  ['/outreach', 'Every sentence, backed by evidence.'],
   ['/activity', 'Activity'],
-  ['/credits', 'Credits'],
+  ['/credits', 'Where the credits went.'],
   ['/settings', 'Settings'],
 ] as const
 
-test('every console route renders without console errors, and the sidebar navigates', async ({ page }) => {
+test('every console route renders without console errors, and the top bar and workspace menu navigate', async ({ page }) => {
   const errors = watchConsole(page)
   for (const [path, heading] of ROUTES) {
     await page.goto(path)
     await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible()
   }
-  await page.goto('/overview')
-  for (const label of ['Discover', 'Prospects', 'Proof Lab', 'Outreach', 'Activity', 'Credits', 'Settings', 'Overview']) {
+  await page.goto('/')
+  await expect(page).toHaveURL(/\/switchboard$/)
+  for (const label of ['Discover', 'Prospects', 'Proof Lab', 'Outreach', 'Switchboard']) {
     await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: label }).click()
-    await expect(page.getByRole('link', { name: label, exact: true }).first()).toHaveAttribute('aria-current', 'page')
+    await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: label, exact: true })).toHaveAttribute('aria-current', 'page')
+  }
+  for (const label of ['Overview', 'Activity', 'Credits', 'Settings']) {
+    await page.getByRole('button', { name: /Workspace/ }).click()
+    await page.getByRole('menuitem', { name: new RegExp(label) }).click()
+    await expect(page).toHaveURL(new RegExp(`/${label.toLowerCase()}$`))
   }
   expect(errors).toEqual([])
 })
@@ -55,9 +62,13 @@ test('overview metrics match their sources and keep the benchmark separate', asy
 
 test('discover: real counts, filters, empty state for explicit intent, and the detail panel', async ({ page }) => {
   await page.goto('/discover')
-  await expect(page.getByText(`${snap.modeA.listed} issues`)).toBeVisible()
-  await expect(page.getByText(`${snap.modeA.signals.length} examined`)).toBeVisible()
-  await expect(page.getByText('0 qualified')).toBeVisible()
+  const funnel = page.getByTestId('discover-funnel').locator('li')
+  await expect(funnel.nth(0)).toContainText(`${snap.modeA.listed}Issues listed`)
+  await expect(funnel.nth(1)).toContainText(`${snap.modeA.screenedOut}Screened out`)
+  await expect(funnel.nth(2)).toContainText(`${snap.modeA.signals.length}Examined`)
+  await expect(funnel.nth(3)).toContainText('17Real pain')
+  await expect(funnel.nth(4)).toContainText('0Qualified')
+  await expect(page.getByText('17 real problems. No verified buyers yet.')).toBeVisible()
   await expect(page.locator('tbody tr')).toHaveCount(24)
   await page.getByRole('button', { name: /Explicit switching intent/ }).click()
   await expect(page.getByText('No signals match')).toBeVisible()
@@ -68,7 +79,7 @@ test('discover: real counts, filters, empty state for explicit intent, and the d
   await expect(page.locator('tbody tr')).toHaveCount(3)
   await page.locator('tbody tr').first().click()
   const dialog = page.getByRole('dialog')
-  await expect(dialog.getByText('Qualification decision')).toBeVisible()
+  for (const h of ['Observed', 'What it could mean', 'What we tested', 'Decision', 'Next step']) await expect(dialog.getByRole('heading', { name: h, exact: true })).toBeVisible()
   await expect(dialog.getByText('Rejected: not a sales lead')).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(dialog).toBeHidden()
@@ -118,15 +129,19 @@ test('workspace: three independent assessments, run history and tabs', async ({ 
 test('proof lab: saved caller questions, the unsupported one is declined, free-form questions quote or decline', async ({ page }) => {
   await page.goto('/proof-lab')
   await expect(page.getByText('49', { exact: true }).first()).toBeVisible()
-  await page.getByRole('option', { name: /Where is your main office/ }).click()
+  await expect(page.getByTestId('proof-flow')).toContainText('Input')
+  await expect(page.getByTestId('proof-flow')).toContainText('Verification')
+  const stats = page.getByTestId('proof-stats')
+  for (const [v, l] of [['49', 'verified sections'], ['7', 'set aside'], ['5', 'caller questions answered'], ['1', 'declined'], ['8', 'credits']]) await expect(stats.locator('div', { hasText: l })).toContainText(v)
+  await page.getByRole('option', { name: 'Office location' }).click()
   await expect(page.getByText('Compass Office, 1004 King Street, Alexandria, VA 22314').first()).toBeVisible()
-  await page.getByRole('option', { name: /commission rate/ }).click()
-  await expect(page.getByText('Agent (declined)')).toBeVisible()
+  await page.getByRole('option', { name: 'Commission rates' }).click()
+  await expect(page.getByTestId('declined')).toBeVisible()
   await expect(page.getByText(/won't guess/)).toBeVisible()
-  await page.getByLabel('Try your own question').fill('Do you have a pool?')
+  await page.getByLabel('Ask your own question').fill('Do you have a pool?')
   await page.getByRole('button', { name: 'Ask' }).click()
   await expect(page.getByText(/Too few key terms/)).toBeVisible()
-  await page.getByLabel('Try your own question').fill('Do you do home staging?')
+  await page.getByLabel('Ask your own question').fill('Do you do home staging?')
   await page.getByRole('button', { name: 'Ask' }).click()
   await expect(page.getByText(/Home Staging Services Designed To Sell/).first()).toBeVisible()
   await page.getByRole('link', { name: /Palantir careers/ }).click()
@@ -166,9 +181,16 @@ test('proof pages: drafts are private, approval needs a name, revocation is fina
 
   await page.goto(`/preview/${TOKEN}`)
   await expect(page.getByText('Draft: not public')).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Here’s what we built for Rezora.' })).toBeVisible()
+  await expect(page.getByText('We turned five public real estate website pages into a source-linked knowledge sample for an AI calling agent.')).toBeVisible()
+  await expect(page.getByTestId('illustrative-notice')).toBeVisible()
+  await page.getByRole('option', { name: 'Commission rates' }).click()
+  await expect(page.getByTestId('declined')).toBeVisible()
+  await expect(page.getByLabel('Ask your own question')).toHaveCount(0)
+  await expect(page.getByRole('link', { name: /Get a key at olostep.com/ })).toHaveAttribute('href', 'https://www.olostep.com')
   await expect(page.getByText('Prepared for').first()).toBeVisible()
   await expect(page.getByText('Illustrative example only.').first()).toBeVisible()
-  const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'Download CSV' }).click()])
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'CSV', exact: true }).click()])
   const csv = readFileSync((await dl.path())!, 'utf8')
   expect(csv).not.toMatch(/@thegoodhartgroup|703\.362/)
 
@@ -193,7 +215,9 @@ test('live research refuses without credentials and never shows captured data as
   await page.getByRole('button', { name: 'Research', exact: true }).click()
   await expect(page.getByText('Live research is off in this workspace')).toBeVisible()
   await expect(page.getByText(/Nothing was run and nothing was spent/)).toBeVisible()
-  await page.getByLabel('Company website').last().fill('rezora.io')
+  await expect(page.getByText('Actual spend')).toBeVisible()
+  await expect(page.getByText('None yet')).toBeVisible()
+  await page.getByLabel('Prospect website').fill('rezora.io')
   await page.getByRole('link', { name: /Open Rezora IO/ }).click()
   await expect(page).toHaveURL(/\/prospects\/rezora\.io/)
 })

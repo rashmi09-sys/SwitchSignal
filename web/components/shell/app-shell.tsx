@@ -137,7 +137,7 @@ export function AppShell({ info, search, names, children }: { info: ShellInfo; s
           <Link href="/prospects" aria-label="SwitchSignal home" className="shrink-0 rounded-md">
             <Logo />
           </Link>
-          <nav aria-label="Main" className="mx-auto hidden items-center gap-2 lg:flex">
+          <nav aria-label="Main" className="mx-auto hidden items-center gap-2 lg:flex lg:max-xl:gap-0.5">
             {MAIN.map((it) => {
               const active = isActive(pathname, it.href)
               const Icon = it.icon
@@ -161,7 +161,7 @@ export function AppShell({ info, search, names, children }: { info: ShellInfo; s
             </button>
             <Link href="/settings#data-mode" title={info.modeReason} className="hidden h-9 shrink-0 items-center gap-2 whitespace-nowrap px-2 text-[13px] text-[#57575c] hover:text-ink sm:inline-flex">
               <span className={cn('size-[7px] rounded-full', info.mode === 'live' ? 'bg-electric' : 'bg-[#167eba]')} aria-hidden="true" />
-              {info.mode === 'live' ? 'Live research' : 'Captured demo'}
+              <span className="lg:max-xl:sr-only">{info.mode === 'live' ? 'Live research' : 'Captured demo'}</span>
             </Link>
             <button onClick={() => setResearchOpen(true)} aria-label="New research" title="New research" className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[9px] bg-navy px-3.5 text-[13.5px] font-bold text-white transition-colors hover:bg-navy-2">
               <Plus className="size-4" /> <span className="hidden xl:inline">New research</span>

@@ -1,4 +1,4 @@
-# Status (updated 2026-12-13, Phase 4: frontend redesign)
+# Status (updated 2026-12-13, Ice Edition)
 
 Labels: **Live-captured** (real page fetched through the Olostep connected tool, saved, parsed by our code) · **Offline tested** · **Implemented, unverified** · **Partial** · **Blocked** · **Not started**
 
@@ -24,7 +24,11 @@ Important distinction: every live result below came through the **Olostep MCP co
 | Supabase | Partial | Schema only. Proof sharing goes through a `SharingStore` interface; only the file backend exists, any other backend fails closed |
 | Frontend (web/) | **Built, captured mode (Phase 4 redesign)** | Switchboard + 10 console routes + proof page; 18 Playwright tests on the production build; live results render through the same contracts (tested with a mocked transport); live mode never run against the real API (no credits authorized). See docs/WEB_APP.md |
 
-## Phase 4: frontend redesign (0 credits)
+## Ice Edition (0 credits)
+
+Final design applied across every route: white header, navy waveform hero (supplied Signal.svg), review queue + prospect inspector with the six-topic caller test, Switchboard as an alternate view (fully visible on load; animation only on labelled replay), Signals, Proof Lab (results first, technical detail folded), Outreach, proof page ("Built for Rezora IO."), New Research with multi-prospect and CSV workflows, live proof pages behind the same approval gates. Visible copy cut substantially. Checks: 123/123 engine tests, 22/22 Playwright, TypeScript, ESLint and build clean; no overflow or console errors at 1920, 1440, 1280, 1024, 768, 390 and 375 px. No Olostep calls, no deployment, nothing sent.
+
+## Phase 4: frontend redesign (0 credits, superseded visually by Ice)
 
 Redesigned from the approved Switchboard reference: forest / ivory / lime tokens, Space Grotesk, DM Sans and DM Mono, horizontal navigation, and the interactive Switchboard as the new home. The Switchboard, proof page, Proof Lab, workspace, Prospects, Discover, Outreach and New Research were rebuilt. Outreach now links each sentence to the generator's recorded evidence when the text matches word for word, and never invents a mapping. Live results stored by `/api/research` now appear in the app, labelled Live run. Proof sharing persistence sits behind a fail-closed store interface. Checks: 122/122 engine tests, 18/18 Playwright, TypeScript, ESLint and the production build are clean; no console errors or horizontal overflow from 375 to 1920 px. No Olostep calls, no deployment, nothing sent.
 

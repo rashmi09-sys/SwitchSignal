@@ -1,8 +1,12 @@
-# SwitchSignal web app (Phase 4 redesign)
+# SwitchSignal web app (Ice Edition)
 
-A Next.js 16 app in `web/`, in the same repository and npm workspace as the engine. It imports the engine from `src/` directly; nothing in the backend was replaced. Phase 4 screenshots: `docs/screenshots/phase4/` (Phase 3 shots remain in `docs/screenshots/` for comparison).
+A Next.js 16 app in `web/`, in the same repository and npm workspace as the engine. It imports the engine from `src/` directly; nothing in the backend was replaced. Ice Edition screenshots: `docs/screenshots/ice/` (Phase 4 green shots kept in `docs/screenshots/phase4/` for history only; that palette is discontinued).
 
-**Design (Phase 4).** Deep forest, warm ivory and electric lime; Space Grotesk headings, DM Sans body, DM Mono metadata (self-hosted through fontsource, no external font requests); a horizontal forest top bar (Switchboard, Discover, Prospects, Proof Lab, Outreach; search, credit snapshot, data mode, New research, Workspace menu with Overview, Activity, Credits, Settings); mobile drawer. "Switchboard" is the signature view; the product is still SwitchSignal.
+**Design: Ice Edition (final).** White workspace, midnight navy hero (#06142F → #0C264E) with the supplied `web/public/signal.svg` (decorative only, calm drift, off for reduced motion), ice blue actions (#C7EDFF), electric blue (#189BFF) for verified paths and the selected-row rail, cool borders (#DBE6F1). Space Grotesk headings and numbers, DM Sans body, DM Mono metadata (self-hosted). Theme tokens live in `web/app/globals.css`; the legacy token names `forest` and `lime` now carry navy and ice values so every component inherits Ice.
+
+**Navigation.** White header: logo, Prospects · Signals · N · Proof lab · Outreach, search (⌘K), Captured/Live indicator, New research, workspace avatar menu (Switchboard, Overview, Activity, Credits, Settings). `/` opens `/prospects`.
+
+**Home (`/prospects`).** Navy hero with data-derived kicker, headline and CTA ("One proof is ready." / "Review Rezora"); Table | Switchboard toggle; review queue (57%) with search, status filter, sort, pagination above 8 rows, original-benchmark history, CSV export, import and an all-columns view (`?view=list`); prospect inspector (43%) with icon meta row, six icon caller topics (Areas, Repairs, Military, Office, Hours, Fees) showing the engine's verbatim answer, View evidence (quote, section, original URL), the refusal, and an own-question box. Stopped prospects show an illustration, a short reason and, behind "Why?", the explanation and what would help; outreach stays blocked. Company marks are illustrative placeholders, labelled as such.
 
 ## Data modes
 
@@ -65,6 +69,11 @@ npm run build -w switchsignal-web && npm run test:e2e -w switchsignal-web
 
 On a Mac, `PLAYWRIGHT_CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`, or run `npx playwright install chromium` and remove the `executablePath` line in `web/playwright.config.ts`.
 
+## New Research (status)
+
+- **Option A, find new customers:** for olostep.com, shows 5 / 10 / 20 / custom candidates from the captured yc-oss "AI assistant" list (12 Dec, same selection rule as the benchmark), marks companies already researched, and estimates cost. In live mode it researches the new ones one at a time through `/api/research`. **A fresh live yc-oss scrape and discovery for other sellers are not wired yet**; the candidate list is the capture and is labelled as such.
+- **Option B, research prospects:** one or many domains, or a CSV upload (domains de-duplicated, formula cells ignored). Shows workflow, number of new prospects, worst-case estimate, spending limit and actual spend; requires an explicit confirmation and the operator token; runs sequentially with real per-company progress and "Cancel after this one". Imported rows in the list view open the same dialog. Captured mode never runs anything.
+
 ## Live integration requirements
 
 1. `OLOSTEP_API_KEY` (server only), `SWITCHSIGNAL_MODE=live`, `SWITCHSIGNAL_OPERATOR_TOKEN` (24+ random characters).
@@ -84,6 +93,11 @@ Ready to deploy, not deployed.
 - Approving from a deployed instance requires the operator token; without one it is refused.
 - The build is clean (no warnings); all pages are server-rendered on demand.
 - Security headers: `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: DENY`; proof pages are `noindex`.
+
+## Deployment readiness and blockers
+
+- Fixed: `web/data/snapshot.json` was excluded by the root `.gitignore` rule `data/`, so a fresh clone (and Vercel) could not build. It is now committed.
+- Blockers before a public deployment: set `SWITCHSIGNAL_CONSOLE_PASSWORD`; approvals persist only in a local file (Vercel's disk is not persistent; Supabase adapter not built, `SWITCHSIGNAL_STORE=supabase` fails closed); live mode never exercised against the real API.
 
 ## Remaining limitations
 

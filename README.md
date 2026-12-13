@@ -60,7 +60,7 @@ A Next.js console in `web/` (same repo, npm workspace) over the same engine: Ove
 npm ci && npm run web:dev   # http://localhost:3000
 ```
 
-Routes, checklist, tests, deployment notes and limitations: [docs/WEB_APP.md](docs/WEB_APP.md). Phase 4 screenshots: `docs/screenshots/phase4/`. The app opens on the Switchboard (`/switchboard`).
+Routes, checklist, tests, deployment notes and limitations: [docs/WEB_APP.md](docs/WEB_APP.md). Screenshots: `docs/screenshots/ice/`. The app opens on the Prospects workspace (`/prospects`); the Switchboard is an alternate view.
 
 ## Run it
 

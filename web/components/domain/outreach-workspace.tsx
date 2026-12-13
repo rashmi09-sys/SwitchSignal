@@ -189,7 +189,7 @@ export function OutreachWorkspace({ prospects }: { prospects: OutreachProspect[]
 
               <div className="overflow-hidden rounded-xl border border-line">
                 <div className="space-y-2 border-b border-line bg-surface-warm px-4 py-3 text-[14px]">
-                  <p className="flex gap-3"><span className="w-16 shrink-0 text-muted">To</span><span className="text-faint">Not set: a person chooses the recipient outside SwitchSignal</span></p>
+                  <p className="flex gap-3"><span className="w-16 shrink-0 text-muted">To</span><span className="text-faint" title="A person chooses the recipient outside SwitchSignal">Not set</span></p>
                   {draft.subject !== null && (
                     <div className="flex items-center gap-3">
                       <label htmlFor="draft-subject" className="w-16 shrink-0 text-muted">Subject</label>
@@ -306,8 +306,8 @@ export function OutreachWorkspace({ prospects }: { prospects: OutreachProspect[]
           </div>
         )}
         {p.eligible && st && (
-          <div className="overflow-hidden rounded-2xl border border-line bg-surface">
-            <p className="border-b border-line px-4 py-2.5 text-[14px] font-semibold text-ink">Message checks</p>
+          <details key={allPassed ? 'ok' : 'failing'} open={!allPassed} className="overflow-hidden rounded-2xl border border-line bg-surface">
+            <summary className="cursor-pointer px-4 py-2.5 text-[14px] font-semibold text-ink">Message checks · {st.checks.filter((c) => c.passed).length}/{st.checks.length} passed</summary>
             <ul className="divide-y divide-line">
               {st.checks.map((c) => (
                 <li key={c.id} className="flex items-start gap-2 px-4 py-2">
@@ -319,7 +319,7 @@ export function OutreachWorkspace({ prospects }: { prospects: OutreachProspect[]
                 </li>
               ))}
             </ul>
-          </div>
+          </details>
         )}
         <div className="rounded-2xl border border-line bg-surface p-4">
           <p className="text-[14px] font-semibold text-ink">Assessment</p>

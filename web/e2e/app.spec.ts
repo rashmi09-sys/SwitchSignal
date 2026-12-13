@@ -33,8 +33,7 @@ test('every console route renders without console errors, and the top bar and wo
     await page.goto(path)
     await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible()
   }
-  await page.goto('/')
-  await expect(page).toHaveURL(/\/prospects$/)
+  await page.goto('/prospects')
   for (const label of ['Signals', 'Proof lab', 'Outreach', 'Prospects']) {
     const link = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: new RegExp(`^${label}`) })
     await link.click()

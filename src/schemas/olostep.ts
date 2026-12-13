@@ -86,3 +86,24 @@ export const creditsInfoResponse = z
       .optional(),
   })
   .passthrough()
+
+/**
+ * POST /v1/searches (documented at docs.olostep.com/api-reference/searches/create): a natural-language web
+ * search returning deduplicated links with titles and descriptions. Parsed permissively; links may sit at the
+ * top level or under `result`. STATUS: implemented from the docs, never called live in this project.
+ */
+const searchLink = z.object({ url: z.string(), title: z.string().nullish(), description: z.string().nullish() }).passthrough()
+export const searchResponse = z
+  .object({
+    id: z.string().nullish(),
+    links: z.array(searchLink).nullish(),
+    result: z.object({ links: z.array(searchLink).nullish() }).passthrough().nullish(),
+    credits_consumed: z.number().nullish(),
+  })
+  .passthrough()
+export type SearchResponse = z.infer<typeof searchResponse>
+
+export function searchLinks(r: SearchResponse): Array<{ url: string; title: string | null; description: string | null }> {
+  const raw = r.links ?? r.result?.links ?? []
+  return raw.map((l) => ({ url: l.url, title: l.title ?? null, description: l.description ?? null }))
+}

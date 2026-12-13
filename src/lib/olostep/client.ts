@@ -10,7 +10,9 @@ import {
   mapResponse,
   retrieveResponse,
   scrapeResponse,
+  searchResponse,
   type MapResponse,
+  type SearchResponse,
   type ScrapeResponse,
 } from '../../schemas/olostep.ts'
 
@@ -69,6 +71,11 @@ export class OlostepClient {
 
   scrape(body: { url_to_scrape: string; formats: Array<'html' | 'markdown' | 'text' | 'json'>; [k: string]: unknown }, ctx: CallContext = {}): Promise<ScrapeResponse> {
     return this.request({ method: 'POST', path: 'v1/scrapes', body, schema: scrapeResponse, idempotent: false }, ctx)
+  }
+
+  /** Web search (POST /v1/searches). Charged like any other call: estimated, reserved and budgeted by the ledger. */
+  search(body: { query: string; limit?: number }, ctx: CallContext = {}): Promise<SearchResponse> {
+    return this.request({ method: 'POST', path: 'v1/searches', body, schema: searchResponse, idempotent: false }, { ...ctx, noCache: true })
   }
 
   map(body: { url: string; top_n?: number; include_urls?: string[]; exclude_urls?: string[]; search_query?: string; cursor?: string }, ctx: CallContext = {}): Promise<MapResponse> {

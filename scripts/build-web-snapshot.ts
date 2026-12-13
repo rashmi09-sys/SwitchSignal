@@ -168,6 +168,8 @@ const snapshot = {
       selectionRule: null,
     },
   ],
+  /** The whole captured yc-oss list, searchable in saved mode. Not researched. */
+  directory: { source: 'YC directory via yc-oss, tag "AI assistant"', capturedAt: '2026-12-12', rows: (ycRows as Array<{ name: string; website?: string; one_liner?: string; batch?: string; status?: string; url?: string }>).map((r) => { let domain: string | null = null; try { domain = r.website ? new URL(r.website).hostname.replace(/^www\./, '').toLowerCase() : null } catch { /* keep null */ } return { name: r.name, website: r.website || null, domain, oneLiner: r.one_liner ?? null, batch: r.batch ?? null, status: r.status ?? null, ycUrl: r.url ?? null } }) },
   /** Further candidates from the same captured yc-oss list, by the same selection rule. Not researched. */
   candidates: (selectNewestActive(ycRows as never, 50) as Array<{ name: string; website: string; one_liner?: string; batch?: string }>).map((r, i) => ({ rank: i + 1, name: r.name, website: r.website, domain: new URL(r.website).hostname.replace(/^www\./, ''), oneLiner: r.one_liner ?? null, batch: r.batch ?? null })),
   companies: Object.fromEntries(picks.map((r) => [new URL(r.website).hostname.replace(/^www\./, ''), { name: r.name, website: r.website, oneLiner: r.one_liner ?? null, batch: r.batch ?? null, teamSize: r.team_size ?? null, ycUrl: r.url ?? null, launchedAt: r.launched_at ? new Date(r.launched_at * 1000).toISOString() : null }])),

@@ -89,6 +89,7 @@ export interface Snapshot {
   estimates: { perProspect: Record<string, { credits: number; basis: string }>; perCall: Record<string, { credits: number | null; basis: string }> }
   demoQuestions: Record<string, { answerable: string[]; unsupported: string }>
   /** Further yc-oss candidates from the same 12 Dec capture, by the same rule. Not researched. */
+  directory?: { source: string; capturedAt: string; rows: Array<{ name: string; website: string | null; domain: string | null; oneLiner: string | null; batch: string | null; status: string | null; ycUrl: string | null }> }
   candidates?: Array<{ rank: number; name: string; website: string; domain: string; oneLiner: string | null; batch: string | null }>
 }
 

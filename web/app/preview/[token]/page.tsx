@@ -20,8 +20,8 @@ export default async function PreviewPage({ params }: { params: Promise<{ token:
   const label = { draft: 'Draft: not public', approved: `Approved by ${page.approvedBy} · ${formatDateTime(page.approvedAt)}`, revoked: `Revoked · ${formatDateTime(page.revokedAt)}` }[page.status]
   return (
     <>
-      <div className="sticky top-0 z-30 bg-ink text-white">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-2 px-5 py-2.5 text-[13px]">
+      <div className="sticky top-0 z-30 border-b border-white/10 bg-forest-dark text-white">
+        <div className="mx-auto flex w-[92%] max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 py-2.5 text-[13px]">
           <Link href={`/prospects/${e.opportunity.prospect.domain}`} className="inline-flex items-center gap-1 text-white/70 hover:text-white"><ArrowLeft className="size-3.5" /> Back</Link>
           <span className="inline-flex items-center gap-1.5 font-medium"><Eye className="size-3.5" /> Private preview</span>
           <span className="text-white/70">{label}</span>

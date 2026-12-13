@@ -27,9 +27,9 @@ export function PageHeader({ title, description, actions, eyebrow }: { title: Re
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0 max-w-3xl">
-        {eyebrow && <div className="mb-1.5">{eyebrow}</div>}
-        <h1 className="text-xl font-semibold tracking-[-0.015em] text-ink">{title}</h1>
-        {description && <p className="mt-1 text-[13.5px] leading-relaxed text-muted">{description}</p>}
+        {eyebrow && <div className="mb-2 font-mono text-[12px] uppercase tracking-[0.12em] text-muted">{eyebrow}</div>}
+        <h1 className="font-display text-[30px] font-bold leading-[1.08] tracking-[-0.035em] text-ink sm:text-[38px]">{title}</h1>
+        {description && <p className="mt-2 text-[15.5px] leading-relaxed text-muted">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>

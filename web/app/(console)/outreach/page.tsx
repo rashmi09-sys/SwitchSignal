@@ -31,10 +31,11 @@ export default function OutreachPage() {
   })
   prospects.sort((a, b) => Number(b.eligible) - Number(a.eligible))
   return (
-    <div className="mx-auto max-w-[1400px] space-y-5">
+    <div className="space-y-6">
       <PageHeader
-        title="Outreach"
-        description="Review drafts written from verified facts only. Edits must be revalidated. Nothing is sent from here: copy a draft when a person has decided to use it."
+        eyebrow="Outreach"
+        title="Every sentence, backed by evidence."
+        description="Drafts are written from verified facts only. Click a sentence to see what supports it. Edits must be revalidated, and nothing is sent from here: a person copies a draft once they decide to use it."
       />
       <Suspense>
         <OutreachWorkspace prospects={prospects} />

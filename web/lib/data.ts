@@ -1,3 +1,4 @@
+import { isLiveRun, liveEntries, liveRuns } from './live'
 import { snapshot, type OpportunityEntry, type RunInfo } from './snapshot'
 import type { Opportunity } from '../../src/types/index.ts'
 
@@ -31,7 +32,19 @@ export function domainOf(website: string): string {
   }
 }
 
-export const runById = (id: string): RunInfo | undefined => snapshot.runs.find((r) => r.id === id)
+export const runById = (id: string): RunInfo | undefined => (isLiveRun(id) ? liveRuns().find((r) => r.id === id) : snapshot.runs.find((r) => r.id === id))
+
+/** Captured entries plus any live results stored on this server. Live entries keep their own run ids. */
+export function allEntries(): OpportunityEntry[] {
+  return [...snapshot.opportunities, ...liveEntries()]
+}
+
+/** Domains in benchmark order, then companies that only exist as live runs. */
+function prospectDomains(): string[] {
+  const base = benchmarkEntries().map((b) => b.opportunity.prospect.domain)
+  const extra = liveEntries().map((e) => e.opportunity.prospect.domain).filter((d) => !base.includes(d))
+  return [...base, ...new Set(extra)]
+}
 
 export function benchmarkEntries(): OpportunityEntry[] {
   return snapshot.opportunities.filter((e) => e.runId === 'benchmark')
@@ -43,12 +56,12 @@ export function followUpEntries(): OpportunityEntry[] {
 
 /** The latest run per company, in the benchmark's order. Earlier runs stay available. */
 export function latestEntries(): OpportunityEntry[] {
-  return benchmarkEntries().map((b) => runsForDomain(b.opportunity.prospect.domain)[0]!)
+  return prospectDomains().map((d) => runsForDomain(d)[0]!)
 }
 
 /** All runs for one prospect, newest first. */
 export function runsForDomain(domain: string): OpportunityEntry[] {
-  return snapshot.opportunities
+  return allEntries()
     .filter((e) => e.opportunity.prospect.domain === domain)
     .sort((a, b) => (runById(b.runId)!.capturedAt > runById(a.runId)!.capturedAt ? 1 : -1))
 }
@@ -93,19 +106,19 @@ export interface ProspectRow {
  * batches, so their cost cannot be attributed to one company.
  */
 export function prospectRows(): ProspectRow[] {
-  return benchmarkEntries().map((b) => {
-    const domain = b.opportunity.prospect.domain
+  return prospectDomains().map((domain) => {
     const runs = runsForDomain(domain)
     const latest = runs[0]!
     const o = latest.opportunity
     const c = snapshot.companies[domain]
     const a = o.assessment
     const confirmed = latest.runId === 'rezora-customer-site'
+    const live = isLiveRun(latest.runId)
     return {
       domain,
       name: o.prospect.name ?? domain,
       website: o.prospect.website,
-      industry: 'AI assistant (YC tag)',
+      industry: c ? 'AI assistant (YC tag)' : 'Not classified (live run)',
       oneLiner: c?.oneLiner ?? null,
       latestRun: latest.runId,
       runs: runs.map((r) => ({ runId: r.runId, label: runById(r.runId)!.label, state: r.opportunity.state })),
@@ -116,7 +129,9 @@ export function prospectRows(): ProspectRow[] {
       state: o.state,
       stateNote: o.rejection?.explanation ?? o.proof?.summary ?? '',
       outreach: o.outreach?.eligible ? `${o.outreach.drafts.length} drafts · unsent` : 'Blocked',
-      credits: confirmed
+      credits: live
+        ? { value: null, note: 'Live run: see Credits for the ledger recorded by this server' }
+        : confirmed
         ? { value: snapshot.credits.phase2d.totals.actual, note: 'Dashboard-confirmed for this run (1 map + 5 scrapes)' }
         : { value: null, note: 'Captured in shared Phase 2B batches; not attributable to one company' },
       lastResearched: runById(latest.runId)!.capturedAt,

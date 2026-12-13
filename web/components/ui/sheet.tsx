@@ -17,7 +17,7 @@ export function Sheet({ open, onOpenChange, title, description, children, width 
         >
           <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
             <div className="min-w-0">
-              <D.Title className="text-[15px] font-semibold leading-snug text-ink">{title}</D.Title>
+              <D.Title className="font-display text-[20px] font-bold leading-snug tracking-[-0.02em] text-ink">{title}</D.Title>
               {description ? <D.Description className="mt-1 text-[13px] text-muted">{description}</D.Description> : <D.Description className="sr-only">Details</D.Description>}
             </div>
             <D.Close className="grid size-7 shrink-0 place-items-center rounded-md text-muted hover:bg-subtle hover:text-ink" aria-label="Close">
@@ -36,10 +36,10 @@ export function Modal({ open, onOpenChange, title, description, children, classN
     <D.Root open={open} onOpenChange={onOpenChange}>
       <D.Portal>
         <D.Overlay className="fixed inset-0 z-40 bg-ink/20" />
-        <D.Content className={cn('fixed left-1/2 top-[12vh] z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 rounded-lg border border-line bg-surface shadow-[0_12px_48px_rgba(22,21,26,0.16)] outline-none animate-fade-in', className)}>
+        <D.Content className={cn('fixed left-1/2 top-[8vh] max-h-[86vh] overflow-y-auto z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 rounded-2xl border border-line bg-surface shadow-[0_12px_48px_rgba(22,21,26,0.16)] outline-none animate-fade-in', className)}>
           <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
             <div>
-              <D.Title className="text-[15px] font-semibold text-ink">{title}</D.Title>
+              <D.Title className="font-display text-[24px] font-bold tracking-[-0.03em] text-ink">{title}</D.Title>
               {description ? <D.Description className="mt-1 text-[13px] text-muted">{description}</D.Description> : <D.Description className="sr-only">Dialog</D.Description>}
             </div>
             <D.Close className="grid size-7 place-items-center rounded-md text-muted hover:bg-subtle hover:text-ink" aria-label="Close">

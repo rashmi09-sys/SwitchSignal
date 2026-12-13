@@ -8,9 +8,10 @@ import type { OpportunityView, CompetitorRunView, CompetitorSignalView } from '.
  */
 
 export interface RunInfo {
-  id: 'benchmark' | 'rezora-customer-site'
+  /** 'benchmark', 'rezora-customer-site', or 'live:<opportunity id>' for live runs. */
+  id: string
   label: string
-  kind: 'benchmark' | 'follow-up'
+  kind: 'benchmark' | 'follow-up' | 'live'
   capturedAt: string
   description: string
   selectionRule: string | null

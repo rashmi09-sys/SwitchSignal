@@ -151,6 +151,7 @@ export function ProspectsTable({ rows, liveMode }: { rows: ProspectRow[]; liveMo
                 <td className="px-3 py-2.5">
                   <Link href={`/prospects/${r.domain}`} className="font-semibold text-ink group-hover:text-forest">{r.name}</Link>
                   <a href={r.website} target="_blank" rel="noreferrer noopener" className="block font-mono text-[12px] text-muted hover:text-forest">{r.domain}</a>
+                  {r.latestRun.startsWith('live:') && <span className="mt-1 inline-flex rounded-full bg-lime px-2 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-forest">Live</span>}
                   {r.runs.length > 1 && <p className="mt-0.5 text-2xs text-faint">{r.runs.length} runs, latest shown</p>}
                 </td>
                 <td className="max-w-[180px] px-3 py-2.5 text-muted">

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
-import { join } from 'node:path'
 import { modeInfo } from '@/lib/mode'
+import { liveDataDir } from '@/lib/live'
 import { OlostepClient } from '../../../../src/lib/olostep/client.ts'
 import { CreditLedger } from '../../../../src/lib/credits/ledger.ts'
 import { FileStore } from '../../../../src/lib/storage/store.ts'
@@ -32,7 +32,7 @@ export async function POST(req: Request) {
   const p = makeProspect(String(b.website ?? ''), 'web: live research')
   if ('error' in p) return NextResponse.json({ error: p.error }, { status: 400 })
 
-  const dataDir = process.env.SWITCHSIGNAL_DATA_DIR || join(process.cwd(), '.data', 'live')
+  const dataDir = liveDataDir()
   const store = new FileStore(dataDir)
   const ledger = new CreditLedger({ maxPerRun: mode.budget.maxPerRun, maxPerProspect: mode.budget.maxPerProspect }, (e) => store.appendCreditEvent(e))
   const client = new OlostepClient({ apiKey: process.env.OLOSTEP_API_KEY, baseUrl: process.env.OLOSTEP_BASE_URL || undefined, ledger, runId: 'web_' + Date.now().toString(36) })
@@ -40,6 +40,8 @@ export async function POST(req: Request) {
     const o = await runProspect(p, { client, store, llm: null, selection: selectionConfigFromEnv(), customerSites: relevanceConfigFromEnv().customerSites })
     const s = ledger.summary()
     return NextResponse.json({
+      mode: 'live',
+      domain: o.prospect.domain,
       state: o.state,
       summary: o.rejection?.explanation ?? o.proof?.summary ?? o.state,
       technical: o.assessment?.technicalProof.status ?? 'NOT_RUN',

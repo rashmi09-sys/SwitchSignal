@@ -4,6 +4,7 @@ import { snapshot } from '@/lib/snapshot'
 import { modeInfo } from '@/lib/mode'
 import { followUpEntries } from '@/lib/data'
 import { PageHeader, Panel, PanelHeader } from '@/components/ui/panel'
+import { liveCredits } from '@/lib/live'
 import { Badge } from '@/components/ui/badge'
 import { Notice } from '@/components/ui/states'
 import { MetricStrip } from '@/components/domain/metric-strip'
@@ -11,6 +12,7 @@ import { MetricStrip } from '@/components/domain/metric-strip'
 export const metadata: Metadata = { title: 'Credits' }
 
 export default function CreditsPage() {
+  const live = liveCredits()
   const c = snapshot.credits
   const h = c.balanceHistory
   const mode = modeInfo()
@@ -25,7 +27,25 @@ export default function CreditsPage() {
 
   return (
     <div className="mx-auto max-w-[1240px] space-y-6">
-      <PageHeader title="Credits" description="Olostep credits by phase, confirmed against the Olostep dashboard. These are historical snapshots, not a live balance." />
+      <PageHeader eyebrow="Credits" title="Where the credits went." description="Olostep credits by phase, confirmed against the Olostep dashboard. These are historical snapshots from 12 Dec 2026, not a live balance." />
+      {live && (
+        <Panel data-testid="live-credits">
+          <PanelHeader title="Live runs on this server" description="From the ledger this server writes during live research. Separate from the historical figures below." />
+          <dl className="grid grid-cols-2 gap-px bg-line sm:grid-cols-4">
+            {[
+              ['Olostep calls', String(live.calls)],
+              ['Credits reported by Olostep', String(live.reported)],
+              ['Calls without a reported cost', String(live.unreported)],
+              ['Refused by the budget', String(live.refused)],
+            ].map(([k, v]) => (
+              <div key={k} className="bg-surface px-5 py-3">
+                <dt className="text-[13px] text-muted">{k}</dt>
+                <dd className="font-display text-[22px] font-bold text-ink">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </Panel>
+      )}
       <Notice tone="neutral" icon={Info}>
         {mode.mode === 'live'
           ? 'Live research is enabled, but this page still shows the dashboard snapshots below. Check Settings for the live balance.'

@@ -29,3 +29,8 @@ film/*.wav
 film/frames.txt
 film/marks.json
 film/captions.ass
+film/v2/frames/
+film/v2/*.wav
+film/v2/*.woff2
+film/v2/timeline.json
+film/v2/frames.txt

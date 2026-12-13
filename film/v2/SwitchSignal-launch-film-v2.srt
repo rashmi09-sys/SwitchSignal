@@ -1,0 +1,95 @@
+1
+00:00:00,050 --> 00:00:03,420
+What if your first cold email already contained the solution?
+
+2
+00:00:04,350 --> 00:00:05,660
+Meet SwitchSignal.
+
+3
+00:00:05,540 --> 00:00:09,080
+Built with Olostep, to do the work before the pitch.
+
+4
+00:00:09,400 --> 00:00:11,180
+It finds potential customers,
+
+5
+00:00:11,060 --> 00:00:13,290
+and discovers problems worth solving.
+
+6
+00:00:17,200 --> 00:00:18,030
+Take Rezora.
+
+7
+00:00:17,910 --> 00:00:20,870
+Their AI receptionists need accurate information
+
+8
+00:00:20,750 --> 00:00:22,770
+about the businesses they serve.
+
+9
+00:00:24,300 --> 00:00:27,410
+Using Olostep, we explored a real estate website,
+
+10
+00:00:27,290 --> 00:00:29,060
+selected five useful pages,
+
+11
+00:00:28,940 --> 00:00:32,730
+and turned them into forty-nine verified knowledge sections.
+
+12
+00:00:37,000 --> 00:00:38,430
+We built a test agent.
+
+13
+00:00:38,310 --> 00:00:40,630
+Five questions answered with sources.
+
+14
+00:00:40,510 --> 00:00:42,830
+And when the answer wasn't available?
+
+15
+00:00:42,710 --> 00:00:44,020
+It refused to guess.
+
+16
+00:00:47,800 --> 00:00:50,040
+The same system can build knowledge,
+
+17
+00:00:49,920 --> 00:00:52,800
+collect job listings, and track product prices.
+
+18
+00:00:55,300 --> 00:00:58,300
+Then it turns that work into personalized emails,
+
+19
+00:00:58,180 --> 00:01:00,300
+LinkedIn messages, and follow-ups.
+
+20
+00:01:00,180 --> 00:01:03,010
+Backed by evidence, instead of empty promises.
+
+21
+00:01:08,800 --> 00:01:10,170
+You review the work.
+
+22
+00:01:10,050 --> 00:01:11,920
+Nothing sends automatically.
+
+23
+00:01:13,000 --> 00:01:15,710
+Stop asking for time to prove your value.
+
+24
+00:01:15,590 --> 00:01:17,550
+Prove it before you pitch it.

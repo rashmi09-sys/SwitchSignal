@@ -27,6 +27,8 @@ export interface ResearchContext {
   ownKey?: boolean
   /** Olostep signup link: OLOSTEP_REFERRAL_URL, or the signup page with SwitchSignal UTM tags. */
   signupUrl?: string
+  /** Live web search is offered (off until its real price is confirmed). */
+  liveSearch?: boolean
 }
 
 /** Opens the New Research dialog from anywhere, optionally with a website filled in. */
@@ -334,7 +336,7 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
             <Button variant="primary" type="button" disabled={!icp.trim()} onClick={discover} data-testid="nr-discover">
               <Search className="size-3.5" /> Discover
             </Button>
-            {ready && (
+            {ready && ctx.liveSearch && (
               <Button type="button" disabled={!icp.trim() || webRunning || (sharedEval && (evalStatus?.remaining ?? 0) < 5) || (source === 'shared' && !evalMode && token.length < 24)} onClick={webDiscover} data-testid="nr-web-discover" className="ml-2">
                 {webRunning ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5" />} Search the live web · 5 credits
               </Button>

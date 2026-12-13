@@ -19,7 +19,7 @@ test('eval budget: reserve, settle to the actual spend, and report what is left'
   assert.equal(st.busy, false)
 })
 
-test('eval budget: an unknown outcome keeps the whole reservation; a charge never exceeds it', async () => {
+test('eval budget: an unknown outcome keeps the whole reservation; real charges are recorded in full', async () => {
   const s = new MemoryLedgerStore()
   const a = await reserve(s, 'research', 'a.com', '1.1.1.1', 10)
   assert.ok(!isErr(a))
@@ -27,8 +27,8 @@ test('eval budget: an unknown outcome keeps the whole reservation; a charge neve
   assert.equal((await status(s)).spent, 10)
   const b = await reserve(s, 'research', 'b.com', '1.1.1.2', 10)
   assert.ok(!isErr(b))
-  await settle(s, b.key, 99, true, 'x')
-  assert.equal((await status(s)).spent, 20)
+  await settle(s, b.key, 15, true, 'x')
+  assert.equal((await status(s)).spent, 25, 'a charge above the reservation is recorded in full')
 })
 
 test('eval budget: one run at a time, no duplicates, per-visitor limit, per-run cap', async () => {

@@ -5,8 +5,9 @@ import { Analytics } from '@vercel/analytics/next'
 import { beforeSend, classifySource, track } from '@/lib/analytics'
 
 /** Vercel Web Analytics plus one "Visit source" event per browser session (LinkedIn, X, community, direct…). */
-export function SiteAnalytics() {
+export function SiteAnalytics({ enabled }: { enabled: boolean }) {
   useEffect(() => {
+    if (!enabled) return
     try {
       if (sessionStorage.getItem('ss-visit')) return
       sessionStorage.setItem('ss-visit', '1')
@@ -23,8 +24,8 @@ export function SiteAnalytics() {
       }
     }, 200)
     return () => window.clearInterval(t)
-  }, [])
-  return <Analytics beforeSend={beforeSend} />
+  }, [enabled])
+  return enabled ? <Analytics beforeSend={beforeSend} /> : null
 }
 
 /** Fires one event when a page is opened. */

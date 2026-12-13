@@ -23,7 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className="min-h-dvh font-sans antialiased">
         {children}
-        <SiteAnalytics />
+        <SiteAnalytics enabled={process.env.VERCEL === '1'} />
       </body>
     </html>
   )

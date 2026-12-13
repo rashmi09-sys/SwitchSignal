@@ -32,6 +32,9 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ error: 'Expected JSON.' }, { status: 400 })
   }
+  // Off until its real price is known: one search was billed 15 credits against an estimate of 5, so the
+  // spend a visitor confirms would not be honest. Saved-directory matching in the dialog still works.
+  if (process.env.SWITCHSIGNAL_LIVE_SEARCH !== 'on') return NextResponse.json({ error: 'Live web search is paused while its credit cost is re-checked. Nothing was run or spent.', mode: mode.mode }, { status: 403 })
   const own = b.source === 'own'
   const apiKey = (own ? ownKeyFrom(req) : process.env.OLOSTEP_API_KEY) ?? undefined
   if (own && !apiKey) return NextResponse.json({ error: 'Connect your Olostep API key first. Nothing was run.' }, { status: 401 })

@@ -40,8 +40,15 @@ async function update<T>(store: LedgerStore, fn: (l: EvalLedger) => T | { error:
   return { error: 'The evaluation budget is busy. Try again in a few seconds.' }
 }
 
+/**
+ * Credits spent before settlement recorded true costs (SWITCHSIGNAL_EVAL_SPENT_CORRECTION, from the Olostep
+ * account balance), added so the shared total stays honest.
+ */
+const correction = () => Math.max(0, Number(process.env.SWITCHSIGNAL_EVAL_SPENT_CORRECTION) || 0)
+
 export async function status(store: LedgerStore) {
-  const { ledger } = await store.read()
+  const { ledger: raw } = await store.read()
+  const ledger = { ...raw, spent: raw.spent + correction() }
   const busy = !!ledger.active && Date.now() - Date.parse(ledger.active.at) < STALE_RUN_S * 1000
   return { total: EVAL_TOTAL, spent: Math.round(ledger.spent * 10) / 10, remaining: Math.max(0, Math.round((EVAL_TOTAL - ledger.spent) * 10) / 10), perRun: EVAL_PER_RUN, busy, runs: Object.keys(ledger.runs).length }
 }
@@ -56,7 +63,7 @@ export async function reserve(store: LedgerStore, kind: EvalRun['kind'], input: 
     if (prev) return { error: `This ${kind === 'research' ? 'website' : 'search'} was already run live${prev.summary ? `: ${prev.summary.replace(/\.+$/, '')}` : ''}. Try a different one.` }
     const today = now.toISOString().slice(0, 10)
     if (Object.values(l.runs).filter((r) => r.visitor === visitor && r.at.startsWith(today)).length >= EVAL_PER_VISITOR_PER_DAY) return { error: `Live evaluation is limited to ${EVAL_PER_VISITOR_PER_DAY} runs per visitor per day.` }
-    if (l.spent + max > EVAL_TOTAL) return { error: `The shared evaluation budget is used up (${Math.max(0, EVAL_TOTAL - l.spent)} of ${EVAL_TOTAL} credits left). The saved demo still works.` }
+    if (l.spent + correction() + max > EVAL_TOTAL) return { error: `The shared evaluation budget is used up (${Math.max(0, EVAL_TOTAL - l.spent - correction())} of ${EVAL_TOTAL} credits left). The saved demo still works.` }
     l.spent += max
     l.runs[key] = { kind, input: input.slice(0, 200), visitor, at: now.toISOString(), reserved: max, charged: null, status: 'running' }
     l.active = { key, at: now.toISOString() }
@@ -64,12 +71,15 @@ export async function reserve(store: LedgerStore, kind: EvalRun['kind'], input: 
   })
 }
 
-/** Settles a run. `charged` must be conservative; an unknown outcome keeps the whole reservation. */
+/**
+ * Settles a run at what Olostep actually charged, even when that exceeds the reservation (it did once:
+ * a search billed 15 against an estimate of 5). An unknown outcome keeps the whole reservation.
+ */
 export async function settle(store: LedgerStore, key: string, charged: number | null, ok: boolean, summary: string) {
   return update(store, (l) => {
     const r = l.runs[key]
     if (r) {
-      const c = charged === null ? r.reserved : Math.min(Math.max(charged, 0), r.reserved)
+      const c = charged === null ? r.reserved : Math.max(charged, 0)
       l.spent += c - r.reserved
       r.charged = c
       r.status = ok ? 'done' : 'error'

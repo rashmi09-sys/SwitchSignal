@@ -333,21 +333,6 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
           </ol>
         )}
 
-        {goal === 'prove' && typed.length === 0 && !invalid && (
-          <details className="rounded-[12px] border border-line px-3 py-2">
-            <summary className="cursor-pointer text-[13px] font-medium text-ink-2">Captured results</summary>
-            <ul className="mt-2 divide-y divide-line">
-              {ctx.known.map((k) => (
-                <li key={k.domain}>
-                  <Link href={`/prospects/${k.domain}`} onClick={() => onOpenChange(false)} className="flex items-center justify-between gap-3 px-1 py-2 text-[13px] hover:bg-subtle">
-                    <span className="font-medium text-ink">{k.name}</span>
-                    <span className="truncate text-xs text-muted">{k.domain} · {k.state}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </details>
-        )}
       </form>
     </Modal>
   )

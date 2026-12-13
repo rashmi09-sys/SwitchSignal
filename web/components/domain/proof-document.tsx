@@ -43,7 +43,7 @@ export function ProofDocument({ page, rows, sourcePages, downloads, runKey }: { 
         <div className="mx-auto flex h-16 w-[90%] max-w-6xl items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
             <Logo />
-            <span className="hidden text-[13px] text-muted sm:inline">· for {c.company}</span>
+            <span className="hidden text-[13px] text-muted sm:inline">· Prepared for {c.company}</span>
           </div>
           <a href={c.cta.url} target="_blank" rel="noreferrer noopener" className="text-[13px] text-muted hover:text-ink">
             Built with <span className="font-bold text-[#0c528d]">Olostep</span>

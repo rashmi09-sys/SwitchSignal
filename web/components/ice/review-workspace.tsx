@@ -318,7 +318,7 @@ export function CallerPanel({ answers, unsupported, run, allowCustom = true }: {
           )
         })}
       </div>
-      <div className="rounded-[14px] border border-[#dfedfa] bg-[#f0f8ff] px-[18px] py-4 text-[14px] leading-[1.55]" aria-live="polite" data-testid="caller-answer">
+      <div key={a.question} className="rounded-[14px] border border-[#dfedfa] bg-[#f0f8ff] px-[18px] py-4 text-[14px] leading-[1.55] animate-fade-in" aria-live="polite" data-testid="caller-answer">
         <h3 className="font-display text-[17px] font-bold tracking-[-0.01em]">{a.question}</h3>
         {a.answered ? (
           <>

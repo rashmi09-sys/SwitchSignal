@@ -66,14 +66,18 @@ test('switchboard: original benchmark is kept apart from the latest result, repl
 
 test('prospects: table and switchboard views switch without losing data', async ({ page }) => {
   await page.goto('/prospects')
-  await expect(page.locator('tbody tr')).toHaveCount(5)
-  await expect(page.locator('tbody tr').filter({ hasText: 'Rezora IO' })).toContainText('4 drafts · unsent')
+  await expect(page.locator('[data-testid^="queue-"]')).toHaveCount(5)
+  await expect(page.getByTestId('queue-rezora.io')).toContainText('Verified')
+  await expect(page.getByTestId('queue-rezora.io')).toContainText('49')
   await page.getByRole('link', { name: 'Switchboard' }).last().click()
   await expect(page).toHaveURL(/view=switchboard/)
   await expect(page.getByTestId('switchboard-map')).toBeVisible()
   await expect(page.getByTestId('switchboard-map').locator('path[data-company]')).toHaveCount(5)
   await page.getByRole('link', { name: 'Table' }).click()
+  await expect(page.locator('[data-testid^="queue-"]')).toHaveCount(5)
+  await page.goto('/prospects?view=list')
   await expect(page.locator('tbody tr')).toHaveCount(5)
+  await expect(page.locator('tbody tr').filter({ hasText: 'Rezora IO' })).toContainText('4 drafts · unsent')
 })
 
 test('outreach: clicking a claim highlights its recorded evidence; edited text loses its mapping', async ({ page }) => {
@@ -101,7 +105,7 @@ test('outreach: clicking a claim highlights its recorded evidence; edited text l
 
 test('captured mode shows no live runs and the dialog never runs research', async ({ page, request }) => {
   await page.goto('/prospects')
-  await expect(page.locator('tbody').getByText('Live', { exact: true })).toHaveCount(0)
+  await expect(page.getByText('LIVE', { exact: true })).toHaveCount(0)
   await page.goto('/switchboard')
   await page.getByRole('button', { name: 'New research' }).first().click()
   await expect(page.getByRole('heading', { name: 'What would you like to find?' })).toBeVisible()

@@ -17,14 +17,14 @@ function watchConsole(page: Page) {
 const ROUTES = [
   ['/switchboard', 'Five prospects. One ready for review.'],
   ['/overview', 'Who should you reach out to today?'],
-  ['/discover', 'Who’s looking for a better solution?'],
-  ['/prospects', '5 companies researched.'],
+  ['/discover', 'Find customers looking for a change.'],
+  ['/prospects', 'One proof is ready.'],
   ['/prospects/rezora.io', 'Rezora IO'],
   ['/proof-lab', 'See what we built for them.'],
   ['/outreach', 'Every sentence, backed by evidence.'],
-  ['/activity', 'Activity'],
+  ['/activity', 'Every request, every step.'],
   ['/credits', 'Where the credits went.'],
-  ['/settings', 'Settings'],
+  ['/settings', 'Mode, connection, limits.'],
 ] as const
 
 test('every console route renders without console errors, and the top bar and workspace menu navigate', async ({ page }) => {
@@ -34,13 +34,14 @@ test('every console route renders without console errors, and the top bar and wo
     await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible()
   }
   await page.goto('/')
-  await expect(page).toHaveURL(/\/switchboard$/)
-  for (const label of ['Discover', 'Prospects', 'Proof Lab', 'Outreach', 'Switchboard']) {
-    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: label }).click()
-    await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: label, exact: true })).toHaveAttribute('aria-current', 'page')
+  await expect(page).toHaveURL(/\/prospects$/)
+  for (const label of ['Signals', 'Proof lab', 'Outreach', 'Prospects']) {
+    const link = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: new RegExp(`^${label}`) })
+    await link.click()
+    await expect(link).toHaveAttribute('aria-current', 'page')
   }
-  for (const label of ['Overview', 'Activity', 'Credits', 'Settings']) {
-    await page.getByRole('button', { name: /Workspace/ }).click()
+  for (const label of ['Switchboard', 'Overview', 'Activity', 'Credits', 'Settings']) {
+    await page.getByRole('button', { name: 'Workspace menu' }).click()
     await page.getByRole('menuitem', { name: new RegExp(label) }).click()
     await expect(page).toHaveURL(new RegExp(`/${label.toLowerCase()}$`))
   }
@@ -79,7 +80,7 @@ test('discover: real counts, filters, empty state for explicit intent, and the d
   await expect(page.locator('tbody tr')).toHaveCount(3)
   await page.locator('tbody tr').first().click()
   const dialog = page.getByRole('dialog')
-  for (const h of ['Observed', 'What it could mean', 'What we tested', 'Decision', 'Next step']) await expect(dialog.getByRole('heading', { name: h, exact: true })).toBeVisible()
+  for (const h of ['What happened?', 'What did we verify?', 'Why did we accept or reject it?', 'What should happen next?']) await expect(dialog.getByRole('heading', { name: h, exact: true })).toBeVisible()
   await expect(dialog.getByText('Rejected: not a sales lead')).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(dialog).toBeHidden()
@@ -88,7 +89,7 @@ test('discover: real counts, filters, empty state for explicit intent, and the d
 })
 
 test('prospects: search, sort, CSV export is formula-safe, and import checks duplicates', async ({ page }) => {
-  await page.goto('/prospects')
+  await page.goto('/prospects?view=list')
   await expect(page.locator('tbody tr')).toHaveCount(5)
   await page.getByPlaceholder('Search companies…').fill('rez')
   await expect(page.locator('tbody tr')).toHaveCount(1)
@@ -181,10 +182,10 @@ test('proof pages: drafts are private, approval needs a name, revocation is fina
 
   await page.goto(`/preview/${TOKEN}`)
   await expect(page.getByText('Draft: not public')).toBeVisible()
-  await expect(page.getByRole('heading', { level: 1, name: 'Here’s what we built for Rezora.' })).toBeVisible()
-  await expect(page.getByText('We turned five public real estate website pages into a source-linked knowledge sample for an AI calling agent.')).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Built for Rezora IO.' })).toBeVisible()
+  await expect(page.getByText('Five real estate website pages turned into 49 source-linked knowledge sections.')).toBeVisible()
   await expect(page.getByTestId('illustrative-notice')).toBeVisible()
-  await page.getByRole('option', { name: 'Commission rates' }).click()
+  await page.getByRole('option', { name: 'Fees' }).click()
   await expect(page.getByTestId('declined')).toBeVisible()
   await expect(page.getByLabel('Ask your own question')).toHaveCount(0)
   await expect(page.getByRole('link', { name: /Get a key at olostep.com/ })).toHaveAttribute('href', 'https://www.olostep.com')

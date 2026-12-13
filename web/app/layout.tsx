@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next'
-import { GeistSans } from 'geist/font/sans'
-import { GeistMono } from 'geist/font/mono'
+import '@fontsource-variable/dm-sans'
+import '@fontsource-variable/space-grotesk'
+import '@fontsource/dm-mono/400.css'
+import '@fontsource/dm-mono/500.css'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -10,12 +12,12 @@ export const metadata: Metadata = {
   icons: { icon: '/icon.svg' },
 }
 
-export const viewport: Viewport = { themeColor: '#faf9f7' }
+export const viewport: Viewport = { themeColor: '#163f36' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
-      <body className="min-h-dvh font-sans text-sm antialiased">{children}</body>
+    <html lang="en">
+      <body className="min-h-dvh font-sans antialiased">{children}</body>
     </html>
   )
 }

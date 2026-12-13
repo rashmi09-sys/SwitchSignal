@@ -41,6 +41,11 @@ export function followUpEntries(): OpportunityEntry[] {
   return snapshot.opportunities.filter((e) => e.runId !== 'benchmark')
 }
 
+/** The latest run per company, in the benchmark's order. Earlier runs stay available. */
+export function latestEntries(): OpportunityEntry[] {
+  return benchmarkEntries().map((b) => runsForDomain(b.opportunity.prospect.domain)[0]!)
+}
+
 /** All runs for one prospect, newest first. */
 export function runsForDomain(domain: string): OpportunityEntry[] {
   return snapshot.opportunities

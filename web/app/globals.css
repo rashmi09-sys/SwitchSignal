@@ -3,44 +3,57 @@
 /* SwitchSignal design tokens. Warm neutral canvas, near-black ink, one indigo accent, and three
    restrained status colours that always mean the same thing: verified, incomplete, failed. */
 @theme {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'DM Sans Variable', ui-sans-serif, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
 
-  --color-canvas: #faf9f7;
+  /* SwitchSignal · Switchboard palette: warm ivory canvas, deep forest, electric lime. */
+  --color-canvas: #f8f7ee;
   --color-surface: #ffffff;
-  --color-subtle: #f4f2ee;
-  --color-sunken: #efece7;
-  --color-line: #e7e3dc;
-  --color-line-strong: #d6d1c8;
+  --color-surface-warm: #fffef9;
+  --color-subtle: #f1f0e4;
+  --color-sunken: #e9e8da;
+  --color-line: #deded2;
+  --color-line-strong: #c4c7b8;
 
-  --color-ink: #16151a;
-  --color-ink-2: #3a383f;
-  --color-muted: #6b6870;
-  --color-faint: #98959c;
+  --color-ink: #172f2b;
+  --color-ink-2: #2b4540;
+  --color-muted: #536960;
+  --color-faint: #7d8b84;
 
-  --color-accent: #4338ca;
-  --color-accent-hover: #3730a3;
-  --color-accent-soft: #eef0fd;
-  --color-accent-line: #c7cbf6;
+  --color-forest: #163f36;
+  --color-forest-dark: #102e28;
+  --color-lime: #dcfa76;
+  --color-lime-soft: #eaf9be;
 
-  --color-ok: #17803d;
-  --color-ok-soft: #edf6ef;
-  --color-ok-line: #bfe0c8;
-  --color-warn: #a85a07;
-  --color-warn-soft: #fdf6e9;
-  --color-warn-line: #f0d6a8;
-  --color-bad: #b42318;
-  --color-bad-soft: #fdefed;
-  --color-bad-line: #f3c4bf;
+  /* "accent" is the forest green; existing components inherit the new identity through it. */
+  --color-accent: #163f36;
+  --color-accent-hover: #102e28;
+  --color-accent-soft: #eaf9be;
+  --color-accent-line: #c8e57f;
 
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  --color-ok: #16835d;
+  --color-ok-soft: #e2f4e8;
+  --color-ok-line: #b2dcc2;
+  --color-warn: #a8620f;
+  --color-warn-soft: #fff1ce;
+  --color-warn-line: #efcf8e;
+  --color-partial: #d98a26;
+  --color-skip: #90928f;
+  --color-skip-soft: #eeeee8;
+  --color-bad: #b74838;
+  --color-bad-soft: #f9e7e3;
+  --color-bad-line: #ebc1b8;
 
-  --text-2xs: 0.6875rem;
-  --text-2xs--line-height: 1rem;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 19px;
 
-  --animate-fade-in: fade-in 160ms ease-out;
+  --text-2xs: 0.75rem;
+  --text-2xs--line-height: 1.1rem;
+
+  --animate-fade-in: fade-in 200ms ease-out;
 }
 
 @keyframes fade-in {
@@ -64,13 +77,26 @@
   body {
     background: var(--color-canvas);
     color: var(--color-ink);
-    font-feature-settings: 'ss01', 'cv11';
+    font-size: 15px;
+  }
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  code,
+  kbd,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
   }
   ::selection {
-    background: var(--color-accent-soft);
+    background: var(--color-lime);
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 3px solid #6c8f2a;
     outline-offset: 2px;
     border-radius: var(--radius-sm);
   }
@@ -96,5 +122,41 @@
   to {
     transform: none;
     opacity: 1;
+  }
+}
+
+/* Switchboard canvas: soft dotted grid. */
+.dot-canvas {
+  background-color: var(--color-surface-warm);
+  background-image: radial-gradient(#c8cbbd 0.85px, transparent 1px);
+  background-size: 17px 17px;
+}
+
+@keyframes draw-path {
+  from {
+    stroke-dashoffset: var(--len, 1400);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes node-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-20deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

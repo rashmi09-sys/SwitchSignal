@@ -14,7 +14,7 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
 
   const search: SearchItem[] = [
     ...[
-      ['Overview', '/overview'], ['Discover', '/discover'], ['Prospects', '/prospects'], ['Proof Lab', '/proof-lab'], ['Outreach', '/outreach'], ['Activity', '/activity'], ['Credits', '/credits'], ['Settings', '/settings'],
+      ['Switchboard', '/switchboard'], ['Overview', '/overview'], ['Discover', '/discover'], ['Prospects', '/prospects'], ['Proof Lab', '/proof-lab'], ['Outreach', '/outreach'], ['Activity', '/activity'], ['Credits', '/credits'], ['Settings', '/settings'],
     ].map(([label, href]) => ({ id: `page:${href}`, group: 'Pages' as const, label: label!, href: href! })),
     ...rows.map((r) => ({ id: `p:${r.domain}`, group: 'Prospects' as const, label: r.name, hint: `${r.domain} · ${STATE_LABEL[r.state] ?? r.state}`, href: `/prospects/${r.domain}`, keywords: [r.oneLiner ?? '', r.useCase] })),
     { id: 'run:rezora-cs', group: 'Proof runs' as const, label: 'Rezora IO: customer-site proof', hint: '49 sections · verified', href: '/proof-lab?run=rezora-customer-site', keywords: ['goodhart', 'real estate', 'caller', 'agent'] },

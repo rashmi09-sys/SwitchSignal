@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://switchsignal.vercel.app"><b>Live demo</b></a> &nbsp;·&nbsp;
-  <a href="https://switchsignal.vercel.app/demo.mp4"><b>Watch the 80-second film</b></a> &nbsp;·&nbsp;
+  <a href="https://switchsignal.vercel.app/demo.mp4"><b>Watch the 70-second film</b></a> &nbsp;·&nbsp;
   <a href="docs/media/SwitchSignal-demo.mp4">Video file in this repo</a>
 </p>
 
@@ -291,7 +291,7 @@ An interaction audit clicked all 385 visible controls across 12 routes of the pr
 
 Tests cover discovery parsing and counts, dedupe and directory filtering, search cost refusal before the network, proof selection on the real 2,439-URL map, the 49/7 verification, the caller test and refusal, outreach grounding, subject lines, banned openers, closing questions, best/worst wording, meeting times, disclosures, the credit ledger, duplicate batches, proof approval and revocation, partial results, CSV import and cancellation. Pages were checked for horizontal overflow at 1920, 1440, 1280, 1024, 768, 390 and 375 px.
 
-**Launch film.** The 80-second film is rendered from this repository: Playwright drives the production build and records Chrome's screencast, original motion scenes are plain HTML/CSS (`film/v2/film.html`), and `film/v2/mix.py` places the narration, an original score, sound effects, captions and the Powered by Olostep lockup. Narration: Inworld TTS-2 through Speko; original 124 BPM score. Product scenes replay saved Olostep captures and say so on screen; the opening email is illustrative.
+**Launch film.** The 70-second film is rendered from this repository: Playwright drives the production build and records Chrome's screencast, original motion scenes are plain HTML/CSS (`film/v2/film.html`), and `film/v2/mix.py` places the narration, an original score, sound effects, captions and the Powered by Olostep lockup. Narration: Inworld TTS-2 through Speko; original 124 BPM score. Product scenes replay saved Olostep captures and say so on screen; the opening email is illustrative.
 
 ## Privacy and safety
 

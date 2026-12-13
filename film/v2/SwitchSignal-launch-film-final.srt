@@ -1,95 +1,95 @@
 1
-00:00:00,050 --> 00:00:03,420
-What if your first cold email already contained the solution?
+00:00:00,050 --> 00:00:03,070
+What if your first message already contained the solution?
 
 2
-00:00:04,350 --> 00:00:05,660
+00:00:04,020 --> 00:00:05,310
 Meet SwitchSignal.
 
 3
-00:00:05,540 --> 00:00:09,080
+00:00:05,210 --> 00:00:08,730
 Built with Olostep, to do the work before the pitch.
 
 4
-00:00:09,400 --> 00:00:11,180
+00:00:10,090 --> 00:00:11,850
 It finds potential customers,
 
 5
-00:00:11,060 --> 00:00:13,290
+00:00:11,750 --> 00:00:13,960
 and discovers problems worth solving.
 
 6
-00:00:17,200 --> 00:00:18,030
+00:00:16,650 --> 00:00:17,460
 Take Rezora.
 
 7
-00:00:17,910 --> 00:00:20,870
+00:00:17,360 --> 00:00:20,310
 Their AI receptionists need accurate information
 
 8
-00:00:20,750 --> 00:00:22,770
+00:00:20,210 --> 00:00:22,200
 about the businesses they serve.
 
 9
-00:00:24,300 --> 00:00:27,410
+00:00:23,040 --> 00:00:26,140
 Using Olostep, we explored a real estate website,
 
 10
-00:00:27,290 --> 00:00:29,060
+00:00:26,040 --> 00:00:27,790
 selected five useful pages,
 
 11
-00:00:28,940 --> 00:00:32,730
+00:00:27,690 --> 00:00:31,450
 and turned them into forty-nine verified knowledge sections.
 
 12
-00:00:37,000 --> 00:00:38,430
+00:00:33,740 --> 00:00:35,150
 We built a test agent.
 
 13
-00:00:38,310 --> 00:00:40,630
+00:00:35,050 --> 00:00:37,350
 Five questions answered with sources.
 
 14
-00:00:40,510 --> 00:00:42,830
+00:00:37,250 --> 00:00:39,550
 And when the answer wasn't available?
 
 15
-00:00:42,710 --> 00:00:44,020
+00:00:39,450 --> 00:00:40,740
 It refused to guess.
 
 16
-00:00:47,800 --> 00:00:50,040
+00:00:42,350 --> 00:00:44,560
 The same system can build knowledge,
 
 17
-00:00:49,920 --> 00:00:52,800
+00:00:44,460 --> 00:00:47,330
 collect job listings, and track product prices.
 
 18
-00:00:55,300 --> 00:00:58,300
+00:00:48,690 --> 00:00:51,670
 Then it turns that work into personalized emails,
 
 19
-00:00:58,180 --> 00:01:00,300
+00:00:51,570 --> 00:00:53,670
 LinkedIn messages, and follow-ups.
 
 20
-00:01:00,180 --> 00:01:03,010
+00:00:53,570 --> 00:00:56,380
 Backed by evidence, instead of empty promises.
 
 21
-00:01:08,800 --> 00:01:10,170
+00:00:59,280 --> 00:01:00,630
 You review the work.
 
 22
-00:01:10,050 --> 00:01:11,920
+00:01:00,530 --> 00:01:02,380
 Nothing sends automatically.
 
 23
-00:01:13,000 --> 00:01:15,710
+00:01:03,250 --> 00:01:05,950
 Stop asking for time to prove your value.
 
 24
-00:01:15,590 --> 00:01:17,550
+00:01:05,850 --> 00:01:07,780
 Prove it before you pitch it.

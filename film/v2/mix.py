@@ -1,6 +1,11 @@
 """Picture assembly + original 124 BPM score + SFX + narration mix for the SwitchSignal launch film."""
 import json, subprocess
-END = 79.6
+R = json.load(open('remap.json')); OLD, NEW = R['old'], R['new']
+def M(t):
+    i = 0
+    while i < len(OLD) - 2 and t >= OLD[i + 1]: i += 1
+    return NEW[i] + (t - OLD[i]) * (NEW[i + 1] - NEW[i]) / (OLD[i + 1] - OLD[i])
+END = round(NEW[-1], 3)
 SR = 48000
 run = lambda *a: subprocess.run(['ffmpeg', '-v', 'error', '-y', *a], check=True)
 
@@ -33,13 +38,13 @@ arp_f = f"if(eq({arp_n},0),{c1}*2,if(eq({arp_n},1),{c2}*2,if(eq({arp_n},2),{c3}*
 arp = f"(sin(2*PI*{arp_f}*t)+0.3*sin(2*PI*{arp_f}*2*t))*exp(-9*mod(t,{B/2}))"
 pad = f"(sin(2*PI*{c1}*t)+sin(2*PI*{c2}*t)+sin(2*PI*{c3}*t)+0.5*sin(2*PI*{c1}*1.005*t))*(0.6+0.4*sin(2*PI*t/{BAR}))"
 # arrangement gains
-intro = "lt(t,4.2)"; full = "gte(t,4.2)*lt(t,75.0)"; dip = f"(1-0.55*between(t,42.6,45.0))"
+intro = f"lt(t,{M(4.2):.3f})"; full = f"gte(t,{M(4.2):.3f})*lt(t,{M(75.2):.3f})"; dip = f"(1-0.55*between(t,{M(42.6):.3f},{M(45.0):.3f}))"
 mus = (f"{full}*{dip}*0.55*{kick} + (0.35*{intro}+{full}*0.5)*0.22*{bass} + 0.07*{arp} + 0.035*{pad}*(1-0.6*{intro})"
-       f" + gte(t,75.0)*0.06*(sin(2*PI*130.81*t)+sin(2*PI*261.63*t)+sin(2*PI*329.63*t)+sin(2*PI*392*t))*exp(-0.9*(t-75.0))")
+       f" + gte(t,{M(75.2):.3f})*0.06*(sin(2*PI*130.81*t)+sin(2*PI*261.63*t)+sin(2*PI*329.63*t)+sin(2*PI*392*t))*exp(-0.9*(t-{M(75.2):.3f}))")
 run('-f', 'lavfi', '-i', f"aevalsrc='{mus}':s={SR}:d={END}", '-af', 'highpass=f=30,lowpass=f=9000,acompressor=threshold=0.4:ratio=3:attack=5:release=80', 'drums_synth.wav')
 # hats + claps from filtered noise
-hat = f"(random(0)*2-1)*exp(-70*mod(t-{B/2},{B}))*gte(t,4.2)*lt(t,75)"
-clap = f"(random(1)*2-1)*exp(-22*mod(t-{B},{2*B}))*gte(t,9.2)*lt(t,75)*(1-0.7*between(t,42.6,45))"
+hat = f"(random(0)*2-1)*exp(-70*mod(t-{B/2},{B}))*gte(t,{M(4.2):.3f})*lt(t,{M(75.2):.3f})"
+clap = f"(random(1)*2-1)*exp(-22*mod(t-{B},{2*B}))*gte(t,{M(9.2):.3f})*lt(t,{M(75.2):.3f})*(1-0.7*between(t,{M(42.6):.3f},{M(45):.3f}))"
 run('-f', 'lavfi', '-i', f"aevalsrc='0.10*{hat}':s={SR}:d={END}", '-af', 'highpass=f=7000', 'hats.wav')
 run('-f', 'lavfi', '-i', f"aevalsrc='0.16*{clap}':s={SR}:d={END}", '-af', 'bandpass=f=1800:w=1400', 'claps.wav')
 run('-i', 'drums_synth.wav', '-i', 'hats.wav', '-i', 'claps.wav', '-filter_complex', '[0][1][2]amix=inputs=3:normalize=0,loudnorm=I=-20:TP=-3[o]', '-map', '[o]', 'score.wav')
@@ -55,6 +60,7 @@ FX = [(1.0, whoosh), (1.6, pop), (2.3, ok), (4.2, whoosh), (6.0, whoosh), (9.2, 
       (36.55, whoosh), (37.4, ok), (39.2, whoosh), (39.5, ok), (42.8, low), (47.6, whoosh), (49.6, whoosh), (51.6, whoosh), (55.05, whoosh),
       (58.7, whoosh), (61.2, whoosh), (63.2, whoosh), (65.2, whoosh), (67.0, pop), (68.55, whoosh), (69.0, ok), (72.55, pop), (72.95, pop), (73.35, pop), (75.2, chime)]
 inputs, filt = [], []
+FX = [(M(t), e) for t, e in FX]
 for i, (t, e) in enumerate(FX):
     inputs += ['-f', 'lavfi', '-i', f"aevalsrc='{e}':s={SR}:d=2"]
     filt.append(f'[{i}]adelay={int(t * 1000)}|{int(t * 1000)}[f{i}]')
@@ -75,5 +81,5 @@ run('-i', 'picture.mp4', '-i', 'narration.wav', '-i', 'score.wav', '-i', 'sfx.wa
     '[1]asplit=2[vo][sc];[2][sc]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=250[duck];'
     '[vo][duck][3]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89:level=false[a]',
     '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', str(SR), '-t', str(END), '-movflags', '+faststart', 'tmp.mp4')
-import os; os.replace('tmp.mp4', 'SwitchSignal-launch-film-v2.mp4')
+import os; os.replace('tmp.mp4', 'SwitchSignal-launch-film-final.mp4')
 print('done')

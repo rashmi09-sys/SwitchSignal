@@ -1,0 +1,138 @@
+1
+00:00:00,350 --> 00:00:01,603
+Another cold email.
+
+2
+00:00:01,653 --> 00:00:04,071
+Another request for fifteen minutes.
+
+3
+00:00:04,121 --> 00:00:07,020
+But nothing that shows why you should care.
+
+4
+00:00:09,105 --> 00:00:10,406
+What if we did the work…
+
+5
+00:00:10,456 --> 00:00:12,095
+before asking for the meeting?
+
+6
+00:00:14,608 --> 00:00:15,760
+Meet SwitchSignal.
+
+7
+00:00:15,810 --> 00:00:21,438
+Built with Olostep, to turn real web data
+into real reasons to start a conversation.
+
+8
+00:00:22,441 --> 00:00:27,698
+First, it finds companies that might need
+Olostep, or problems people are having with
+
+9
+00:00:27,748 --> 00:00:28,871
+competing products.
+
+10
+00:00:32,941 --> 00:00:33,682
+Take Rezora.
+
+11
+00:00:33,732 --> 00:00:35,526
+They build AI receptionists.
+
+12
+00:00:35,576 --> 00:00:40,533
+To answer customer questions, those
+receptionists need reliable information
+
+13
+00:00:40,583 --> 00:00:41,851
+about each business.
+
+14
+00:00:43,442 --> 00:00:48,251
+Using Olostep, SwitchSignal explored a
+public real estate website, and selected the
+
+15
+00:00:48,301 --> 00:00:50,912
+pages containing useful business
+information.
+
+16
+00:00:53,941 --> 00:00:58,777
+It turned five pages into forty-nine
+verified knowledge sections, checking the
+
+17
+00:00:58,827 --> 00:01:01,251
+information against its original source.
+
+18
+00:01:02,946 --> 00:01:05,749
+Five questions answered, with sources.
+
+19
+00:01:05,799 --> 00:01:06,800
+But the sixth?
+
+20
+00:01:06,850 --> 00:01:10,404
+The website never mentions the commission
+rate.
+
+21
+00:01:10,454 --> 00:01:11,380
+So the agent…
+
+22
+00:01:11,430 --> 00:01:12,656
+refuses to guess.
+
+23
+00:01:15,945 --> 00:01:21,005
+The same approach supports job listings for
+recruitment companies, product pricing for
+
+24
+00:01:21,055 --> 00:01:24,295
+e-commerce businesses, and knowledge for AI
+assistants.
+
+25
+00:01:25,546 --> 00:01:28,297
+Only then does SwitchSignal write the pitch.
+
+26
+00:01:28,347 --> 00:01:33,708
+A personalized email, LinkedIn message, and
+follow-ups, built around the work it has
+
+27
+00:01:33,758 --> 00:01:34,536
+already done.
+
+28
+00:01:37,358 --> 00:01:38,921
+You review the evidence.
+
+29
+00:01:38,971 --> 00:01:40,668
+You decide what gets sent.
+
+30
+00:01:42,415 --> 00:01:45,725
+Don't ask for fifteen minutes to prove your
+value.
+
+31
+00:01:45,775 --> 00:01:46,845
+Prove your value…
+
+32
+00:01:46,895 --> 00:01:49,085
+before asking for fifteen minutes.

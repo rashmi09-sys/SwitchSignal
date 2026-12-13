@@ -20,3 +20,12 @@ web/tsconfig.tsbuildinfo
 # The web app needs its captured snapshot (generated from committed fixtures; no secrets)
 !web/data/
 !web/data/snapshot.json
+film/frames/
+film/*.mp4
+film/fonts.css
+film/timeline.json
+film/vo.json
+film/*.wav
+film/frames.txt
+film/marks.json
+film/captions.ass

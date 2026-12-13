@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { CheckResult, JobRow, KnowledgeRow, Opportunity, OutreachDraft, OutreachPackage, PriceRow } from '../../types/index.ts'
+import type { CheckResult, JobRow, KnowledgeRow, Opportunity, OutreachDraft, OutreachPackage, OutreachVariation, PriceRow } from '../../types/index.ts'
 import { outreachAllowed } from '../qualification/qualify.ts'
 import { RECIPES } from '../recipes/index.ts'
 import { untrusted, type LLM } from '../llm/provider.ts'
@@ -27,10 +27,12 @@ interface Facts {
   recipeLabel: string
   sampleWork: string
   rows: number
+  /** Rows extracted but left out by verification. */
+  dropped: number
   example: string
   exampleEvidence: string
   /** Present for illustrative customer-site samples. */
-  customerSite?: { business: string; vertical: string; pages: number; question: string; answerSource: string; declined: string | null; agentPhrase: string }
+  customerSite?: { business: string; vertical: string; pages: number; question: string; answerSource: string; declined: string | null; agentPhrase: string; answered: number }
 }
 
 const BANNED = [
@@ -64,7 +66,7 @@ export function factsFor(o: Opportunity): Facts {
     example = `"${r.title}"`
     exampleEvidence = r.sourceUrl
   }
-  const base: Facts = { company, recipeLabel: recipe.label, sampleWork: recipe.sampleWork, rows: proof.rows.length, example, exampleEvidence }
+  const base: Facts = { company, recipeLabel: recipe.label, sampleWork: recipe.sampleWork, rows: proof.rows.length, dropped: proof.droppedRows.length, example, exampleEvidence }
   const ill = proof.illustrative
   const demo = proof.agentDemo
   const first = demo?.answers.find((a) => a.answered)
@@ -78,6 +80,7 @@ export function factsFor(o: Opportunity): Facts {
       answerSource: first.citations[0]!.sourceUrl,
       declined: demo.unsupported.answered ? null : demo.unsupported.question,
       agentPhrase,
+      answered: demo.answers.filter((a) => a.answered).length,
     }
   }
   return base
@@ -104,6 +107,7 @@ export function sentenceLibrary(f: Facts): Sentence[] {
     { id: 'offer_share', kind: 'courtesy', text: 'Happy to share it if useful.', evidence: null },
     { id: 'opt_out', kind: 'courtesy', text: 'If it is not relevant, a one-word reply is fine and I will not follow up again.', evidence: null },
     ...customerSiteSentences(f),
+    ...founderSentences(f),
   ]
 }
 
@@ -123,9 +127,10 @@ function customerSiteSentences(f: Facts): Sentence[] {
 }
 
 export function subjectLibrary(f: Facts): string[] {
-  if (f.customerSite) return [`Sample: agent knowledge from a ${f.customerSite.vertical} website`, `Re: Sample: agent knowledge from a ${f.customerSite.vertical} website`]
+  const founder = founderSubjects(f).map((x) => x.text)
+  if (f.customerSite) return [`Sample: agent knowledge from a ${f.customerSite.vertical} website`, `Re: Sample: agent knowledge from a ${f.customerSite.vertical} website`, ...founder]
   const label = f.recipeLabel.toLowerCase()
-  return [`Sample: ${label} for ${f.company}`, `Re: Sample: ${label} for ${f.company}`]
+  return [`Sample: ${label} for ${f.company}`, `Re: Sample: ${label} for ${f.company}`, ...founder]
 }
 
 type Channel = OutreachDraft['channel']
@@ -242,7 +247,8 @@ export async function generateOutreach(o: Opportunity, llm: LLM | null = null): 
   const f = factsFor(o)
   const plans = plansFor(f)
   const base = (Object.keys(plans) as Channel[]).map((c) => draftFrom(c, plans[c].subject, plans[c].ids, f, 'template'))
-  if (!llm) return { eligible: true, reason: gate.reason, drafts: base, requiresHumanApproval: true }
+  const founder = founderVariations(o)
+  if (!llm) return { eligible: true, reason: gate.reason, drafts: base, ...founder, requiresHumanApproval: true }
   const lib = sentenceLibrary(f)
   const out = await llm.json({
     system:
@@ -252,7 +258,7 @@ export async function generateOutreach(o: Opportunity, llm: LLM | null = null): 
     user: `LIBRARY (trusted):\n${lib.map((s) => `${s.id}: ${s.text}`).join('\n')}\n` + untrusted('COMPANY DESCRIPTION', o.research?.description ?? '', 600),
     schema: llmPlan,
   })
-  if (!out) return { eligible: true, reason: gate.reason + ' (LLM unavailable or invalid; template drafts used.)', drafts: base, requiresHumanApproval: true }
+  if (!out) return { eligible: true, reason: gate.reason + ' (LLM unavailable or invalid; template drafts used.)', drafts: base, ...founder, requiresHumanApproval: true }
   const drafts = base.map((b) => {
     const p = out.drafts.find((d) => d.channel === b.channel)
     if (!p) return b
@@ -263,5 +269,176 @@ export async function generateOutreach(o: Opportunity, llm: LLM | null = null): 
       return b
     }
   })
-  return { eligible: true, reason: gate.reason, drafts, requiresHumanApproval: true }
+  return { eligible: true, reason: gate.reason, drafts, ...founder, requiresHumanApproval: true }
+}
+
+// ---------- Founder-style outreach ----------
+// Same rule as above: every sentence is a library entry tied to the proof, or a question / hedged line that
+// asserts nothing new. The style is Rashmi's: lead with the work, short lines, one specific question.
+
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
+const word = (n: number) => WORDS[n] ?? String(n)
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
+const NOUN: Record<string, string> = { 'Structured website knowledge': 'sections', 'Job listing extraction': 'listings', 'Product pricing intelligence': 'products' }
+
+/** Openers and closers the brief rules out; also checked on every founder draft. */
+export const FOUNDER_BANNED: RegExp[] = [
+  /hope you('| a)re doing well/i, /hope this finds you/i, /came across your/i, /browsing your website/i, /^\s*i'?m curious/im,
+  /quick (question|one)/i, /i'?d love to/i, /i would love to/i, /just (wanted to reach out|checking in)/i, /following up on my previous/i,
+  /amazing work/i, /wanted to introduce myself/i, /exploring synergies/i, /interested in learning more/i,
+  /\bthoughts\?/i, /\binterested\?/i, /can we connect/i, /15 minutes/i, /love to hear your thoughts/i, /sounds interesting/i, /schedule a quick call/i, /\u2014/,
+]
+
+function founderSentences(f: Facts): Sentence[] {
+  const c = f.customerSite
+  const link = (id: string, text: string): Sentence => ({ id, kind: 'link', text, evidence: 'proof page' })
+  if (c) {
+    const total = c.answered + (c.declined ? 1 : 0)
+    return [
+      { id: 'f_gave', kind: 'fact', text: `I gave a test agent ${word(c.pages)} pages from a public ${c.vertical} website.`, evidence: `${c.pages} source pages captured` },
+      { id: 'f_answered', kind: 'fact', text: `It answered ${word(c.answered)} caller questions with sources.`, evidence: `${c.answered} demo answers, each cited` },
+      ...(c.declined
+        ? [
+            { id: 'f_last', kind: 'fact' as const, text: `The last one asked: "${c.declined}"`, evidence: 'agent demo: unsupported question' },
+            { id: 'f_refused', kind: 'fact' as const, text: 'It refused to guess.', evidence: 'agent demo: unsupported question declined' },
+            { id: 'f_counts', kind: 'fact' as const, text: `${cap(word(c.answered))} answers came back with sources. One was deliberately declined.`, evidence: `${c.answered} cited answers; 1 declined` },
+          ]
+        : []),
+      { id: 'f_onboarding', kind: 'fact', text: `I built a small onboarding example for ${f.company} using a public ${c.vertical} website.`, evidence: `illustrative sample on ${c.business}` },
+      { id: 'f_became', kind: 'fact', text: `${cap(word(c.pages))} pages became ${f.rows} verified knowledge sections.`, evidence: `${c.pages} pages; proof has ${f.rows} verified sections` },
+      { id: 'f_dropped', kind: 'fact', text: `${cap(word(f.dropped))} other sections were left out during verification.`, evidence: `${f.dropped} rows rejected by verification` },
+      { id: 'f_wanted', kind: 'fact', text: `I wanted to see how much an ${c.agentPhrase} could learn from ${word(c.pages)} public website pages.`, evidence: `prospect homepage: "${c.agentPhrase}"` },
+      link('f_put', `The ${f.rows} verified sections and the working example are here: ${PROOF_LINK}`),
+      link('f_here', `Here is the working sample: ${PROOF_LINK}`),
+      link('f_built_here', `I built the example here: ${PROOF_LINK}`),
+      link('f_same_page', `The dataset and the declined question are on the same page: ${PROOF_LINK}`),
+      { id: 'f_best', kind: 'courtesy', text: "Best case, it gives you a faster way to prepare a new customer's agent.", evidence: null },
+      { id: 'f_worst', kind: 'courtesy', text: 'Worst case, you keep the dataset.', evidence: null },
+      { id: 'f_disclose', kind: 'fact', text: `The ${c.vertical} business is an independent example. I have not contacted them or tested your product.`, evidence: 'illustrative sample record' },
+      { id: 'f_offer', kind: 'courtesy', text: "Give me a website you choose and 7 minutes. I'll show you what the agent can and can't answer.", evidence: null },
+      { id: 'q_human', kind: 'question', text: `When a ${c.vertical} business joins ${f.company}, who decides which questions should still go to a human?`, evidence: null },
+      { id: 'q_next_site', kind: 'question', text: `Which ${c.vertical} website should I try next?`, evidence: null },
+      { id: 'q_hand_off', kind: 'question', text: `Which of these ${word(total)} questions would you still hand to a human?`, evidence: null },
+      { id: 'q_before_after', kind: 'question', text: 'Would this be more useful before a demo or after a customer signs up?', evidence: null },
+      { id: 'f_connect', kind: 'fact', text: `Built a small ${c.vertical} sample for ${f.company}: ${word(c.pages)} public pages, ${f.rows} verified sections${c.declined ? ', one question deliberately declined' : ''}.`, evidence: `${c.pages} pages; ${f.rows} sections` },
+      { id: 'f_last_note', kind: 'courtesy', text: 'Last note from me on this.', evidence: null },
+      ...meetingSentences(),
+    ]
+  }
+  const noun = NOUN[f.recipeLabel] ?? 'records'
+  return [
+    { id: 'f_built', kind: 'fact', text: `I built a small sample for ${f.company} with Olostep: ${f.rows} ${noun}, each linked to its public source.`, evidence: `proof has ${f.rows} verified rows` },
+    { id: 'f_example', kind: 'fact', text: `One of them is ${f.example}.`, evidence: f.exampleEvidence },
+    { id: 'f_dropped', kind: 'fact', text: `${cap(word(f.dropped))} other rows were left out during verification.`, evidence: `${f.dropped} rows rejected by verification` },
+    link('f_here', `Here is the working sample: ${PROOF_LINK}`),
+    { id: 'f_best', kind: 'courtesy', text: 'Best case, it saves your team a manual pass.', evidence: null },
+    { id: 'f_worst', kind: 'courtesy', text: 'Worst case, you keep the dataset.', evidence: null },
+    { id: 'q_verify_first', kind: 'question', text: `If I repeated this for ten more sources, what would you want me to verify first?`, evidence: null },
+    { id: 'q_collect_check', kind: 'question', text: 'Which takes longer today, collecting this data or checking that it is right?', evidence: null },
+    { id: 'f_connect', kind: 'fact', text: `Built a small sample for ${f.company}: ${f.rows} ${noun} from public sources, each with its link.`, evidence: `proof has ${f.rows} verified rows` },
+    { id: 'f_last_note', kind: 'courtesy', text: 'Last note from me on this.', evidence: null },
+    ...meetingSentences(),
+  ]
+}
+
+/** Next Tuesday at 11:10 AM ET, always in the future. A suggestion only: availability is never checked. */
+export function proposedMeeting(now = new Date()): { label: string; iso: string } {
+  const d = new Date(now)
+  d.setUTCDate(d.getUTCDate() + (((2 - d.getUTCDay() + 7) % 7) || 7))
+  const y = d.getUTCFullYear(), m = d.getUTCMonth(), day = d.getUTCDate()
+  // 11:10 ET: UTC-5 in winter, UTC-4 in summer (approximate DST window, Mar to early Nov).
+  const offset = m > 2 && m < 10 ? 4 : 5
+  const iso = new Date(Date.UTC(y, m, day, 11 + offset, 10)).toISOString()
+  const label = `Tuesday ${new Date(Date.UTC(y, m, day)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })} at 11:10 AM ET`
+  return { label, iso }
+}
+
+function meetingSentences(): Sentence[] {
+  return [{ id: 'q_meeting', kind: 'question', text: `Would ${proposedMeeting().label} work?`, evidence: null }]
+}
+
+export function founderSubjects(f: Facts): Array<{ angle: 'result' | 'observation' | 'business'; text: string }> {
+  const c = f.customerSite
+  if (c) {
+    return [
+      { angle: 'result', text: `${cap(word(c.pages))} pages. ${f.rows} usable sections.` },
+      { angle: 'observation', text: c.declined ? "The question I wouldn't let the agent answer" : `${cap(word(c.answered))} answers, each with its source` },
+      { angle: 'business', text: `Before ${f.company}'s next ${c.vertical} customer goes live` },
+    ]
+  }
+  const noun = NOUN[f.recipeLabel] ?? 'records'
+  return [
+    { angle: 'result', text: `${f.rows} ${noun}, every one with its source` },
+    { angle: 'observation', text: `${cap(word(f.dropped))} rows I threw out on purpose` },
+    { angle: 'business', text: `A sample built for ${f.company}` },
+  ]
+}
+
+type Plan = { style: OutreachVariation['style']; label: string; channel: OutreachVariation['channel']; subject: number | null; ids: string[] }
+
+function founderPlans(f: Facts): Plan[] {
+  if (f.customerSite) {
+    const d = !!f.customerSite.declined
+    return [
+      { style: 'proof_first', label: 'Proof-first', channel: 'cold_email', subject: d ? 1 : 0, ids: ['f_gave', '|', 'f_answered', ...(d ? ['|', 'f_last', '|', 'f_refused'] : []), '|', 'f_put', '|', 'f_disclose', '|', 'q_human'] },
+      { style: 'best_worst', label: 'Best case / worst case', channel: 'cold_email', subject: 2, ids: ['f_onboarding', '|', 'f_became', '|', 'f_here', '|', 'f_best', '|', 'f_worst', '|', 'f_disclose', '|', 'q_next_site'] },
+      { style: 'problem_first', label: 'Problem-first', channel: 'cold_email', subject: 0, ids: ['f_wanted', '|', ...(d ? ['f_counts'] : ['f_answered']), '|', 'f_built_here', '|', 'f_disclose', '|', 'q_hand_off'] },
+      { style: 'direct', label: 'Founder to founder', channel: 'cold_email', subject: 2, ids: ['f_onboarding', '|', 'f_became', '|', 'f_here', '|', 'f_disclose', '|', 'f_offer', '|', 'q_meeting'] },
+      { style: 'direct', label: 'LinkedIn connection', channel: 'linkedin_connect', subject: null, ids: ['f_connect'] },
+      { style: 'direct', label: 'LinkedIn message', channel: 'linkedin_dm', subject: null, ids: ['f_became', '|', 'f_here', '|', 'q_before_after'] },
+      { style: 'direct', label: 'First follow-up', channel: 'follow_up_1', subject: null, ids: ['f_dropped', '|', 'f_here', '|', 'q_next_site'] },
+      { style: 'direct', label: 'Second follow-up', channel: 'follow_up_2', subject: null, ids: ['f_last_note', '|', ...(d ? ['f_same_page'] : ['f_here']), '|', 'opt_out'] },
+    ]
+  }
+  return [
+    { style: 'proof_first', label: 'Proof-first', channel: 'cold_email', subject: 0, ids: ['f_built', '|', 'f_example', '|', 'f_here', '|', 'q_verify_first'] },
+    { style: 'best_worst', label: 'Best case / worst case', channel: 'cold_email', subject: 2, ids: ['f_built', '|', 'f_here', '|', 'f_best', '|', 'f_worst', '|', 'q_collect_check'] },
+    { style: 'direct', label: 'LinkedIn connection', channel: 'linkedin_connect', subject: null, ids: ['f_connect'] },
+    { style: 'direct', label: 'First follow-up', channel: 'follow_up_1', subject: null, ids: ['f_dropped', '|', 'f_here', '|', 'q_collect_check'] },
+    { style: 'direct', label: 'Second follow-up', channel: 'follow_up_2', subject: null, ids: ['f_last_note', '|', 'f_here', '|', 'opt_out'] },
+  ]
+}
+
+/** Founder-style checks on top of claim grounding: length, one question, no banned openers or closers, disclosure. */
+export function validateFounder(v: Pick<OutreachVariation, 'channel' | 'subject' | 'body'>, f: Facts): CheckResult[] {
+  const lib = sentenceLibrary(f)
+  const leftover = uncoveredText(v.body, lib)
+  const words = v.body.split(/\s+/).filter(Boolean).length
+  const text = `${v.subject ?? ''}\n${v.body}`
+  const banned = [...BANNED, ...FOUNDER_BANNED].filter((re) => re.test(text)).map((re) => re.source)
+  const questions = (v.body.match(/\?/g) ?? []).length - (v.body.match(/"[^"]*\?"/g) ?? []).length
+  const range: Record<OutreachVariation['channel'], [number, number]> = { cold_email: [30, 90], linkedin_connect: [5, 50], linkedin_dm: [10, 60], follow_up_1: [10, 60], follow_up_2: [5, 50] }
+  const [lo, hi] = range[v.channel]
+  const chars = v.body.length
+  const needsDisclosure = !!f.customerSite && v.channel === 'cold_email'
+  const disclosed = !needsDisclosure || /independent example/.test(v.body)
+  const subjectOk = v.subject === null || founderSubjects(f).some((s) => s.text === v.subject)
+  return [
+    { id: 'claim_grounding', passed: leftover === '', detail: leftover ? `Unsupported text: "${leftover.slice(0, 120)}"` : 'Every sentence comes from the verified-fact library' },
+    { id: 'subject_grounding', passed: subjectOk, detail: subjectOk ? 'Subject from the approved set' : `Unsupported subject: "${v.subject}"` },
+    { id: 'no_hype', passed: banned.length === 0, detail: banned.length ? `Banned phrasing: ${banned.join(' | ')}` : 'No banned openers, closers or em dashes' },
+    { id: 'one_question', passed: v.channel === 'linkedin_connect' || v.channel === 'follow_up_2' ? questions <= 1 : questions === 1, detail: `${questions} closing question${questions === 1 ? '' : 's'}` },
+    { id: 'length', passed: words >= lo && words <= hi && (v.channel !== 'linkedin_connect' || chars <= 300), detail: `${words} words${v.channel === 'linkedin_connect' ? `, ${chars} characters (limit 300)` : ` (aim ${lo}-${hi})`}` },
+    { id: 'disclosure', passed: disclosed, detail: disclosed ? (needsDisclosure ? 'Illustrative example disclosed' : 'No disclosure needed') : 'Missing the independent-example disclosure' },
+  ]
+}
+
+export function founderVariations(o: Opportunity): { variations: OutreachVariation[]; subjects: ReturnType<typeof founderSubjects> } {
+  const f = factsFor(o)
+  const subjects = founderSubjects(f)
+  const lib = sentenceLibrary(f)
+  const variations = founderPlans(f).map((p) => {
+    const { body, used } = assemble(lib, p.ids)
+    const subject = p.subject === null ? null : subjects[p.subject]!.text
+    const v = { channel: p.channel, subject, body }
+    return {
+      style: p.style,
+      label: p.label,
+      ...v,
+      claims: used.filter((s) => s.evidence).map((s) => ({ text: s.text, evidence: s.evidence! })),
+      proposedTime: p.ids.includes('q_meeting') ? proposedMeeting().iso : null,
+      validation: validateFounder(v, f),
+    }
+  })
+  return { variations, subjects }
 }

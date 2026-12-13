@@ -6,6 +6,7 @@ import { buildBoard } from '@/lib/board'
 import { liveRuns } from '@/lib/live'
 import { SkyHome, type SkyData } from '@/components/sky/sky-home'
 import { formatDate } from '@/lib/utils'
+import { founderVariations } from '../../src/lib/outreach/generate.ts'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'SwitchSignal' }
@@ -18,6 +19,7 @@ export default function Home() {
   const ready = board.companies.find((c) => c.outcome === 'ready' && c.demo)
   const readyEntry = ready ? allEntries().find((e) => e.key === ready.key) : undefined
   const cold = readyEntry?.opportunity.outreach?.drafts.find((d) => d.channel === 'cold_email') ?? null
+  const founder = readyEntry?.opportunity.outreach?.eligible && readyEntry.opportunity.proof ? founderVariations(readyEntry.opportunity) : null
   const byDomain = Object.fromEntries(rows.map((r) => [r.domain, r]))
   const dir = snapshot.directory
   const runs = [...snapshot.runs, ...liveRuns()]
@@ -54,7 +56,17 @@ export default function Home() {
     proof: ready?.demo
       ? { company: ready.name, run: ready.runId, token: ready.proofToken, answers: [...ready.demo.answers, ready.demo.unsupported], notice: 'The Goodhart Group is an independent example.' }
       : null,
-    email: cold && ready ? { company: ready.name, domain: ready.domain, subject: cold.subject, body: cold.body } : null,
+    email:
+      cold && ready
+        ? {
+            company: ready.name,
+            domain: ready.domain,
+            subject: cold.subject,
+            body: cold.body,
+            subjects: founder?.subjects.map((x) => ({ angle: x.angle, text: x.text })) ?? [],
+            variations: (founder?.variations ?? []).map((v) => ({ label: v.label, channel: v.channel, subject: v.subject, body: v.body, passed: v.validation.every((c) => c.passed), checks: v.validation.map((c) => c.detail) })),
+          }
+        : null,
     history: runs.map((r) => {
       const es = allEntries().filter((e) => e.runId === r.id)
       return { id: r.id, label: r.label, date: formatDate(r.capturedAt), live: r.kind === 'live', summary: `${es.length} ${es.length === 1 ? 'company' : 'companies'} · ${es.filter((e) => e.opportunity.state === 'READY_FOR_REVIEW').length} ready` }

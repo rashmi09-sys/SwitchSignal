@@ -22,7 +22,14 @@ export interface SkyData {
   signals: { listed: number; pain: number; qualified: number; items: Array<{ title: string; url: string; action: string }> }
   prospects: Array<{ name: string; domain: string; outcome: string; label: string; rows: number; live: boolean; demo: boolean }>
   proof: { company: string; run: string; token: string | null; answers: AgentAnswer[]; notice: string } | null
-  email: { company: string; domain: string; subject: string | null; body: string } | null
+  email: {
+    company: string
+    domain: string
+    subject: string | null
+    body: string
+    subjects: Array<{ angle: string; text: string }>
+    variations: Array<{ label: string; channel: string; subject: string | null; body: string; passed: boolean; checks: string[] }>
+  } | null
   history: Array<{ id: string; label: string; date: string; live: boolean; summary: string }>
   research: ResearchContext
 }
@@ -359,12 +366,7 @@ export function SkyHome({ data }: { data: SkyData }) {
             </Card>
           )}
 
-          {panel === 'email' && data.email && (
-            <Card title={`To ${data.email.company} · Unsent draft`} onClose={() => setPanel(null)} caption={<>Never sent from SwitchSignal · <Link href={`/outreach?prospect=${data.email.domain}`} className="underline">Edit and validate</Link></>}>
-              {data.email.subject && <p className="mt-2 font-display text-[22px] font-bold tracking-[-0.03em]">{data.email.subject}</p>}
-              <p className="mt-3 whitespace-pre-line text-[17px] leading-[1.55] max-[600px]:text-[15px]" data-testid="sky-email">{data.email.body}</p>
-            </Card>
-          )}
+          {panel === 'email' && data.email && <EmailPanel email={data.email} onClose={() => setPanel(null)} />}
 
           {panel === 'history' && (
             <Card title="Recent work" onClose={() => setPanel(null)} caption={<>No emails sent · <Link href="/activity" className="underline">Activity</Link> · <Link href="/credits" className="underline">Credits</Link></>}>
@@ -392,4 +394,40 @@ function SelectBox({ on, onClick, label }: { on: boolean; onClick: () => void; l
 
 function Tag({ children, tone }: { children: React.ReactNode; tone?: 'blue' | 'navy' | 'amber' }) {
   return <span className={cn('rounded-full px-2 py-0.5 text-[11.5px] font-bold', tone === 'blue' ? 'bg-[#ddf4ff] text-[#075798]' : tone === 'navy' ? 'bg-[#0c264e] text-[#c7edff]' : tone === 'amber' ? 'bg-[#fff6e0] text-[#8a5a0a]' : 'bg-[#eef3f9] text-[#536783]')}>{children}</span>
+}
+
+const CHANNEL: Record<string, string> = { cold_email: 'Email', linkedin_connect: 'LinkedIn connect', linkedin_dm: 'LinkedIn DM', follow_up_1: 'Follow-up 1', follow_up_2: 'Follow-up 2' }
+const ANGLE: Record<string, string> = { result: 'Result', observation: 'Observation', business: 'Opportunity' }
+
+/** Founder-style variations from the verified-fact library. Drafts only: nothing here sends. */
+function EmailPanel({ email, onClose }: { email: NonNullable<SkyData['email']>; onClose: () => void }) {
+  const options = email.variations.length ? email.variations : [{ label: 'Draft', channel: 'cold_email', subject: email.subject, body: email.body, passed: true, checks: [] }]
+  const [i, setI] = useState(0)
+  const v = options[Math.min(i, options.length - 1)]!
+  return (
+    <Card title={`To ${email.company} · Unsent draft`} onClose={onClose} caption={<>Never sent from SwitchSignal · a proposed time is a suggestion, no calendar was checked · <Link href={`/outreach?prospect=${email.domain}`} className="underline">Edit and validate</Link></>}>
+      <div role="tablist" aria-label="Draft variations" className="mt-2 flex flex-wrap gap-2">
+        {options.map((o, k) => (
+          <button key={k} role="tab" aria-selected={k === i} onClick={() => setI(k)} className={cn('rounded-full border px-3 py-1 text-[13px] font-semibold', k === i ? 'border-[#0c264e] bg-[#0c264e] text-white' : 'border-[#0c264e]/20 text-[#0c264e]')}>
+            {o.label}
+            {o.channel !== 'cold_email' && <span className="sr-only"> ({CHANNEL[o.channel]})</span>}
+          </button>
+        ))}
+      </div>
+      <p className="mt-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0c264e]/60">{CHANNEL[v.channel] ?? v.channel} · {v.passed ? 'all checks passed' : 'checks failed'}</p>
+      {v.subject && <p className="mt-1 font-display text-[22px] font-bold tracking-[-0.03em]">{v.subject}</p>}
+      <p className="mt-3 whitespace-pre-line text-[17px] leading-[1.55] max-[600px]:text-[15px]" data-testid="sky-email">{v.body}</p>
+      {email.subjects.length > 0 && (
+        <div className="mt-4 border-t border-[#0c264e]/10 pt-3" data-testid="sky-subjects">
+          <p className="text-[13px] font-semibold text-[#0c264e]/60">Subject lines</p>
+          <ul className="mt-1 space-y-1 text-[15px]">
+            {email.subjects.map((s) => (
+              <li key={s.text}><span className="text-[#0c264e]/60">{ANGLE[s.angle] ?? s.angle}:</span> {s.text}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {v.checks.length > 0 && <p className="mt-3 text-[13px] text-[#0c264e]/60">{v.checks.join(' · ')}</p>}
+    </Card>
+  )
 }

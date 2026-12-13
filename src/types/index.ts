@@ -280,8 +280,24 @@ export interface OutreachPackage {
   /** Why outreach was or was not produced. */
   reason: string
   drafts: OutreachDraft[]
+  /** Founder-style alternatives (proof-first, best case / worst case, problem-first, direct). Same fact library. */
+  variations?: OutreachVariation[]
+  /** Three subject lines, each from a different angle. */
+  subjects?: Array<{ angle: 'result' | 'observation' | 'business'; text: string }>
   /** Always true. Nothing is ever sent automatically. */
   requiresHumanApproval: true
+}
+
+export interface OutreachVariation {
+  style: 'proof_first' | 'best_worst' | 'problem_first' | 'direct'
+  label: string
+  channel: 'cold_email' | 'linkedin_connect' | 'linkedin_dm' | 'follow_up_1' | 'follow_up_2'
+  subject: string | null
+  body: string
+  claims: Array<{ text: string; evidence: string }>
+  /** A proposed meeting time is only a suggestion: editable, availability never checked. */
+  proposedTime: string | null
+  validation: CheckResult[]
 }
 
 // ---------- Ranking ----------

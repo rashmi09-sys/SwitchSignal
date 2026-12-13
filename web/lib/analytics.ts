@@ -15,6 +15,7 @@ export type AnalyticsEvent =
   | 'Proof verified'
   | 'Outreach generated'
   | 'Olostep signup clicked'
+  | 'Olostep website clicked'
   | 'Connect Olostep clicked'
   | 'Personal key connected'
   | 'First personal-key research'

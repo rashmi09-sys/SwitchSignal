@@ -9,6 +9,7 @@ import { Logo } from '@/components/shell/logo'
 import { NewResearchDialog, openNewResearch, domainsIn, type ResearchContext } from '@/components/shell/new-research'
 import { cn } from '@/lib/utils'
 import { track } from '@/lib/analytics'
+import { OlostepLink } from '@/components/analytics/olostep-link'
 
 type Panel = 'search' | 'signals' | 'prospects' | 'proof' | 'email' | 'history'
 interface DirRow { name: string; domain: string | null; website: string | null; oneLiner: string | null; status: string | null; ycUrl: string | null; researched: { state: string; verified: boolean; intent: string } | null }
@@ -437,6 +438,11 @@ export function SkyHome({ data }: { data: SkyData }) {
             </Card>
           )}
         </div>
+        <p className="mt-10 text-center text-[13px] text-[#536783]" data-testid="home-footer">
+          <OlostepLink to="website" from="home-powered-by" className="hover:text-ink">Powered by <b className="text-[#0c528d]">Olostep</b></OlostepLink>
+          <span aria-hidden> · </span>
+          <OlostepLink to="docs" from="home-footer-docs" className="hover:text-ink">Olostep docs</OlostepLink>
+        </p>
       </main>
       <NewResearchDialog open={researchOpen} onOpenChange={setResearchOpen} ctx={data.research} />
     </div>

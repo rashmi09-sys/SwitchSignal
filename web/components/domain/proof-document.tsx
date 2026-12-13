@@ -1,4 +1,5 @@
 import { ArrowUpRight, Check, Download, FileJson, FileSpreadsheet, Info, KeyRound, X } from 'lucide-react'
+import { OlostepLink } from '@/components/analytics/olostep-link'
 import type { ProofPage } from '../../../src/types/index.ts'
 import { Logo } from '@/components/shell/logo'
 import { SignalArt } from '@/components/ice/signal-hero'
@@ -45,9 +46,9 @@ export function ProofDocument({ page, rows, sourcePages, downloads, runKey }: { 
             <Logo />
             <span className="hidden text-[13px] text-muted sm:inline">· Prepared for {c.company}</span>
           </div>
-          <a href={c.cta.url} target="_blank" rel="noreferrer noopener" className="text-[13px] text-muted hover:text-ink">
+          <OlostepLink to="website" from="proof-header" className="text-[13px] text-muted hover:text-ink">
             Built with <span className="font-bold text-[#0c528d]">Olostep</span>
-          </a>
+          </OlostepLink>
         </div>
       </header>
 
@@ -190,9 +191,9 @@ export function ProofDocument({ page, rows, sourcePages, downloads, runKey }: { 
             <h2 className="font-display text-[26px] font-bold tracking-[-0.03em]">Turn any website into data your product can use.</h2>
             <p className="mt-1.5 text-[15px] text-white/75">Olostep reads public web pages at scale and returns clean, structured content.</p>
           </div>
-          <a href={c.cta.url} target="_blank" rel="noreferrer noopener" className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-lime px-5 text-[15px] font-semibold text-forest-dark hover:bg-[#e3f5ff]">
-            {c.cta.label} <ArrowUpRight className="size-4" />
-          </a>
+          <OlostepLink to="signup" from="proof-run-yourself" className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-lime px-5 text-[15px] font-semibold text-forest-dark hover:bg-[#e3f5ff]">
+            Run this yourself with Olostep <ArrowUpRight className="size-4" />
+          </OlostepLink>
         </section>
 
         <footer className="space-y-2 border-t border-line pt-6 text-[13px] leading-relaxed text-muted">

@@ -9,6 +9,7 @@ import { matchIcp, buildDiscoveryQuery, SUGGESTED_ICPS, ICP_LABEL, type IcpFit }
 import { Notice } from '@/components/ui/states'
 import { cn } from '@/lib/utils'
 import { track, trackOnce } from '@/lib/analytics'
+import { OlostepLink } from '@/components/analytics/olostep-link'
 
 export interface ResearchContext {
   mode: 'captured' | 'live'
@@ -261,6 +262,9 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
           </div>
           <div className="rounded-[12px] border border-[#bfe0ff] bg-[#f2f9ff] px-3 py-2 text-[12.5px]" data-testid="source-status" aria-live="polite">
             {source === 'demo' && <span className="text-ink-2"><b className="text-[#0c4f9c]">Saved demo</b> · no credentials · nothing is spent. Only companies with saved results open.</span>}
+            {sharedEval && ((evalStatus?.remaining !== undefined && evalStatus.remaining < ctx.budget.maxPerProspect) || steps.some((x) => /per visitor|used up/.test(x.note ?? '')) || (!!web && 'error' in web && /per visitor|used up/.test(web.error))) && (
+              <span className="mb-1 block text-ink-2" data-testid="credit-limit">Hackathon credits are used up for now. <OlostepLink to="signup" from="credit-limit" className="font-bold text-[#115795] hover:underline">Continue with your own Olostep account ↗</OlostepLink>{ctx.ownKey && <> then <button type="button" onClick={() => setSource('own')} className="font-bold text-[#115795] hover:underline">connect your key</button></>}.</span>
+            )}
             {source === 'shared' && (evalMode ? (
               <span className="flex flex-wrap items-center justify-between gap-2" data-testid="eval-budget">
                 <span className="font-semibold text-[#0c4f9c]">Hackathon credits · real Olostep calls</span>
@@ -276,13 +280,14 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
               <span className="block space-y-2" data-testid="own-key-connect">
                 <span className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-semibold text-[#0c4f9c]">Use your own Olostep credits</span>
-                  <a href={ctx.signupUrl ?? OLOSTEP_SIGNUP} target="_blank" rel="noopener" onClick={() => track('Olostep signup clicked', { where: 'new-research' })} className="inline-flex items-center gap-1 rounded-full bg-electric px-3 py-1 text-[12.5px] font-bold text-white hover:opacity-90" data-testid="olostep-signup">Get 500 free Olostep credits <ArrowRight className="size-3" /></a>
+                  <OlostepLink to="signup" from="new-research-signup" testId="olostep-signup" className="inline-flex items-center gap-1 rounded-full bg-electric px-3 py-1 text-[12.5px] font-bold text-white hover:opacity-90">Get 500 free Olostep credits <ArrowRight className="size-3" /></OlostepLink>
                 </span>
                 <span className="flex gap-2">
                   <input type="password" aria-label="Olostep API key" value={keyInput} onChange={(e) => setKeyInput(e.target.value)} placeholder="Paste your Olostep API key" autoComplete="off" spellCheck={false} className="h-8 min-w-0 flex-1 rounded-full border border-line-strong bg-white px-3 text-[13px] outline-none focus:border-electric" />
                   <Button type="button" size="sm" variant="primary" disabled={keyBusy || keyInput.trim().length < 16} onClick={() => { track('Connect Olostep clicked'); connectKey() }} data-testid="own-key-connect-btn">{keyBusy && <Loader2 className="size-3.5 animate-spin" />} Connect</Button>
                 </span>
                 {keyError && <span className="block text-bad" role="alert">{keyError}</span>}
+                <span className="block text-[12px]">Already have an account? <OlostepLink to="dashboard" from="api-key" testId="olostep-api-key" className="font-bold text-[#115795] hover:underline">Get your Olostep API key ↗</OlostepLink></span>
                 <span className="block text-[11.5px] text-muted">No credit card required, per Olostep’s pricing. Your key is checked with Olostep on our server and kept only in an encrypted cookie for this browser session (2 hours). It is never stored, logged or shown, and your runs never use the shared hackathon credits.</span>
               </span>
             ))}

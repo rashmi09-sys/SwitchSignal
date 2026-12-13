@@ -1,3 +1,4 @@
+import { OlostepLink } from '@/components/analytics/olostep-link'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
@@ -51,7 +52,7 @@ export default async function ProspectsPage({ searchParams }: { searchParams: Pr
       seller="Olostep"
       view={alt}
       toolbar={toolbar}
-      footer={<p className="text-[12px] text-[#64758d]">Powered by Olostep</p>}
+      footer={<OlostepLink to="website" from="prospects-footer" className="text-[12px] text-[#64758d] hover:text-ink">Powered by Olostep</OlostepLink>}
     />
   )
 }

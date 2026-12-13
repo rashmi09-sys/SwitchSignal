@@ -1,3 +1,4 @@
+import { OlostepLink } from '@/components/analytics/olostep-link'
 import { TrackOnMount } from '@/components/analytics/site-analytics'
 import Link from 'next/link'
 import type { Metadata } from 'next'
@@ -110,6 +111,7 @@ export default async function ProofLabPage({ searchParams }: { searchParams: Pro
           <ButtonLink href="#sources" size="sm">Sources</ButtonLink>
           <ButtonLink href="#checks" size="sm">Verification rules</ButtonLink>
           {r.proofPageToken && <ButtonLink href={`/preview/${r.proofPageToken}#run-it-yourself`} size="sm">Reproduce with Olostep</ButtonLink>}
+          <OlostepLink to="signup" from="proof-lab" className="inline-flex h-8 items-center gap-1 px-1.5 text-[13.5px] font-semibold text-[#115795] hover:underline">Try this with Olostep ↗</OlostepLink>
         </div>
 
           {r.illustrative && <Notice tone="warn" icon={TriangleAlert} title="Illustrative customer website">{r.illustrative.notice}</Notice>}

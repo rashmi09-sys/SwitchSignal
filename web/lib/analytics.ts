@@ -60,11 +60,22 @@ export function beforeSend(e: BeforeSendEvent): BeforeSendEvent | null {
 
 export function track(name: AnalyticsEvent, props?: Props) {
   if (!analyticsOn()) return
-  try {
-    vaTrack(name, props)
-  } catch {
-    /* analytics must never break the product */
+  const send = () => {
+    try {
+      vaTrack(name, props)
+    } catch {
+      /* analytics must never break the product */
+    }
   }
+  // Vercel's script loads after hydration; an event sent before it exists is silently dropped.
+  if (typeof (window as { va?: unknown }).va === 'function') return send()
+  let tries = 0
+  const t = window.setInterval(() => {
+    if (typeof (window as { va?: unknown }).va === 'function' || ++tries > 50) {
+      window.clearInterval(t)
+      send()
+    }
+  }, 200)
 }
 
 /** Once per browser, ever (a local flag, not an identifier sent anywhere). */

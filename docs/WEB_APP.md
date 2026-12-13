@@ -8,6 +8,13 @@ A Next.js 16 app in `web/`, in the same repository and npm workspace as the engi
 
 **Home (`/prospects`).** Navy hero with data-derived kicker, headline and CTA ("One proof is ready." / "Review Rezora"); Table | Switchboard toggle; review queue (57%) with search, status filter, sort, pagination above 8 rows, original-benchmark history, CSV export, import and an all-columns view (`?view=list`); prospect inspector (43%) with icon meta row, six icon caller topics (Areas, Repairs, Military, Office, Hours, Fees) showing the engine's verbatim answer, View evidence (quote, section, original URL), the refusal, and an own-question box. Stopped prospects show an illustration, a short reason and, behind "Why?", the explanation and what would help; outreach stays blocked. Company marks are illustrative placeholders, labelled as such.
 
+## Sky home (`/`)
+
+The agent entry point: one search field over a subtle cloud backdrop, five shortcuts (Signals, Prospects, Proof, Email, History) that open real data in a single centred card, no right panel. Screenshots: `docs/screenshots/sky/`.
+
+- **Saved mode (works now):** searches the whole captured yc-oss "AI assistant" directory (172 companies) by name, website and description, with source and capture date, 10 per page, and tags for match / researched / verified proof / buying intent. It is labelled "not a live web search". Typed domains become research targets. Selecting companies shows the count and estimated cost (7 credits each) and opens the existing New Research flow, which runs nothing in saved mode.
+- **Live mode (implemented, never called live):** natural-language requests go to `/api/discover`, which calls Olostep `POST /v1/searches` through the engine's client (`OlostepClient.search`, `src/lib/discovery/web.ts`): results are de-duplicated by domain, directory and social sites are kept only as sources, already-researched domains are excluded, and nothing is a lead until a person selects it for research. It needs live mode, the operator token, confirmation of the 5-credit search estimate and stays inside the server budget. Unit tested over a mocked transport only.
+
 ## Data modes
 
 | Mode | When | What it shows |

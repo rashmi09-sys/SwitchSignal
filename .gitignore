@@ -3,7 +3,7 @@ node_modules/
 .env.*
 !.env.example
 runs/
-data/
+/data/
 .cache/
 tests/fixtures/private/
 *.log

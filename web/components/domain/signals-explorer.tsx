@@ -232,7 +232,7 @@ export function SignalsExplorer({ signals, screened, searches }: { signals: Row[
             </div>
             <Section title="Evidence">
               <ul className="space-y-2">
-                <li><b className="text-ink">Complaint:</b> {open.staged.reason} <span className="text-muted">Untested competitor-reported claim.</span></li>
+                <li><b className="text-ink">Complaint:</b> “{open.issue.title}” <span className="text-muted">Untested competitor-reported claim.</span></li>
                 <li><b className="text-ink">Company:</b> {open.company.name ?? open.staged.research?.companyNote ?? 'None found.'}</li>
                 <li><b className="text-ink">Olostep test:</b> {open.retest?.ran ? open.retest.observed ?? open.retest.outcome : 'Not run.'}</li>
                 {open.staged.research?.cost && <li><b className="text-ink">Cost mentioned:</b> {open.staged.research.cost}</li>}
@@ -242,20 +242,20 @@ export function SignalsExplorer({ signals, screened, searches }: { signals: Row[
               {open.staged.next ? (
                 <div className="space-y-2">
                   <p className="font-medium text-ink">{open.staged.next}</p>
+                  <p className="text-muted">{open.staged.reason}</p>
                   {(open.staged.research?.affectedUrls ?? []).slice(0, 3).map((u) => (
                     <a key={u} href={u} target="_blank" rel="noreferrer noopener" className="flex items-center gap-1 break-all text-[13px] text-forest underline underline-offset-2">{u} <ExternalLink className="size-3 shrink-0" /></a>
                   ))}
                   <button type="button" disabled title="Needs live mode and approval to spend about 1 Olostep credit" className="inline-flex h-8 items-center rounded-md border border-line bg-subtle px-3 text-[13px] text-muted">Run with Olostep · needs live mode</button>
                 </div>
               ) : (
-                <p className="text-muted">No action. {open.staged.reason}</p>
+                <p className="text-muted">Dismissed: {open.staged.reason}</p>
               )}
             </Section>
             <a href={open.issue.url} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 font-medium text-forest underline underline-offset-2">Original issue {open.repo}#{open.issue.number} <ExternalLink className="size-3" /></a>
             <details className="rounded-lg border border-line px-3 py-2 text-[13px] text-muted">
               <summary className="font-medium text-ink">Evidence details</summary>
               <div className="mt-2 space-y-1.5">
-                <p><b>Original title:</b> {open.issue.title}</p>
                 <p><b>Where:</b> {open.staged.layer}{open.selfHosted ? ' · self-hosted' : ''}</p>
                 <p>Opened {formatDate(open.issue.openedAt)} · updated {formatDate(open.issue.updatedAt)} · author anonymized</p>
                 {open.linkedFixes.length > 0 && <p>Linked fixes: {open.linkedFixes.map((u) => `#${u.split('/').pop()}`).join(', ')}</p>}

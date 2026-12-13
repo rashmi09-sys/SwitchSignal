@@ -4,11 +4,13 @@
 
 What if your first cold email already contained the solution?
 
+**Live demo:** https://switchsignal.vercel.app (saved demo, no credentials needed)
+
 SwitchSignal finds companies that might need web data, does a small piece of their actual work with [Olostep](https://www.olostep.com), checks every row against the page it came from, and only then drafts an email that points to the finished sample. If the sample doesn't hold up, it says so and drafts nothing. No proof, no pitch.
 
 Built for the Olostep **Agents at Work** hackathon, combining problem #8 (Lead Finder) and #3 (Personalized Outreach Agent). The first customer is Olostep itself: every good SwitchSignal email is also a working Olostep demo.
 
-![SwitchSignal home](docs/screenshots/sky/desktop-1440-01-home.png)
+![SwitchSignal home](docs/screenshots/final/desktop-01-home.png)
 
 ## Quick start (no credentials, spends nothing)
 
@@ -66,6 +68,8 @@ flowchart LR
   I --> J[Private proof page<br/>approve, share, revoke]
 ```
 
+In the app the journey is one strip: **Discover → Research → Build → Verify → Write → Review**. Each step opens its real output: the company list, the researched prospects, the three proof recipes, the verified answer test, the drafts, and the review queue.
+
 Two ways in:
 
 - **Mode A, find new customers.** From a plain-English request ("Find 10 AI voice agent companies serving dental clinics") SwitchSignal reads the count, runs one Olostep search, removes directories, duplicates and companies already researched, and shows requested / found / duplicates / already researched / new / estimated cost / ceiling before anything is spent. A search result is a candidate, never a lead. It also watches competitors' public issue trackers for pain signals (below).
@@ -102,12 +106,14 @@ Rezora IO sells AI calling agents to real-estate and home-services businesses.
 1. **First attempt.** SwitchSignal mapped Rezora's site, found its docs subdomain, and turned the docs into 4 verified, source-linked records. Technically clean. Commercially weak: nobody at Rezora needs their own docs read back to them.
 2. **What would matter.** Rezora's work is getting each new customer's website into an agent. So the sample should be one of *its customers'* sites.
 3. **Second attempt.** Using a public brokerage website, The Goodhart Group, purely as an **illustrative, independent example** (no relationship with Rezora known or implied; nobody contacted), Olostep mapped 2,439 URLs. SwitchSignal picked 5 fact pages and verified **49 usable sections**, leaving out 7 from a 2018 page that were out of date.
-4. **The demo.** A test calling agent, answering only from those 49 sections, answered 5 realistic caller questions with a word-for-word quote and its source page. Asked about the commission rate, which the site never states, it declined instead of guessing.
+4. **The demo.** A test answering module, answering only from those 49 sections, answered 5 realistic caller questions with a word-for-word quote and its source page. Asked about the commission rate, which the site never states, it declined instead of guessing.
 5. **Result.** Technical proof: VERIFIED. Business relevance: strong. Buying intent: none. Cost: 8 Olostep credits.
 
 This is a test agent on public data. Rezora's actual product was not tested.
 
-![Caller test with the declined commission question](docs/screenshots/sky/desktop-1440-10-proof-refusal.png)
+![Test answers with the declined commission question](docs/screenshots/final/desktop-05-verify-test-answers.png)
+
+![Proof Lab: the three proof types and the Rezora sample](docs/screenshots/final/desktop-04-build.png)
 
 ## Founder-style outreach
 
@@ -138,7 +144,7 @@ For each eligible opportunity it produces three subject lines with different ang
 
 Nothing is ever sent from SwitchSignal. Editing a draft clears its approval.
 
-![Best case / worst case variation](docs/screenshots/sky/desktop-1440-14-email-best-worst.png)
+![Founder-style variations](docs/screenshots/final/desktop-06-write-email.png)
 
 ## Rejected leads are results too
 
@@ -151,7 +157,7 @@ Mode A found plenty of pain: SPA pages returning nothing, self-hosted timeouts, 
 
 The first pass merged four questions into one pass/fail. Signals now move through separate stages (`src/lib/signals/stages.ts`): **research needed** (real data-access pain Olostep could address, no company yet), **opportunity** (identified company), **outreach ready** (plus a verified Olostep test) and **dismissed**. Re-running all 161 saved signals: **15 research needed, 0 opportunity, 0 outreach ready, 146 dismissed**. No company was identified for any author, so zero is still the honest number for outreach. Labels were corrected too: the 5-second sitemap idle is Performance, not commercial friction, and a missing `creditsUsed` field is an integration bug, not pricing.
 
-Live demo: https://switchsignal.vercel.app
+We then re-read all 15 research-needed issues (free, public GitHub pages; results in `web/data/signal-research.json`). 13 were read, 2 hit a fetch limit. **None names a company** the reporter works for, so none became an opportunity. 7 name a public page that fails, so their next step is an Olostep test of that page; 2 mention cost (46 credits charged for a header-only PDF; about 900 credits for a batch with no output). One commenter promoted their own product; that is a vendor, not the reporter, and is not recorded as an association.
 
 ## Three proof recipes
 
@@ -215,11 +221,13 @@ Live research from the web app also needs `SWITCHSIGNAL_MODE=live`, `SWITCHSIGNA
 ## Testing
 
 ```sh
-npm run check            # typecheck + 131 engine tests (110 SwitchSignal + the starter's 21)
+npm run check            # typecheck + 134 engine tests (113 SwitchSignal + the starter's 21)
 npm run web:check        # TypeScript + ESLint for the web app
 npm run web:build
 npm run test:e2e -w switchsignal-web   # 26 Playwright tests
 ```
+
+An interaction audit clicked all 385 visible controls across 12 routes of the production build: no failed clicks, no console errors (`docs/INTERACTION_AUDIT.md`).
 
 Tests cover discovery parsing and counts, dedupe and directory filtering, search cost refusal before the network, proof selection on the real 2,439-URL map, the 49/7 verification, the caller test and refusal, outreach grounding, subject lines, banned openers, closing questions, best/worst wording, meeting times, disclosures, the credit ledger, duplicate batches, proof approval and revocation, partial results, CSV import and cancellation. Pages were checked for horizontal overflow at 1920, 1440, 1280, 1024, 768, 390 and 375 px.
 

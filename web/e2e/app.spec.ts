@@ -84,7 +84,7 @@ test('discover: real counts, filters, empty state for explicit intent, and the d
   for (const h of ['Evidence', 'Next']) await expect(dialog.getByRole('heading', { name: h, exact: true })).toBeVisible()
   await expect(dialog.getByText('Untested competitor-reported claim.')).toBeVisible()
   await dialog.getByText('Evidence details').click()
-  await expect(dialog.getByText(/Original title:/)).toBeVisible()
+  await expect(dialog.getByText(/First-pass decision:/)).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(dialog).toBeHidden()
   await page.getByRole('tab', { name: /Screened out/ }).click()

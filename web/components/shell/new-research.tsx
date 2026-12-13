@@ -1,12 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
-import { ArrowRight, Info, Loader2, Lock, Search, ShieldCheck, Sparkles } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowRight, CircleCheck, CircleX, FileUp, Loader2, Lock, Search, ShieldCheck, Sparkles, Square } from 'lucide-react'
 import { Modal } from '@/components/ui/sheet'
 import { Button, ButtonLink } from '@/components/ui/button'
 import { Notice } from '@/components/ui/states'
+import { cn } from '@/lib/utils'
 
 export interface ResearchContext {
   mode: 'captured' | 'live'
@@ -14,6 +14,8 @@ export interface ResearchContext {
   known: Array<{ domain: string; name: string; state: string }>
   estimate: { credits: number; basis: string }
   budget: { maxPerRun: number; maxPerProspect: number }
+  candidates?: Array<{ name: string; domain: string; rank: number }>
+  candidateSource?: string
 }
 
 /** Opens the New Research dialog from anywhere, optionally with a website filled in. */
@@ -21,88 +23,137 @@ export function openNewResearch(website?: string) {
   window.dispatchEvent(new CustomEvent('ss:new-research', { detail: { website } }))
 }
 
-function domainOf(input: string): string | null {
-  const t = input.trim()
+export function domainOf(input: string): string | null {
+  const t = input.trim().replace(/^["']|["']$/g, '')
   if (!t) return null
   try {
     const u = new URL(/^https?:\/\//i.test(t) ? t : `https://${t}`)
-    if (!u.hostname.includes('.')) return null
+    if (!u.hostname.includes('.') || /\s/.test(t)) return null
     return u.hostname.replace(/^www\./, '').toLowerCase()
   } catch {
     return null
   }
 }
 
+/** Every distinct domain in pasted text or a CSV, in order. Formula-like cells are ignored. */
+export function domainsIn(text: string): string[] {
+  const out: string[] = []
+  for (const cell of text.split(/[\n,;\t]+/)) {
+    const c = cell.trim()
+    if (!c || /^[=+@-]/.test(c)) continue
+    const d = domainOf(c)
+    if (d && !out.includes(d)) out.push(d)
+  }
+  return out
+}
+
+type Step = { domain: string; status: 'queued' | 'running' | 'done' | 'error' | 'cancelled'; note?: string }
 type LiveResult = { ok: true; domain?: string; state: string; summary: string; technical: string; relevance: string; intent: string; credits: string } | { ok: false; error: string }
+const LIMITS = [5, 10, 20] as const
 
 export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; onOpenChange: (o: boolean) => void; ctx: ResearchContext }) {
-  const [website, setWebsite] = useState('')
   const [goal, setGoal] = useState<'find' | 'prove'>('prove')
   const [seller, setSeller] = useState('')
+  const [limit, setLimit] = useState<number>(5)
+  const [custom, setCustom] = useState(false)
+  const [website, setWebsite] = useState('')
   const [token, setToken] = useState('')
-  const [confirmSpend, setConfirmSpend] = useState(false)
-  const [busy, setBusy] = useState(false)
-  const [result, setResult] = useState<LiveResult | null>(null)
+  const [confirm, setConfirm] = useState(false)
+  const [steps, setSteps] = useState<Step[]>([])
+  const [running, setRunning] = useState(false)
+  const [last, setLast] = useState<LiveResult | null>(null)
+  const cancel = useRef(false)
 
   useEffect(() => {
     const onOpen = (e: Event) => {
       const w = (e as CustomEvent<{ website?: string }>).detail?.website
       if (w !== undefined) setWebsite(w)
       if (w) setGoal('prove')
-      setResult(null)
-      setConfirmSpend(false)
+      setSteps([])
+      setLast(null)
+      setConfirm(false)
     }
     window.addEventListener('ss:new-research', onOpen)
     return () => window.removeEventListener('ss:new-research', onOpen)
   }, [])
 
-  const domain = domainOf(website)
-  const known = domain ? ctx.known.find((k) => k.domain === domain) : undefined
-  const invalid = website.trim() !== '' && !domain
+  const knownOf = (d: string) => ctx.known.find((k) => k.domain === d)
   const sellerDomain = domainOf(seller)
+  const candidates = sellerDomain === 'olostep.com' ? (ctx.candidates ?? []).slice(0, limit) : []
+  const typed = domainsIn(website)
+  const invalid = website.trim() !== '' && typed.length === 0
+  const targets = goal === 'find' ? candidates.map((c) => c.domain) : typed
+  const fresh = targets.filter((d) => !knownOf(d))
+  const single = goal === 'prove' && typed.length === 1 ? typed[0]! : null
+  const singleKnown = single ? knownOf(single) : undefined
+  const estimate = fresh.length * ctx.estimate.credits
+  const ceiling = fresh.length * ctx.budget.maxPerProspect
+  const live = ctx.mode === 'live'
 
-  async function runLive() {
-    setBusy(true)
-    setResult(null)
-    try {
-      const res = await fetch('/api/research', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-switchsignal-operator': token },
-        body: JSON.stringify({ website, confirmMaxCredits: ctx.budget.maxPerProspect }),
-      })
-      const body = await res.json()
-      setResult(res.ok ? { ok: true, ...body } : { ok: false, error: body.error ?? `Request failed (${res.status})` })
-    } catch {
-      setResult({ ok: false, error: 'The server could not be reached. Nothing was spent by this page.' })
-    } finally {
-      setBusy(false)
-    }
+  async function onCsv(f: File | undefined) {
+    if (!f) return
+    const text = await f.text()
+    setWebsite(domainsIn(text).join('\n'))
   }
 
+  async function runAll() {
+    cancel.current = false
+    setRunning(true)
+    let list: Step[] = fresh.map((d) => ({ domain: d, status: 'queued' }))
+    const set = (i: number, patch: Partial<Step>, rest?: Partial<Step>) => {
+      list = list.map((x, j) => (j === i ? { ...x, ...patch } : rest && j > i ? { ...x, ...rest } : x))
+      setSteps(list)
+    }
+    setSteps(list)
+    for (let i = 0; i < list.length; i++) {
+      if (cancel.current) {
+        set(i, { status: 'cancelled' }, { status: 'cancelled' })
+        break
+      }
+      set(i, { status: 'running' })
+      try {
+        const res = await fetch('/api/research', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-switchsignal-operator': token },
+          body: JSON.stringify({ website: list[i]!.domain, confirmMaxCredits: ctx.budget.maxPerProspect }),
+        })
+        const body = await res.json()
+        const r: LiveResult = res.ok ? { ok: true, ...body } : { ok: false, error: body.error ?? `Request failed (${res.status})` }
+        setLast(r)
+        if (r.ok) set(i, { status: 'done', note: `${r.state.replace(/_/g, ' ').toLowerCase()} · ${r.credits}` })
+        else if (res.status >= 400 && res.status < 500) {
+          set(i, { status: 'error', note: r.error }, { status: 'cancelled', note: 'Stopped after a refused request' })
+          break
+        } else set(i, { status: 'error', note: r.error })
+      } catch {
+        set(i, { status: 'error', note: 'The server could not be reached. Check Credits before retrying.' })
+      }
+    }
+    setRunning(false)
+  }
+
+  const pill = 'h-10 w-full rounded-full border border-line-strong bg-white px-4 text-[14.5px] outline-none placeholder:text-faint focus:border-electric focus:ring-2 focus:ring-electric/15'
+
   return (
-    <Modal open={open} onOpenChange={onOpenChange} title="What would you like to find?" description="Every run proves something before anyone is pitched. Nothing is sent from SwitchSignal.">
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-        }}
-        className="space-y-4"
-      >
+    <Modal open={open} onOpenChange={(o) => { if (!running) onOpenChange(o) }} title="What would you like to find?" description="Nothing is sent from SwitchSignal.">
+      <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
         <div className="grid gap-2.5 sm:grid-cols-2" role="radiogroup" aria-label="Research goal">
           {([
-            ['find', 'A', 'Find new customers', 'Read public complaints about your competitors and test them.', Search],
-            ['prove', 'B', 'Prove value to a prospect', 'Research one company, build a sample with Olostep, verify it.', Sparkles],
+            ['find', 'A', 'Find new customers', 'Your website → prospects', Search],
+            ['prove', 'B', 'Prove value to a prospect', 'Websites or CSV → proof', Sparkles],
           ] as const).map(([id, letter, title, text, Icon]) => (
             <button
               key={id}
               type="button"
               role="radio"
               aria-checked={goal === id}
-              onClick={() => { setGoal(id); setResult(null) }}
-              className={cn('rounded-xl border p-3.5 text-left transition-colors', goal === id ? 'border-forest bg-lime-soft shadow-[0_2px_0_#06142f]' : 'border-line bg-surface-warm hover:border-forest/40')}
+              disabled={running}
+              onClick={() => { setGoal(id); setLast(null); setSteps([]) }}
+              className={cn('rounded-[14px] border p-3.5 text-left transition-colors', goal === id ? 'border-electric bg-[#eff8ff] shadow-[inset_3px_0_#189bff]' : 'border-line bg-white hover:border-[#9fc7ea]')}
             >
-              <span className="flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.1em] text-muted"><Icon className="size-3.5 text-forest" /> Option {letter}</span>
+              <span className="flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[1.6px] text-[#526986]"><Icon className="size-3.5 text-electric" /> Option {letter}</span>
               <span className="mt-1.5 block font-display text-[17px] font-bold tracking-[-0.02em] text-ink">{title}</span>
-              <span className="mt-0.5 block text-[13px] leading-relaxed text-muted">{text}</span>
+              <span className="mt-0.5 block text-[13px] text-muted">{text}</span>
             </button>
           ))}
         </div>
@@ -111,114 +162,144 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
           <div className="space-y-3">
             <div>
               <label htmlFor="nr-seller" className="text-[13px] font-medium text-ink-2">Your website</label>
-              <input id="nr-seller" value={seller} onChange={(e) => setSeller(e.target.value)} placeholder="e.g. olostep.com" autoComplete="off" className="mt-1 h-10 w-full rounded-full border border-line-strong bg-surface px-4 text-[14.5px] outline-none placeholder:text-faint focus:border-forest focus:ring-2 focus:ring-forest/15" />
+              <input id="nr-seller" value={seller} onChange={(e) => setSeller(e.target.value)} placeholder="e.g. olostep.com" autoComplete="off" className={cn('mt-1', pill)} />
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Prospect limit">
+              <span className="mr-1 text-[13px] text-muted">Prospects</span>
+              {LIMITS.map((n) => (
+                <button key={n} type="button" aria-pressed={!custom && limit === n} onClick={() => { setCustom(false); setLimit(n) }} className={cn('h-8 rounded-full px-3.5 text-[13px] font-bold', !custom && limit === n ? 'bg-navy text-white' : 'bg-[#f1f7fc] text-[#30496c]')}>{n}</button>
+              ))}
+              <button type="button" aria-pressed={custom} onClick={() => setCustom(true)} className={cn('h-8 rounded-full px-3.5 text-[13px] font-bold', custom ? 'bg-navy text-white' : 'bg-[#f1f7fc] text-[#30496c]')}>Custom</button>
+              {custom && <input aria-label="Custom prospect limit" type="number" min={1} max={50} value={limit} onChange={(e) => setLimit(Math.max(1, Math.min(50, Number(e.target.value) || 1)))} className="h-8 w-20 rounded-full border border-line-strong px-3 text-[13px]" />}
             </div>
             {sellerDomain === 'olostep.com' && (
-              <Notice tone="ok" icon={ShieldCheck} title="Captured discovery exists for olostep.com">
-                <p>6 competitors, 9 repositories, 161 issues listed. Open it instead of spending credits again.</p>
-                <ButtonLink href="/discover" variant="secondary" size="sm" className="mt-2" onClick={() => onOpenChange(false)}>Open Discover <ArrowRight className="size-3.5" /></ButtonLink>
-              </Notice>
+              <>
+                <Notice tone="ok" icon={ShieldCheck} title="Captured discovery exists for olostep.com">
+                  <p>6 competitors, 9 repositories, 161 issues. Prospects below come from the {ctx.candidateSource}.</p>
+                  <ButtonLink href="/discover" variant="secondary" size="sm" className="mt-2" onClick={() => onOpenChange(false)}>Open Signals <ArrowRight className="size-3.5" /></ButtonLink>
+                </Notice>
+                <ul className="max-h-48 divide-y divide-line overflow-y-auto rounded-[12px] border border-line text-[13px]" aria-label="Candidate prospects">
+                  {candidates.map((c) => {
+                    const k = knownOf(c.domain)
+                    return (
+                      <li key={c.domain} className="flex items-center justify-between gap-3 px-3 py-2">
+                        <span className="min-w-0 truncate"><span className="font-semibold text-ink">{c.name}</span> <span className="text-muted">{c.domain}</span></span>
+                        {k ? <Link href={`/prospects/${k.domain}`} onClick={() => onOpenChange(false)} className="shrink-0 text-[12px] font-bold text-[#115795]">Researched ↗</Link> : <span className="shrink-0 text-[12px] text-muted">New</span>}
+                      </li>
+                    )
+                  })}
+                </ul>
+              </>
             )}
             {sellerDomain && sellerDomain !== 'olostep.com' && (
-              <Notice tone="neutral" icon={Lock} title="Not available in this workspace">
-                Captured competitor data exists only for olostep.com. Discovering for {sellerDomain} needs {ctx.mode === 'live' ? 'a live run, which is not wired to this dialog yet' : 'live research, which is off'}. Nothing was run and nothing was spent.
+              <Notice tone="neutral" icon={Lock} title="Not available for this seller yet">
+                Competitor and prospect discovery exists for olostep.com only. Nothing was run and nothing was spent.
               </Notice>
             )}
           </div>
         ) : (
-        <>
-        <div>
-          <label htmlFor="nr-website" className="text-[13px] font-medium text-ink-2">
-            Prospect website
-          </label>
-          <input
-            id="nr-website"
-            value={website}
-            onChange={(e) => {
-              setWebsite(e.target.value)
-              setResult(null)
-            }}
-            placeholder="e.g. rezora.io"
-            autoComplete="off"
-            className="mt-1 h-10 w-full rounded-full border border-line-strong bg-surface px-4 text-[14.5px] outline-none transition-colors placeholder:text-faint focus:border-forest focus:ring-2 focus:ring-forest/15"
-          />
-          {invalid && <p className="mt-1.5 text-xs text-bad">Enter a public website address, for example rezora.io.</p>}
-        </div>
-
-        <dl className="grid grid-cols-2 gap-2 text-[13px]" aria-label="Cost">
-          <div className="rounded-xl border border-line bg-surface-warm px-3 py-2.5">
-            <dt className="text-muted">Estimate (worst case)</dt>
-            <dd className="mt-0.5 font-display text-[18px] font-bold text-ink">{ctx.estimate.credits} credits</dd>
+          <div className="space-y-2">
+            <div className="flex items-end justify-between gap-2">
+              <label htmlFor="nr-website" className="text-[13px] font-medium text-ink-2">Prospect websites</label>
+              <label className="inline-flex cursor-pointer items-center gap-1 text-[12.5px] font-bold text-[#115795]" title="Upload a CSV with a domain or website column">
+                <FileUp className="size-3.5" /> CSV
+                <input type="file" accept=".csv,text/csv,text/plain" className="sr-only" aria-label="Upload CSV" onChange={(e) => onCsv(e.target.files?.[0])} />
+              </label>
+            </div>
+            <textarea
+              id="nr-website"
+              value={website}
+              onChange={(e) => { setWebsite(e.target.value); setLast(null) }}
+              placeholder="e.g. rezora.io (one per line)"
+              rows={website.includes('\n') ? 4 : 1}
+              autoComplete="off"
+              className="w-full resize-y rounded-[18px] border border-line-strong bg-white px-4 py-2.5 text-[14.5px] outline-none placeholder:text-faint focus:border-electric focus:ring-2 focus:ring-electric/15"
+            />
+            {invalid && <p className="text-xs text-bad">Enter a public website address, for example rezora.io.</p>}
+            {singleKnown && (
+              <Notice tone="ok" icon={ShieldCheck} title={`${singleKnown.name} already has captured results`}>
+                <ButtonLink href={`/prospects/${singleKnown.domain}`} variant="secondary" size="sm" className="mt-1" onClick={() => onOpenChange(false)}>
+                  Open {singleKnown.name} <ArrowRight className="size-3.5" />
+                </ButtonLink>
+              </Notice>
+            )}
+            {typed.length > 1 && <p className="text-[12.5px] text-muted">{typed.length} websites · {typed.length - fresh.length} already researched</p>}
           </div>
-          <div className="rounded-xl border border-line bg-surface-warm px-3 py-2.5">
-            <dt className="text-muted">Actual spend</dt>
-            <dd className="mt-0.5 font-display text-[18px] font-bold text-ink">{result?.ok ? result.credits : 'None yet'}</dd>
-          </div>
-        </dl>
-
-        {known && (
-          <Notice tone="ok" icon={ShieldCheck} title={`${known.name} already has captured results`}>
-            <p>Open the existing research instead of spending credits again.</p>
-            <ButtonLink href={`/prospects/${known.domain}`} variant="secondary" size="sm" className="mt-2" onClick={() => onOpenChange(false)}>
-              Open {known.name} <ArrowRight className="size-3.5" />
-            </ButtonLink>
-          </Notice>
         )}
 
-        {domain && !known && ctx.mode === 'captured' && (
+        {targets.length > 0 && (
+          <>
+            <dl className="grid grid-cols-2 gap-2 text-[13px] sm:grid-cols-4" aria-label="Cost">
+              {[
+                ['Workflow', goal === 'find' ? 'Find' : 'Prove'],
+                ['Prospects', `${fresh.length} new`],
+                ['Estimate (worst case)', `${estimate} credits`],
+                ['Spending limit', `${ceiling} credits`],
+              ].map(([k, v]) => (
+                <div key={k} className="rounded-[12px] border border-line bg-[#f7faff] px-3 py-2">
+                  <dt className="text-[11.5px] text-muted">{k}</dt>
+                  <dd className="font-display text-[16px] font-bold text-ink">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="flex items-center justify-between rounded-[12px] border border-line px-3 py-2 text-[13px]">
+              <span className="text-muted">Actual spend</span>
+              <span className="font-bold text-ink">{last?.ok ? last.credits : 'None yet'}</span>
+            </div>
+          </>
+        )}
+
+        {fresh.length > 0 && !live && (
           <Notice tone="neutral" icon={Lock} title="Live research is off in this workspace">
-            <p>
-              Researching {domain} needs a live Olostep run. Estimated worst case: <strong className="font-medium">{ctx.estimate.credits} credits</strong> ({ctx.estimate.basis}). Nothing was run and nothing was spent.
-            </p>
-            <p className="mt-1">{ctx.modeReason}</p>
-            <Link href="/settings#data-mode" className="mt-1 inline-flex items-center gap-1 font-medium text-forest hover:underline" onClick={() => onOpenChange(false)}>
+            <p>{fresh.length === 1 ? `Researching ${fresh[0]}` : `Researching ${fresh.length} companies`} needs a live Olostep run ({ctx.estimate.basis}, per company). Nothing was run and nothing was spent.</p>
+            <Link href="/settings#data-mode" className="mt-1 inline-flex items-center gap-1 font-medium text-[#115795] hover:underline" onClick={() => onOpenChange(false)}>
               How to enable live research <ArrowRight className="size-3" />
             </Link>
           </Notice>
         )}
 
-        {domain && !known && ctx.mode === 'live' && (
-          <div className="space-y-3 rounded-xl border border-line p-3">
-            <p className="flex items-start gap-2 text-[13px] text-ink-2">
-              <Info className="mt-0.5 size-3.5 shrink-0 text-muted" />
-              The server stops at {ctx.budget.maxPerProspect} credits for this prospect, whatever happens.
-            </p>
+        {fresh.length > 0 && live && (
+          <div className="space-y-3 rounded-[14px] border border-line p-3">
             <label className="flex items-start gap-2 text-[13px] text-ink-2">
-              <input type="checkbox" checked={confirmSpend} onChange={(e) => setConfirmSpend(e.target.checked)} className="mt-0.5 accent-[#06142f]" />
-              I approve spending up to {ctx.budget.maxPerProspect} Olostep credits on {domain}.
+              <input type="checkbox" checked={confirm} onChange={(e) => setConfirm(e.target.checked)} className="mt-0.5 accent-[#06142f]" disabled={running} />
+              I approve spending up to {ceiling} Olostep credits ({ctx.budget.maxPerProspect} per company, {fresh.length} {fresh.length === 1 ? 'company' : 'companies'}). Runs one at a time.
             </label>
-            <details className="rounded-lg bg-subtle/60 px-3 py-2" open={token.length === 0 ? undefined : true}>
+            <details className="rounded-[10px] bg-[#f7faff] px-3 py-2" open={token.length ? true : undefined}>
               <summary className="cursor-pointer text-[13px] font-medium text-ink-2">Advanced settings</summary>
               <div className="mt-2 space-y-2">
                 <label htmlFor="nr-token" className="text-xs font-medium text-ink-2">Operator token</label>
-                <input id="nr-token" type="password" value={token} onChange={(e) => setToken(e.target.value)} autoComplete="off" className="h-8 w-full rounded-md border border-line-strong px-2.5 text-[13px] outline-none focus:border-forest" />
-                <p className="text-xs text-muted">Limits: {ctx.budget.maxPerRun} credits per run, {ctx.budget.maxPerProspect} per prospect. Set on the server; not editable here.</p>
+                <input id="nr-token" type="password" value={token} onChange={(e) => setToken(e.target.value)} autoComplete="off" className="h-8 w-full rounded-md border border-line-strong px-2.5 text-[13px] outline-none focus:border-electric" />
+                <p className="text-xs text-muted">Server limits: {ctx.budget.maxPerRun} per run, {ctx.budget.maxPerProspect} per company.</p>
               </div>
             </details>
-            <Button variant="primary" disabled={!confirmSpend || token.length < 24 || busy} onClick={runLive}>
-              {busy && <Loader2 className="size-3.5 animate-spin" />}
-              {busy ? 'Running live research' : 'Run live research'}
-            </Button>
-            {result && !result.ok && <Notice tone="bad" title="Not run">{result.error}</Notice>}
-            {result && result.ok && (
-              <Notice tone={result.technical === 'VERIFIED' ? 'ok' : 'warn'} title={`Live result: ${result.state.replace(/_/g, ' ').toLowerCase()}`}>
-                <p>{result.summary}</p>
-                <p className="mt-1">
-                  Technical proof {result.technical} · Business relevance {result.relevance} · Buying intent {result.intent} · {result.credits}
-                </p>
-                {result.domain && (
-                  <Link href={`/prospects/${result.domain}`} onClick={() => onOpenChange(false)} className="mt-2 inline-flex items-center gap-1 font-medium text-forest hover:underline">
-                    Open the live result <ArrowRight className="size-3" />
-                  </Link>
-                )}
-              </Notice>
-            )}
+            <div className="flex gap-2">
+              <Button variant="primary" disabled={!confirm || token.length < 24 || running} onClick={runAll}>
+                {running && <Loader2 className="size-3.5 animate-spin" />}
+                {running ? 'Running live research' : fresh.length === 1 ? 'Run live research' : `Run live research on ${fresh.length}`}
+              </Button>
+              {running && <Button onClick={() => { cancel.current = true }}><Square className="size-3.5" /> Cancel after this one</Button>}
+            </div>
           </div>
         )}
 
-        {!domain && !invalid && (
-          <details className="rounded-xl border border-line px-3 py-2">
-            <summary className="cursor-pointer text-[13px] font-medium text-ink-2">Captured results you can open now</summary>
+        {steps.length > 0 && (
+          <ol className="divide-y divide-line rounded-[12px] border border-line text-[13px]" aria-label="Execution progress" aria-live="polite">
+            {steps.map((s) => (
+              <li key={s.domain} className="flex items-start gap-2.5 px-3 py-2">
+                {s.status === 'running' ? <Loader2 className="mt-0.5 size-4 animate-spin text-electric" /> : s.status === 'done' ? <CircleCheck className="mt-0.5 size-4 text-[#075798]" /> : s.status === 'error' ? <CircleX className="mt-0.5 size-4 text-bad" /> : <span className="mt-1.5 size-2 rounded-full bg-[#c9d8e8]" />}
+                <span className="min-w-0">
+                  <span className="font-semibold text-ink">{s.domain}</span> <span className="text-muted">{s.status}</span>
+                  {s.note && <span className="block text-[12px] text-muted">{s.note}</span>}
+                  {s.status === 'done' && <Link href={`/prospects/${s.domain}`} onClick={() => onOpenChange(false)} className="block text-[12px] font-bold text-[#115795]">Open the live result ↗</Link>}
+                </span>
+              </li>
+            ))}
+          </ol>
+        )}
+
+        {goal === 'prove' && typed.length === 0 && !invalid && (
+          <details className="rounded-[12px] border border-line px-3 py-2">
+            <summary className="cursor-pointer text-[13px] font-medium text-ink-2">Captured results</summary>
             <ul className="mt-2 divide-y divide-line">
               {ctx.known.map((k) => (
                 <li key={k.domain}>
@@ -230,8 +311,6 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
               ))}
             </ul>
           </details>
-        )}
-        </>
         )}
       </form>
     </Modal>

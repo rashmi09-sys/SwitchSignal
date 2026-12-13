@@ -46,7 +46,7 @@ export default function ActivityPage() {
   }
   return (
     <div className="mx-auto max-w-[1320px] space-y-5">
-      <PageHeader title="Activity" description="What ran, when, against which endpoint, and what it cost where Olostep reports it." />
+      <PageHeader eyebrow="Activity" title="Every request, every step." />
       <Notice tone="neutral" icon={Info}>
         <strong className="font-medium">Olostep requests</strong> are all {olostep.length} of this project&rsquo;s entries in the Olostep dashboard log (Developer &gt; Logs, read 12 Dec 2026, 21:40 IST). The dashboard does not show credits, cache use or retries per request, so those columns say so instead of guessing. <strong className="font-medium">Engine runs</strong> are the SwitchSignal pipeline replaying those captures: no network, no credits. The dashboard reported a 3.7% server-error rate across all 219 account events; all of those errors predate this project: every request listed here returned HTTP 200. A batch counts as one request in the log.
       </Notice>

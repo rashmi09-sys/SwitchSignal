@@ -34,16 +34,15 @@ export default function DiscoverPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Discover"
-        title="Who’s looking for a better solution?"
-        description="Public complaints about competitors, read one by one. Each is checked for a named company and re-tested before anyone could be contacted."
+        eyebrow="Signals"
+        title="Find customers looking for a change."
       />
       <DiscoverInput mode={mode.mode} />
 
       <section aria-label="Discovery funnel" className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <p className="text-[15px] text-ink-2"><span className="font-semibold text-ink">{competitors.length} competitors</span> across <span className="font-semibold text-ink">{repos.length} repositories</span>: {competitors.join(', ')}. Chosen by hand, not inferred.</p>
-          <p className="font-mono text-[12px] text-muted">Stages overlap; they are not added up.</p>
+          <p className="text-[15px] text-ink-2" title={competitors.join(', ')}><span className="font-semibold text-ink">{competitors.length} competitors</span> · <span className="font-semibold text-ink">{repos.length} repositories</span></p>
+          <p className="font-mono text-[12px] text-muted" title="Stages overlap; they are not added up.">Overlapping stages</p>
         </div>
         <ol className="grid gap-2 sm:grid-cols-5" data-testid="discover-funnel">
           {funnel.map((f, i) => (
@@ -59,7 +58,7 @@ export default function DiscoverPage() {
       </section>
 
       <Notice tone="accent" icon={Info} title={`${pain} real problems. No verified buyers yet.`}>
-        Most complaints come from people running the self-hosted version, already have a fix in progress, or come from authors whose public profile names no company. Real pain without a company behind it is not a sales lead, so none is shown as one. Every decision below lists its reasons.
+        Real pain, but no named company behind it. Each decision lists its reasons.
       </Notice>
 
       <Suspense>

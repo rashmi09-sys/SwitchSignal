@@ -1,13 +1,15 @@
 import { ArrowUpRight, Check, Download, FileJson, FileSpreadsheet, Info, KeyRound, X } from 'lucide-react'
 import type { ProofPage } from '../../../src/types/index.ts'
-import { LogoMark } from '@/components/shell/logo'
-import { CallerTest } from '@/components/switchboard/caller-test'
+import { Logo } from '@/components/shell/logo'
+import { SignalArt } from '@/components/ice/signal-hero'
+import { CallerPanel } from '@/components/ice/review-workspace'
 import { RowsTable } from './rows-table'
 import { CodeTabs } from './code-tabs'
 import { formatDate } from '@/lib/utils'
 
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
 const word = (n: number) => WORDS[n] ?? String(n)
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
 
 /** "Agent knowledge from a real estate website, for …" → "real estate". Null when the use case does not say. */
 function verticalOf(useCase: string): string | null {
@@ -27,61 +29,60 @@ export function ProofDocument({ page, rows, sourcePages, downloads, runKey }: { 
   const contributing = new Set(rows.map((r) => String(r.sourceUrl ?? ''))).size
   const first = c.company.split(' ')[0]
   const sentence = demo
-    ? `We turned ${word(sourcePages)} public ${vertical ? `${vertical} ` : ''}website pages into a source-linked knowledge sample for an AI calling agent.`
+    ? `${cap(word(sourcePages))} ${vertical ? `${vertical} ` : ''}website pages turned into ${rows.length} source-linked knowledge sections.`
     : c.sampleWork
   const stats: Array<[string, string]> = [
     [String(rows.length), 'verified knowledge sections'],
-    [String(sourcePages), sourcePages === contributing ? 'public pages read' : `public pages read · ${contributing} contributed sections`],
+    [String(sourcePages), sourcePages === contributing ? 'pages read' : `pages read · ${contributing} used`],
     demo ? [`${answered} of ${demo.answers.length}`, 'caller questions answered'] : [`${checksPassed} of ${c.validation.length}`, 'checks passed'],
     demo ? [demo.unsupported.answered ? 'Answered' : 'Declined', 'when the site has no answer'] : [String(c.sourceUrls.length), 'sources'],
   ]
   return (
-    <div className="min-h-dvh bg-canvas" data-testid="proof-document">
-      <div className="bg-forest text-white">
-        <header className="mx-auto flex h-16 w-[92%] max-w-6xl items-center justify-between gap-4">
+    <div className="min-h-dvh bg-white" data-testid="proof-document">
+      <header className="border-b border-[#e7eff7] bg-white">
+        <div className="mx-auto flex h-16 w-[90%] max-w-6xl items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <LogoMark onDark />
-            <span className="font-display text-[17px] font-bold tracking-[-0.02em]">SwitchSignal</span>
-            <span className="hidden text-[13px] text-white/60 sm:inline">· Prepared for {c.company}</span>
+            <Logo />
+            <span className="hidden text-[13px] text-muted sm:inline">· for {c.company}</span>
           </div>
-          <a href={c.cta.url} target="_blank" rel="noreferrer noopener" className="text-[13px] text-white/70 hover:text-white">
-            Built with <span className="font-semibold text-lime">Olostep</span>
+          <a href={c.cta.url} target="_blank" rel="noreferrer noopener" className="text-[13px] text-muted hover:text-ink">
+            Built with <span className="font-bold text-[#0c528d]">Olostep</span>
           </a>
-        </header>
+        </div>
+      </header>
 
-        <section className="mx-auto w-[92%] max-w-6xl pb-12 pt-10 sm:pb-16 sm:pt-14">
-          <p className="font-mono text-[12.5px] uppercase tracking-[0.12em] text-lime">Proof of work · {formatDate(c.executedAt)}</p>
-          <h1 className="mt-4 max-w-4xl font-display text-[36px] font-bold leading-[1.04] tracking-[-0.035em] sm:text-[52px]">
-            Here&rsquo;s what we built for {first}.
-          </h1>
-          <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-white/80">{sentence}</p>
-          {c.illustrativeNotice && (
-            <div className="mt-6 flex max-w-3xl gap-2.5 rounded-xl border border-lime/40 bg-forest-dark px-4 py-3 text-[13.5px] leading-relaxed text-white/85" data-testid="illustrative-notice">
-              <Info className="mt-0.5 size-4 shrink-0 text-lime" />
-              <p>{c.illustrativeNotice}</p>
-            </div>
-          )}
-          <dl className="mt-9 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/12 lg:grid-cols-4" aria-label="Sample results">
+      <div className="mx-auto w-[90%] max-w-6xl pt-7">
+        <section className="relative isolate overflow-hidden rounded-[22px] bg-[linear-gradient(110deg,#06142f_30%,#0c264e_100%)] px-6 py-8 text-white sm:px-10 sm:py-11 max-[600px]:pb-[70px]">
+          <SignalArt className="-z-10" />
+          <p className="text-[11px] font-bold uppercase tracking-[2px] text-[#95daff]">Proof of work &nbsp; / &nbsp; {formatDate(c.executedAt)}</p>
+          <h1 className="mt-3 max-w-[62%] font-display text-[34px] font-bold leading-[1.05] tracking-[-0.06em] max-[940px]:max-w-none sm:text-[52px]">Built for {c.company}.</h1>
+          <p className="mt-3 max-w-[52%] text-[17px] leading-relaxed text-[#c9d9ee] max-[940px]:max-w-none">{sentence}</p>
+          <dl className="mt-7 grid max-w-[58%] grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4 max-[940px]:max-w-none" aria-label="Sample results">
             {stats.map(([v, l]) => (
-              <div key={l} className="bg-forest px-5 py-4">
-                <dd className="font-display text-[30px] font-bold tabular tracking-[-0.03em] text-lime">{v}</dd>
-                <dt className="mt-0.5 text-[13px] text-white/70">{l}</dt>
+              <div key={l}>
+                <dd className="font-display text-[26px] font-bold tabular tracking-[-0.03em] text-ice">{v}</dd>
+                <dt className="text-[12.5px] text-[#9fb6d3]">{l}</dt>
               </div>
             ))}
           </dl>
         </section>
+        {c.illustrativeNotice && (
+          <div className="mt-3 flex gap-2.5 rounded-[14px] border border-[#dfedfa] bg-[#f0f8ff] px-4 py-3 text-[13px] leading-relaxed text-ink-2" data-testid="illustrative-notice">
+            <Info className="mt-0.5 size-4 shrink-0 text-[#189bff]" />
+            <p>{c.illustrativeNotice}</p>
+          </div>
+        )}
       </div>
 
-      <main className="mx-auto w-[92%] max-w-6xl space-y-14 py-12 sm:py-16">
+      <main className="mx-auto w-[90%] max-w-6xl space-y-12 py-10 sm:py-12">
         {demo && (
-          <section aria-labelledby="demo-h" className="space-y-4">
+          <section aria-labelledby="demo-h" className="grid gap-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:items-start">
             <div>
-              <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted">Try it</p>
-              <h2 id="demo-h" className="mt-1 font-display text-[28px] font-bold tracking-[-0.03em] text-ink sm:text-[34px]">Can this voice agent answer a customer&rsquo;s question?</h2>
-              <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted">Pick a question a caller might ask. Answers are quoted from the website with their source. When the website does not say, the agent declines instead of guessing. These are saved text examples: no call, no audio, no live chatbot.</p>
+              <h2 id="demo-h" className="font-display text-[28px] font-bold tracking-[-0.04em] text-ink sm:text-[32px]">Ask what a caller would ask.</h2>
+              <p className="mt-2 text-[15px] text-muted">Quoted from the website, or declined. Text only.</p>
             </div>
-            <div className="overflow-hidden rounded-2xl border border-line bg-surface-warm shadow-[0_1px_0_#dbe6f1]">
-              <CallerTest answers={demo.answers} unsupported={demo.unsupported} run={runKey} notice={null} allowCustom={false} />
+            <div className="rounded-[20px] border border-line bg-white p-5 shadow-[0_8px_28px_#0a3a7110]">
+              <CallerPanel answers={demo.answers} unsupported={demo.unsupported} run={runKey} allowCustom={false} />
             </div>
           </section>
         )}

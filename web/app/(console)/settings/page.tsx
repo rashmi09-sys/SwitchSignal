@@ -27,7 +27,7 @@ export default function SettingsPage() {
   const m = modeInfo()
   return (
     <div className="mx-auto max-w-[960px] space-y-6">
-      <PageHeader title="Settings" description="Data mode, the Olostep connection and spending limits. Values come from the server environment; secrets are never shown." />
+      <PageHeader eyebrow="Settings" title="Mode, connection, limits." description="Secrets are never shown." />
 
       <Panel id="data-mode">
         <PanelHeader title="Data mode" actions={<Badge tone={m.mode === 'live' ? 'ok' : 'neutral'} dot>{m.mode === 'live' ? 'Live research' : 'Captured demo'}</Badge>} description={m.reason} />
@@ -51,7 +51,7 @@ export default function SettingsPage() {
 
       <div className="grid gap-6 md:grid-cols-2">
         <Panel>
-          <PanelHeader title="Olostep connection" description="Checking uses GET /user/credits/info, which does not use credits." />
+          <PanelHeader title="Olostep connection" description="Free check: GET /user/credits/info" />
           <div className="p-4">
             <ConnectionCheck keyConfigured={m.olostepKeyConfigured} />
             <p className="mt-3 text-xs leading-relaxed text-muted">Last balance read from the dashboard: {snapshot.credits.balanceHistory.phases.at(-1)!.after.toLocaleString('en-US')} (12 Dec 2026, about 21:40 IST). This is a snapshot, not live.</p>

@@ -35,7 +35,7 @@ export default function OutreachPage() {
       <PageHeader
         eyebrow="Outreach"
         title="Every sentence, backed by evidence."
-        description="Drafts are written from verified facts only. Click a sentence to see what supports it. Edits must be revalidated, and nothing is sent from here: a person copies a draft once they decide to use it."
+        description="Click a sentence to see its evidence. Nothing is sent from here."
       />
       <Suspense>
         <OutreachWorkspace prospects={prospects} />

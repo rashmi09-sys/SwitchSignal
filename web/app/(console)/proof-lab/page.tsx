@@ -47,7 +47,6 @@ export default async function ProofLabPage({ searchParams }: { searchParams: Pro
       <PageHeader
         eyebrow="Proof Lab"
         title="See what we built for them."
-        description="Real Olostep output, checked record by record against its source. Rejected records stay visible with their reasons."
         actions={r.proofPageToken ? <ButtonLink href={`/preview/${r.proofPageToken}`} variant="lime"><Eye className="size-3.5" />Preview proof page</ButtonLink> : undefined}
       />
 
@@ -80,6 +79,16 @@ export default async function ProofLabPage({ searchParams }: { searchParams: Pro
           {r.prospectDomain && <ButtonLink href={`/prospects/${r.prospectDomain}${r.id === 'rezora-customer-site' || r.id === 'rezora-own-docs' ? '' : '?run=benchmark'}`} size="sm">Open workspace</ButtonLink>}
         </header>
 
+
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-forest/15 sm:grid-cols-3 lg:grid-cols-5" data-testid="proof-stats">
+          {stats.map(([v, l]) => (
+            <div key={l} className="bg-forest px-5 py-4">
+              <dd className="font-display text-[30px] font-bold tabular tracking-[-0.03em] text-lime">{v}</dd>
+              <dt className="text-[13px] text-white/70">{l}</dt>
+            </div>
+          ))}
+        </dl>
+
         <ol className="grid gap-3 md:grid-cols-2 xl:grid-cols-4" aria-label="How this proof was made" data-testid="proof-flow">
           {flow.map((f, i) => (
             <li key={f.k} className={cn('relative min-w-0 rounded-2xl border p-4', i === 3 ? (r.outcomeTone === 'ok' ? 'border-ok-line bg-ok-soft' : r.outcomeTone === 'bad' ? 'border-bad-line bg-bad-soft' : 'border-warn-line bg-warn-soft') : 'border-line bg-surface-warm')}>
@@ -90,15 +99,6 @@ export default async function ProofLabPage({ searchParams }: { searchParams: Pro
             </li>
           ))}
         </ol>
-
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-forest/15 sm:grid-cols-3 lg:grid-cols-5" data-testid="proof-stats">
-          {stats.map(([v, l]) => (
-            <div key={l} className="bg-forest px-5 py-4">
-              <dd className="font-display text-[30px] font-bold tabular tracking-[-0.03em] text-lime">{v}</dd>
-              <dt className="text-[13px] text-white/70">{l}</dt>
-            </div>
-          ))}
-        </dl>
 
         <div className="flex flex-wrap gap-2" aria-label="Dataset actions">
           <ButtonLink href="#dataset" size="sm">View dataset</ButtonLink>
@@ -126,8 +126,9 @@ export default async function ProofLabPage({ searchParams }: { searchParams: Pro
             </section>
           )}
 
-          <Panel>
-            <PanelHeader title="Execution steps" description="As recorded by the engine for this run" />
+          <details className="group overflow-hidden rounded-2xl border border-line bg-white">
+            <summary className="cursor-pointer bg-surface-warm px-5 py-3.5 font-display text-[17px] font-bold tracking-[-0.02em] text-ink">Execution history · {r.steps.length} steps</summary>
+
             <ol className="divide-y divide-line">
               {r.steps.map((s, i) => (
                 <li key={i} className="flex gap-3 px-4 py-2.5">
@@ -139,15 +140,18 @@ export default async function ProofLabPage({ searchParams }: { searchParams: Pro
                 </li>
               ))}
             </ol>
-          </Panel>
+          </details>
 
           <Panel id="dataset">
             <PanelHeader title="Extracted data" description={r.summary} />
             <RowsTable rows={r.rows} columns={r.columns} expandKey={r.expandKey} limit={12} />
           </Panel>
 
+          <details id="checks" className="group overflow-hidden rounded-2xl border border-line bg-white">
+            <summary className="cursor-pointer bg-surface-warm px-5 py-3.5 font-display text-[17px] font-bold tracking-[-0.02em] text-ink">Verification · {r.checks.filter((c) => c.passed).length}/{r.checks.length} checks · {r.dropped.length} removed</summary>
+            <div className="p-4">
           <div className="grid gap-5 xl:grid-cols-2">
-            <Panel id="checks">
+            <Panel>
               <PanelHeader title="Validation checks" />
               <ChecksList checks={r.checks} />
             </Panel>
@@ -156,11 +160,18 @@ export default async function ProofLabPage({ searchParams }: { searchParams: Pro
               <DroppedList dropped={r.dropped} />
             </Panel>
           </div>
+            </div>
+          </details>
 
-          <Panel id="sources">
+          <details id="sources" className="group overflow-hidden rounded-2xl border border-line bg-white">
+            <summary className="cursor-pointer bg-surface-warm px-5 py-3.5 font-display text-[17px] font-bold tracking-[-0.02em] text-ink">Sources · {r.sources.length} page{r.sources.length === 1 ? '' : 's'}</summary>
+            <div className="p-4">
+          <Panel id="sources-panel">
             <PanelHeader title="Sources" description={`${r.sources.length} page${r.sources.length === 1 ? '' : 's'}`} />
             <SourcesList sources={r.sources} />
           </Panel>
+            </div>
+          </details>
         <section aria-label="Recipes" className="space-y-3 border-t border-line pt-6">
           <h2 className="font-display text-[20px] font-bold tracking-[-0.025em] text-ink">Proof recipes</h2>
           <div className="grid gap-3 md:grid-cols-3">

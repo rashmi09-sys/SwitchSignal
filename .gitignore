@@ -16,3 +16,7 @@ web/test-results/
 web/playwright-report/
 web/next-env.d.ts
 web/tsconfig.tsbuildinfo
+
+# The web app needs its captured snapshot (generated from committed fixtures; no secrets)
+!web/data/
+!web/data/snapshot.json

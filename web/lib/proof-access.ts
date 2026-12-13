@@ -1,11 +1,11 @@
 // Server-only helpers for proof pages: the opportunity behind a page, its sanitized rows, and who may change sharing.
 import { exportData, sanitizeRows } from '../../src/lib/proof/page.ts'
-import { snapshot } from './snapshot'
+import { allEntries } from './data'
 import { opportunityKeyFor } from './proof-state'
 
 export function opportunityForToken(token: string) {
   const key = opportunityKeyFor(token)
-  return key ? snapshot.opportunities.find((e) => e.key === key) : undefined
+  return key ? allEntries().find((e) => e.key === key) : undefined
 }
 
 /** Sanitized rows, with the sections the caller demonstration cites first. */

@@ -63,7 +63,7 @@ export default async function WorkspacePage({ params, searchParams }: { params: 
       {o.explanation ? (
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
           <Panel>
-            <PanelHeader title="Five questions, answered" description="What happened and what to do, in plain language." />
+            <PanelHeader title="Five questions, answered" />
             <dl className="divide-y divide-line" data-testid="five-questions">
               {five.map(([q, a]) => (
                 <div key={q} className="grid gap-1 px-5 py-4 sm:grid-cols-[190px_minmax(0,1fr)] sm:gap-5">
@@ -103,7 +103,7 @@ export default async function WorkspacePage({ params, searchParams }: { params: 
         )}
       </Panel>
       <Panel>
-        <PanelHeader title="Proof options considered" description="Ranked by how much each would matter to this company." />
+        <PanelHeader title="Proof options considered" />
         {o.assessment?.businessRelevance.chosen ? (
           <ul className="divide-y divide-line">
             {[o.assessment.businessRelevance.chosen, ...o.assessment.businessRelevance.alternatives].map((p, i) => (
@@ -190,7 +190,7 @@ export default async function WorkspacePage({ params, searchParams }: { params: 
   const history = (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <Panel>
-        <PanelHeader title="Timeline" description="State changes recorded by the engine" />
+        <PanelHeader title="Timeline" />
         <ol className="relative px-4 py-3">
           {o.history.map((h, i) => (
             <li key={i} className="relative flex gap-3 pb-4 last:pb-0">

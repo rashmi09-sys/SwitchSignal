@@ -4,19 +4,23 @@ import { approve, revoke } from '../../src/lib/proof/page.ts'
 import type { ProofPage } from '../../src/types/index.ts'
 import { snapshot } from './snapshot'
 import { sharingStore } from './sharing-store'
+import { LIVE_PREFIX, liveProofPage } from './live'
 
 const read = () => sharingStore().readAll()
 
 /** The proof page with its current sharing state. Undefined when the token is unknown. */
 export function getProofPage(token: string): ProofPage | undefined {
-  const base = snapshot.proofPages[token]?.page
+  const base = snapshot.proofPages[token]?.page ?? liveProofPage(token)
   if (!base) return undefined
   const s = read()[token]
   return s ? { ...base, ...s } : base
 }
 
 export function opportunityKeyFor(token: string): string | undefined {
-  return snapshot.proofPages[token]?.key
+  const captured = snapshot.proofPages[token]?.key
+  if (captured) return captured
+  const live = liveProofPage(token)
+  return live ? LIVE_PREFIX + live.opportunityId : undefined
 }
 
 export function approvePage(token: string, by: string): ProofPage {

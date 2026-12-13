@@ -168,6 +168,8 @@ const snapshot = {
       selectionRule: null,
     },
   ],
+  /** Further candidates from the same captured yc-oss list, by the same selection rule. Not researched. */
+  candidates: (selectNewestActive(ycRows as never, 50) as Array<{ name: string; website: string; one_liner?: string; batch?: string }>).map((r, i) => ({ rank: i + 1, name: r.name, website: r.website, domain: new URL(r.website).hostname.replace(/^www\./, ''), oneLiner: r.one_liner ?? null, batch: r.batch ?? null })),
   companies: Object.fromEntries(picks.map((r) => [new URL(r.website).hostname.replace(/^www\./, ''), { name: r.name, website: r.website, oneLiner: r.one_liner ?? null, batch: r.batch ?? null, teamSize: r.team_size ?? null, ycUrl: r.url ?? null, launchedAt: r.launched_at ? new Date(r.launched_at * 1000).toISOString() : null }])),
   opportunities: entries.map((e) => ({ key: e.key, runId: e.runId, opportunity: e.opportunity, view: toOpportunityView(e.opportunity) })),
   proofPages: pages,

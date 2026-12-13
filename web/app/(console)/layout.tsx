@@ -41,6 +41,8 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
           known: rows.map((r) => ({ domain: r.domain, name: r.name, state: STATE_LABEL[r.state] ?? r.state })),
           estimate: { credits: 7, basis: '1 homepage scrape, 1 site map and up to 5 page scrapes; an estimate, not a quote' },
           budget: { maxPerRun: mode.budget.maxPerRun, maxPerProspect: mode.budget.maxPerProspect },
+          candidates: (snapshot.candidates ?? []).map((c) => ({ name: c.name, domain: c.domain, rank: c.rank })),
+          candidateSource: 'yc-oss “AI assistant” list, captured 12 Dec 2026',
         },
       }}
     >

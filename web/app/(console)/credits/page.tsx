@@ -27,10 +27,10 @@ export default function CreditsPage() {
 
   return (
     <div className="mx-auto max-w-[1240px] space-y-6">
-      <PageHeader eyebrow="Credits" title="Where the credits went." description="Olostep credits by phase, confirmed against the Olostep dashboard. These are historical snapshots from 12 Dec 2026, not a live balance." />
+      <PageHeader eyebrow="Credits" title="Where the credits went." description="Historical snapshots from 12 Dec 2026, confirmed on the Olostep dashboard. Not a live balance." />
       {live && (
         <Panel data-testid="live-credits">
-          <PanelHeader title="Live runs on this server" description="From the ledger this server writes during live research. Separate from the historical figures below." />
+          <PanelHeader title="Live runs on this server" description="Ledger written by this server. Separate from history." />
           <dl className="grid grid-cols-2 gap-px bg-line sm:grid-cols-4">
             {[
               ['Olostep calls', String(live.calls)],
@@ -166,7 +166,7 @@ export default function CreditsPage() {
       </div>
 
       <Panel>
-        <PanelHeader title="Itemized requests" description="Phase 2B and Phase 2D, reconciled against the dashboard log." />
+        <PanelHeader title="Itemized requests" description="Reconciled with the dashboard log." />
         <ul className="divide-y divide-line">
           {c.requests.map((r) => (
             <li key={r.what} className="flex items-start justify-between gap-4 px-4 py-2.5 text-[13px]">

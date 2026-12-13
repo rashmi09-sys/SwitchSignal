@@ -97,3 +97,21 @@ export function liveCredits(dir = liveDataDir()): LiveCreditSummary | null {
     lastAt: events.at(-1)?.requestedAt ?? null,
   }
 }
+
+/**
+ * A proof page written by a live run (FileStore `proofs/`). Tokens are validated before any file access.
+ * The engine stores pages as drafts; sharing state is applied on top by lib/proof-state, so a live page is
+ * private until a person approves it, exactly like a captured one.
+ */
+export function liveProofPage(token: string, dir = liveDataDir()): import('../../src/types/index.ts').ProofPage | undefined {
+  if (!/^[A-Za-z0-9_-]{16,128}$/.test(token)) return undefined
+  const f = join(/* turbopackIgnore: true */ dir, 'proofs', token + '.json')
+  if (!existsSync(f)) return undefined
+  try {
+    const p = JSON.parse(readFileSync(f, 'utf8')) as import('../../src/types/index.ts').ProofPage
+    if (p.token !== token) return undefined
+    return { ...p, status: 'draft', approvedBy: null, approvedAt: null, revokedAt: null }
+  } catch {
+    return undefined
+  }
+}

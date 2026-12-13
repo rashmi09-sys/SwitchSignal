@@ -88,6 +88,8 @@ export interface Snapshot {
   requestLog: { source: string; requests: RequestLogRow[] }
   estimates: { perProspect: Record<string, { credits: number; basis: string }>; perCall: Record<string, { credits: number | null; basis: string }> }
   demoQuestions: Record<string, { answerable: string[]; unsupported: string }>
+  /** Further yc-oss candidates from the same 12 Dec capture, by the same rule. Not researched. */
+  candidates?: Array<{ rank: number; name: string; website: string; domain: string; oneLiner: string | null; batch: string | null }>
 }
 
 export type { CompetitorSignalView, OpportunityView }

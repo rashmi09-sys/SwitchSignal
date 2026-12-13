@@ -268,7 +268,7 @@ function Stopped({ c }: { c: BoardCompany }) {
   )
 }
 
-function CallerPanel({ answers, unsupported, run }: { answers: AgentAnswer[]; unsupported: AgentAnswer; run: string }) {
+export function CallerPanel({ answers, unsupported, run, allowCustom = true }: { answers: AgentAnswer[]; unsupported: AgentAnswer; run: string; allowCustom?: boolean }) {
   const saved = [...answers, unsupported]
   const [i, setI] = useState(0)
   const [custom, setCustom] = useState<AgentAnswer | null>(null)
@@ -348,13 +348,13 @@ function CallerPanel({ answers, unsupported, run }: { answers: AgentAnswer[]; un
           </>
         )}
       </div>
-      <form onSubmit={ask} className="mt-3 flex gap-2">
+      {allowCustom && <form onSubmit={ask} className="mt-3 flex gap-2">
         <label htmlFor={`own-${run}`} className="sr-only">Ask your own question</label>
         <input id={`own-${run}`} value={text} onChange={(e) => setText(e.target.value)} maxLength={200} placeholder="Ask your own question…" className="h-9 min-w-0 flex-1 rounded-full border border-line bg-[#fcfdff] px-4 text-[13.5px] outline-none focus:border-electric" />
         <button type="submit" disabled={text.trim().length < 3 || busy} className="inline-flex h-9 items-center rounded-full bg-navy px-4 text-[13px] font-bold text-white disabled:opacity-40">
           {busy ? <Loader2 className="size-4 animate-spin" /> : 'Ask'}
         </button>
-      </form>
+      </form>}
       {err && <p className="mt-1 text-[12.5px] text-bad">{err}</p>}
     </div>
   )

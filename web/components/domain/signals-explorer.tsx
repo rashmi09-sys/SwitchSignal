@@ -6,7 +6,7 @@ import { ExternalLink, Search, SearchX } from 'lucide-react'
 import type { CompetitorSignalView } from '../../../src/lib/api/contracts.ts'
 import { Badge } from '@/components/ui/badge'
 import { SortableTh } from '@/components/ui/sortable-th'
-import { IntentBadge, TechnicalBadge } from '@/components/ui/status'
+import { IntentBadge } from '@/components/ui/status'
 import { Sheet } from '@/components/ui/sheet'
 import { EmptyState } from '@/components/ui/states'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -124,12 +124,8 @@ export function SignalsExplorer({ signals, screened, searches }: { signals: Row[
                   <SortableTh k="competitor" sort={sort} onSort={setSort}>Competitor</SortableTh>
                   <th className="px-3 py-2 text-left font-medium">Reported problem</th>
                   <SortableTh k="category" sort={sort} onSort={setSort}>Signal type</SortableTh>
+                  <th className="px-3 py-2 text-left font-medium">Source</th>
                   <th className="px-3 py-2 text-left font-medium">Evidence</th>
-                  <SortableTh k="date" sort={sort} onSort={setSort}>Updated</SortableTh>
-                  <th className="px-3 py-2 text-left font-medium">Buying intent</th>
-                  <th className="px-3 py-2 text-left font-medium">Company association</th>
-                  <th className="px-3 py-2 text-left font-medium">Technical testability</th>
-                  <th className="px-3 py-2 text-left font-medium">Verification</th>
                   <th className="px-3 py-2 text-left font-medium">Decision</th>
                 </tr>
               </thead>
@@ -148,12 +144,8 @@ export function SignalsExplorer({ signals, screened, searches }: { signals: Row[
                         {r.repo.split('/')[1]}#{r.issue.number} <ExternalLink className="size-3" />
                       </a>
                     </td>
-                    <td className="whitespace-nowrap px-3 py-2.5 tabular text-muted">{formatDate(r.issue.updatedAt)}</td>
-                    <td className="px-3 py-2.5"><IntentBadge level={r.assessment.buyingIntent.level} /></td>
-                    <td className="px-3 py-2.5 text-muted">{r.company.name ?? 'None found'}</td>
-                    <td className="px-3 py-2.5"><TechnicalBadge status={r.assessment.technicalProof.status} /></td>
                     <td className="whitespace-nowrap px-3 py-2.5 text-muted">{r.retest ? RETEST[r.retest.outcome] ?? r.retest.outcome : 'Not run'}</td>
-                    <td className="min-w-[220px] px-3 py-2.5 text-xs text-muted">{r.action}</td>
+                    <td className="px-3 py-2.5" title={r.action ?? undefined}><Badge tone={r.decision === 'QUALIFIED' ? 'ok' : 'neutral'}>{r.decision === 'QUALIFIED' ? 'Qualified' : 'Rejected'}</Badge></td>
                   </tr>
                 ))}
               </tbody>
@@ -242,7 +234,7 @@ export function SignalsExplorer({ signals, screened, searches }: { signals: Row[
               <Badge tone="neutral">{CATEGORY[open.category ?? ''] ?? '—'}</Badge>
               <IntentBadge level={open.assessment.buyingIntent.level} />
             </div>
-            <Section title="Observed">
+            <Section title="What happened?">
               <p>{(open.observation ?? '').replace(/(\d{4}-\d{2}-\d{2})T00:00:00\.000Z/g, '$1')}</p>
               <a href={open.issue.url} target="_blank" rel="noreferrer noopener" className="mt-2 inline-flex items-center gap-1 font-medium text-forest underline underline-offset-2">
                 {open.repo}#{open.issue.number} <ExternalLink className="size-3" />
@@ -259,16 +251,7 @@ export function SignalsExplorer({ signals, screened, searches }: { signals: Row[
                 </p>
               )}
             </Section>
-            <Section title="What it could mean">
-              <p>{open.interpretation}</p>
-              <ul className="mt-2 space-y-1 text-[13px] text-muted">
-                <li>Signal: {CATEGORY[open.category ?? ''] ?? '—'}</li>
-                <li>Buying intent: {open.assessment.buyingIntent.note}</li>
-                <li>Company association: {open.company.name ? `${open.company.name} (${open.company.confidence})` : 'None found on the author’s public profile'}</li>
-                {open.selfHosted && <li>The author runs the self-hosted version.</li>}
-              </ul>
-            </Section>
-            <Section title="What we tested">
+            <Section title="What did we verify?">
               <p>{open.retest?.ran ?? (open.assessment.technicalProof.status === 'NOT_TESTABLE' ? 'Nothing: the report names no public page to re-run.' : 'No re-test was run: the issue was already ruled out by the checks below.')}</p>
               <p className="mt-1.5 text-muted">{open.retest?.observed ?? open.assessment.technicalProof.summary}</p>
               {open.retest && open.retest.limitations.length > 0 && (
@@ -276,14 +259,21 @@ export function SignalsExplorer({ signals, screened, searches }: { signals: Row[
                   {open.retest.limitations.map((l) => <li key={l}>{l}</li>)}
                 </ul>
               )}
+              <p className="mt-2 text-[13px] text-ink-2">{open.interpretation}</p>
+              <ul className="mt-2 space-y-1 text-[13px] text-muted">
+                <li>Signal: {CATEGORY[open.category ?? ''] ?? '—'}</li>
+                <li>Buying intent: {open.assessment.buyingIntent.note}</li>
+                <li>Company association: {open.company.name ? `${open.company.name} (${open.company.confidence})` : 'None found on the author’s public profile'}</li>
+                {open.selfHosted && <li>The author runs the self-hosted version.</li>}
+              </ul>
             </Section>
-            <Section title="Decision">
+            <Section title="Why did we accept or reject it?">
               <p className="font-medium text-ink">{open.decision === 'QUALIFIED' ? 'Qualified' : 'Rejected: not a sales lead'}</p>
               <ul className="mt-1 list-disc space-y-1 pl-4">
                 {open.reasons.map((r) => <li key={r}>{r}</li>)}
               </ul>
             </Section>
-            <Section title="Next step">{open.action}</Section>
+            <Section title="What should happen next?">{open.action}</Section>
           </div>
         )}
       </Sheet>

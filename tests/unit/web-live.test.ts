@@ -11,7 +11,7 @@ import { replayFetcher } from '../../src/lib/olostep/replay.ts'
 import { CreditLedger } from '../../src/lib/credits/ledger.ts'
 import { FileStore } from '../../src/lib/storage/store.ts'
 import { makeProspect, runProspect } from '../../src/lib/pipeline/prospect.ts'
-import { LIVE_PREFIX, isLiveRun, liveCredits, liveEntries, liveRuns } from '../../web/lib/live.ts'
+import { LIVE_PREFIX, isLiveRun, liveCredits, liveEntries, liveProofPage, liveRuns } from '../../web/lib/live.ts'
 import { SAMPLE_CATALOGS, SAMPLE_JOB_BOARDS, SYNTHETIC } from '../helpers/sites.ts'
 
 async function liveRun(dir: string) {
@@ -58,4 +58,17 @@ test('web live: a corrupt record is skipped, not shown', async () => {
   writeFileSync(join(dir, 'opportunities', 'broken.json'), '{not json')
   writeFileSync(join(dir, 'opportunities', 'empty.json'), '{}')
   assert.equal(liveEntries(dir).length, 1)
+})
+
+test('web live: a live proof page is served only as a draft, and bad tokens never touch the disk', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ss-live-proof-'))
+  const { o } = await liveRun(dir)
+  assert.ok(o.proofPageToken, 'the mocked run produced a proof page')
+  const page = liveProofPage(o.proofPageToken!, dir)!
+  assert.equal(page.token, o.proofPageToken)
+  assert.equal(page.status, 'draft', 'private until a person approves it')
+  assert.equal(page.opportunityId, o.id)
+  assert.equal(liveProofPage('../../etc/passwd', dir), undefined)
+  assert.equal(liveProofPage('short', dir), undefined)
+  assert.equal(liveProofPage('a'.repeat(32), dir), undefined)
 })

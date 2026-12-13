@@ -19,10 +19,10 @@ export function EmptyState({ icon: Icon, title, children, action, className }: {
 export function Notice({ tone = 'neutral', icon: Icon, title, children, className }: { tone?: 'neutral' | 'warn' | 'bad' | 'ok' | 'accent'; icon?: LucideIcon; title?: React.ReactNode; children?: React.ReactNode; className?: string }) {
   const tones = {
     neutral: 'border-line bg-subtle text-ink-2',
-    warn: 'border-warn-line bg-warn-soft text-[#7a4205]',
+    warn: 'border-warn-line bg-warn-soft text-[#7a5205]',
     bad: 'border-bad-line bg-bad-soft text-[#8a1c13]',
-    ok: 'border-ok-line bg-ok-soft text-[#145f30]',
-    accent: 'border-accent-line bg-accent-soft text-[#312e81]',
+    ok: 'border-ok-line bg-ok-soft text-[#075798]',
+    accent: 'border-accent-line bg-accent-soft text-[#06142f]',
   }
   return (
     <div role="note" className={cn('flex gap-2.5 rounded-md border px-3 py-2.5 text-[13px] leading-relaxed', tones[tone], className)}>

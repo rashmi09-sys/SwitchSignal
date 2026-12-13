@@ -54,7 +54,7 @@ export function ShareControls({ token, status }: { token: string; status: 'draft
             <input id="approver" value={by} onChange={(e) => setBy(e.target.value)} className="mt-1 h-8 w-full rounded-md border border-line-strong px-2.5 text-[13px] outline-none focus:border-accent" />
           </div>
           <label className="flex items-start gap-2 text-[13px] text-ink-2">
-            <input type="checkbox" checked={confirm} onChange={(e) => setConfirm(e.target.checked)} className="mt-0.5 accent-[#4338ca]" />
+            <input type="checkbox" checked={confirm} onChange={(e) => setConfirm(e.target.checked)} className="mt-0.5 accent-[#06142f]" />
             I have reviewed the page, including the illustrative-example notice, and want it reachable by link.
           </label>
           {error && <Notice tone="bad">{error}</Notice>}

@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 import { Avatar, StatePill } from './switchboard'
 import { CallerTest } from './caller-test'
 
-const STEP_DOT: Record<JourneyStep['tone'], string> = { green: 'bg-[#16835d]', amber: 'bg-[#d98a26]', grey: 'bg-[#90928f]', red: 'bg-[#b74838]' }
+const STEP_DOT: Record<JourneyStep['tone'], string> = { green: 'bg-[#189bff]', amber: 'bg-[#d39a3a]', grey: 'bg-[#a9b8cc]', red: 'bg-[#b74838]' }
 
 export function Journey({ steps }: { steps: JourneyStep[] }) {
   return (
@@ -89,7 +89,7 @@ export function Assessments({ c }: { c: BoardCompany }) {
         <section key={x.q} className="bg-surface-warm p-5">
           <h3 className="text-[12px] font-semibold uppercase tracking-[0.08em] text-muted">{x.q}</h3>
           <p className="mt-1 flex items-center gap-2 font-display text-[21px] font-bold tracking-[-0.03em] text-ink">
-            <span className={cn('grid size-5 place-items-center rounded-full', x.good ? 'bg-[#e2f4e8] text-[#16835d]' : 'bg-[#eeeee8] text-[#6a6d69]')} aria-hidden="true">
+            <span className={cn('grid size-5 place-items-center rounded-full', x.good ? 'bg-[#ddf4ff] text-[#189bff]' : 'bg-[#eff2f7] text-[#596981]')} aria-hidden="true">
               {x.good ? <Check className="size-3" strokeWidth={3} /> : <Minus className="size-3" strokeWidth={3} />}
             </span>
             {x.v}
@@ -105,7 +105,7 @@ export function SwitchboardDetail({ company, node, board, onPick }: { company?: 
   const [tab, setTab] = useState<string>('caller')
   if (!company && !node)
     return (
-      <div className="rounded-[19px] border border-[#bdc9c2] bg-surface-warm p-8 text-center shadow-[0_5px_0_#dedfd2]">
+      <div className="rounded-[19px] border border-[#dbe6f1] bg-surface-warm p-8 text-center shadow-[0_5px_0_#dbe6f1]">
         <p className="font-display text-[20px] font-bold text-ink">Pick a company or a decision point</p>
         <p className="mt-1 text-[15px] text-muted">See what the agent did, why, and what it needs next.</p>
       </div>
@@ -114,7 +114,7 @@ export function SwitchboardDetail({ company, node, board, onPick }: { company?: 
   if (node) {
     const members = board.companies.filter((c) => node.members.includes(c.key))
     return (
-      <section className="overflow-hidden rounded-[19px] border border-[#bdc9c2] bg-surface shadow-[0_5px_0_#dedfd2]" aria-label={`Decision: ${node.title}`} data-testid="detail-node">
+      <section className="overflow-hidden rounded-[19px] border border-[#dbe6f1] bg-surface shadow-[0_5px_0_#dbe6f1]" aria-label={`Decision: ${node.title}`} data-testid="detail-node">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface-warm px-6 py-4">
           <div>
             <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-muted">Decision point</p>
@@ -141,7 +141,7 @@ export function SwitchboardDetail({ company, node, board, onPick }: { company?: 
   const active = tabs.some(([k]) => k === tab) ? tab : tabs[0]![0]!
 
   return (
-    <section className="overflow-hidden rounded-[19px] border border-[#bdc9c2] bg-surface shadow-[0_5px_0_#dedfd2]" aria-label={`${c.name} details`} data-testid="detail-company">
+    <section className="overflow-hidden rounded-[19px] border border-[#dbe6f1] bg-surface shadow-[0_5px_0_#dbe6f1]" aria-label={`${c.name} details`} data-testid="detail-company">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface-warm px-6 py-4">
         <div className="flex items-center gap-3">
           <Avatar c={c} size={34} />

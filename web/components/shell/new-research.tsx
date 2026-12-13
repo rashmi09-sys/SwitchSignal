@@ -98,7 +98,7 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
               role="radio"
               aria-checked={goal === id}
               onClick={() => { setGoal(id); setResult(null) }}
-              className={cn('rounded-xl border p-3.5 text-left transition-colors', goal === id ? 'border-forest bg-lime-soft shadow-[0_2px_0_#163f36]' : 'border-line bg-surface-warm hover:border-forest/40')}
+              className={cn('rounded-xl border p-3.5 text-left transition-colors', goal === id ? 'border-forest bg-lime-soft shadow-[0_2px_0_#06142f]' : 'border-line bg-surface-warm hover:border-forest/40')}
             >
               <span className="flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.1em] text-muted"><Icon className="size-3.5 text-forest" /> Option {letter}</span>
               <span className="mt-1.5 block font-display text-[17px] font-bold tracking-[-0.02em] text-ink">{title}</span>
@@ -184,7 +184,7 @@ export function NewResearchDialog({ open, onOpenChange, ctx }: { open: boolean; 
               The server stops at {ctx.budget.maxPerProspect} credits for this prospect, whatever happens.
             </p>
             <label className="flex items-start gap-2 text-[13px] text-ink-2">
-              <input type="checkbox" checked={confirmSpend} onChange={(e) => setConfirmSpend(e.target.checked)} className="mt-0.5 accent-[#163f36]" />
+              <input type="checkbox" checked={confirmSpend} onChange={(e) => setConfirmSpend(e.target.checked)} className="mt-0.5 accent-[#06142f]" />
               I approve spending up to {ctx.budget.maxPerProspect} Olostep credits on {domain}.
             </label>
             <details className="rounded-lg bg-subtle/60 px-3 py-2" open={token.length === 0 ? undefined : true}>

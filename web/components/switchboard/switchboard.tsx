@@ -17,20 +17,20 @@ const STAGE_X = [0, 410, 706, 1027]
 const MAX_PER_GROUP = 4
 
 const TONE: Record<Outcome, { stroke: string; fill: string; ring: string; text: string }> = {
-  ready: { stroke: '#16835d', fill: '#e2f4e8', ring: '#16835d', text: 'text-[#0f5f43]' },
-  waiting: { stroke: '#d98a26', fill: '#fff1ce', ring: '#d98a26', text: 'text-[#8a4f08]' },
-  partial: { stroke: '#d98a26', fill: '#fff1ce', ring: '#d98a26', text: 'text-[#8a4f08]' },
-  weak: { stroke: '#90928f', fill: '#eeeee8', ring: '#7d807c', text: 'text-[#4f524e]' },
-  skipped: { stroke: '#90928f', fill: '#eeeee8', ring: '#7d807c', text: 'text-[#4f524e]' },
+  ready: { stroke: '#189bff', fill: '#ddf4ff', ring: '#189bff', text: 'text-[#075798]' },
+  waiting: { stroke: '#d39a3a', fill: '#fff6e0', ring: '#d39a3a', text: 'text-[#8a5a0a]' },
+  partial: { stroke: '#d39a3a', fill: '#fff6e0', ring: '#d39a3a', text: 'text-[#8a5a0a]' },
+  weak: { stroke: '#a9b8cc', fill: '#eff2f7', ring: '#7d8ea6', text: 'text-[#536986]' },
+  skipped: { stroke: '#a9b8cc', fill: '#eff2f7', ring: '#7d8ea6', text: 'text-[#536986]' },
   failed: { stroke: '#b74838', fill: '#f9e7e3', ring: '#b74838', text: 'text-[#8c2f22]' },
 }
 
 const STATE_PILL: Record<Outcome, string> = {
-  ready: 'bg-[#e2f4e8] text-[#0f5f43]',
-  waiting: 'bg-[#fff1ce] text-[#8a4f08]',
-  partial: 'bg-[#fff1ce] text-[#8a4f08]',
-  weak: 'bg-[#eeeee8] text-[#4f524e]',
-  skipped: 'bg-[#eeeee8] text-[#4f524e]',
+  ready: 'bg-[#ddf4ff] text-[#075798]',
+  waiting: 'bg-[#fff6e0] text-[#8a5a0a]',
+  partial: 'bg-[#fff6e0] text-[#8a5a0a]',
+  weak: 'bg-[#eff2f7] text-[#536986]',
+  skipped: 'bg-[#eff2f7] text-[#536986]',
   failed: 'bg-[#f9e7e3] text-[#8c2f22]',
 }
 
@@ -145,11 +145,11 @@ export function Switchboard({ boards, initialBoard, embedded = false }: { boards
             <Plus className="size-4" /> New research
           </button>
           {readyCompany?.proofToken ? (
-            <Link href={`/preview/${readyCompany.proofToken}`} className="inline-flex h-11 items-center gap-1.5 rounded-full border border-forest-dark bg-lime px-6 text-[15px] font-semibold text-forest shadow-[0_3px_0_#102e28] transition-transform hover:-translate-y-px">
+            <Link href={`/preview/${readyCompany.proofToken}`} className="inline-flex h-11 items-center gap-1.5 rounded-[9px] bg-navy px-6 text-[15px] font-bold text-white hover:bg-navy-2">
               Review proof <span aria-hidden="true">↗</span>
             </Link>
           ) : (
-            <Link href="/proof-lab" className="inline-flex h-11 items-center gap-1.5 rounded-full border border-forest-dark bg-lime px-6 text-[15px] font-semibold text-forest shadow-[0_3px_0_#102e28]">
+            <Link href="/proof-lab" className="inline-flex h-11 items-center gap-1.5 rounded-[9px] bg-navy px-6 text-[15px] font-bold text-white">
               Open Proof Lab <span aria-hidden="true">↗</span>
             </Link>
           )}
@@ -182,7 +182,7 @@ export function Switchboard({ boards, initialBoard, embedded = false }: { boards
       </div>
 
       {/* Desktop and tablet: the branching map. */}
-      <div className="dot-canvas relative hidden overflow-hidden rounded-[17px] border border-[#d9d9ca] min-[900px]:block" data-testid="switchboard-map">
+      <div className="dot-canvas relative hidden overflow-hidden rounded-[17px] border border-[#dbe6f1] min-[900px]:block" data-testid="switchboard-map">
         <svg key={`paths-${replay}-${board.id}`} viewBox={`0 0 ${W} ${L.H}`} className="block w-full" role="img" aria-label={`Research routes for ${board.companies.length} companies`}>
           {L.paths.map((p, i) => {
             const on = activeKeys?.has(p.key)
@@ -197,7 +197,7 @@ export function Switchboard({ boards, initialBoard, embedded = false }: { boards
                 pathLength={1}
                 data-company={p.key}
                 data-active={on ? 'true' : undefined}
-                style={{ strokeDasharray: 1, opacity: activeKeys ? (on ? 1 : 0.3) : 0.8, transition: 'opacity 250ms, stroke-width 200ms', animation: `draw-path 900ms cubic-bezier(.4,.1,.2,1) ${180 + i * 110}ms both`, ['--len' as string]: 1 }}
+                style={{ strokeDasharray: 1, opacity: activeKeys ? (on ? 1 : 0.3) : 0.8, transition: 'opacity 250ms, stroke-width 200ms', animation: replay > 0 ? `draw-path 900ms cubic-bezier(.4,.1,.2,1) ${180 + i * 110}ms both` : undefined, ['--len' as string]: 1 }}
               />
             )
           })}
@@ -218,10 +218,10 @@ export function Switchboard({ boards, initialBoard, embedded = false }: { boards
               onBlur={() => setHover(null)}
               className={cn(
                 'absolute left-[2.5%] flex w-[19%] -translate-y-1/2 items-center gap-2.5 rounded-full border px-3 py-2 text-left font-bold tracking-[-0.01em] text-ink transition-[background,box-shadow,opacity] duration-200',
-                sel ? 'border-2 border-forest bg-[#e6fe9e] shadow-[0_3px_0_#153e35]' : 'border-[#bcbfb3] bg-surface-warm hover:border-forest/60',
+                sel ? 'border-2 border-forest bg-[#eff8ff] shadow-[0_3px_0_#06142f]' : 'border-[#c9d8e8] bg-surface-warm hover:border-forest/60',
                 activeKeys && !activeKeys.has(c.key) && 'opacity-60',
               )}
-              style={{ top: `${(y / L.H) * 100}%`, fontSize: 'clamp(13px,1.15vw,17px)', animation: `node-in 320ms ease-out ${i * 70}ms backwards` }}
+              style={{ top: `${(y / L.H) * 100}%`, fontSize: 'clamp(13px,1.15vw,17px)', animation: replay > 0 ? `node-in 320ms ease-out ${i * 70}ms backwards` : undefined }}
             >
               <Avatar c={c} size={30} />
               <span className="min-w-0 truncate">{c.name}</span>
@@ -240,13 +240,13 @@ export function Switchboard({ boards, initialBoard, embedded = false }: { boards
               aria-pressed={sel}
               aria-label={`${n.title}: ${n.sub}. ${n.members.length} compan${n.members.length === 1 ? 'y' : 'ies'}`}
               onClick={() => choose('node', n.id, true)}
-              className={cn('absolute flex -translate-y-1/2 items-center gap-2.5 rounded-[12px] border px-3 py-2 text-left transition-[opacity,box-shadow] duration-200 hover:shadow-[0_3px_0_rgba(22,63,54,0.25)]', sel && 'shadow-[0_3px_0_#153e35] ring-2 ring-forest', dim(n.members) && 'opacity-35')}
-              style={{ left: `${((x - 15) / W) * 100}%`, top: `${(y / L.H) * 100}%`, background: t.fill, borderColor: t.stroke, animation: `node-in 320ms ease-out ${350 + i * 90}ms backwards` }}
+              className={cn('absolute flex -translate-y-1/2 items-center gap-2.5 rounded-[12px] border px-3 py-2 text-left transition-[opacity,box-shadow] duration-200 hover:shadow-[0_3px_0_rgba(6,20,47,0.18)]', sel && 'shadow-[0_3px_0_#06142f] ring-2 ring-forest', dim(n.members) && 'opacity-35')}
+              style={{ left: `${((x - 15) / W) * 100}%`, top: `${(y / L.H) * 100}%`, background: t.fill, borderColor: t.stroke, animation: replay > 0 ? `node-in 320ms ease-out ${350 + i * 90}ms backwards` : undefined }}
             >
               <span className="size-[18px] shrink-0 rounded-full border-[4px] bg-white" style={{ borderColor: t.ring }} aria-hidden="true" />
               <span className="leading-tight">
                 <span className="block font-display text-[clamp(13px,1.2vw,17px)] font-bold tracking-[-0.02em] text-ink">{n.title}</span>
-                <span className="block text-[clamp(11px,0.95vw,13.5px)] text-[#4c584f]">{n.sub}</span>
+                <span className="block text-[clamp(11px,0.95vw,13.5px)] text-[#405572]">{n.sub}</span>
               </span>
             </button>
           )
@@ -257,7 +257,7 @@ export function Switchboard({ boards, initialBoard, embedded = false }: { boards
             <Link
               href="/outreach"
               className="relative grid aspect-square w-full place-items-center rounded-full border-2 border-forest bg-lime text-forest"
-              style={{ animation: 'stamp-in 420ms cubic-bezier(.3,1.4,.5,1) 1.4s both' }}
+              style={{ animation: replay > 0 ? 'stamp-in 420ms cubic-bezier(.3,1.4,.5,1) 1.4s both' : undefined }}
               aria-label={`${L.stamp.drafts} drafts, unsent. Open Outreach`}
             >
               <span className="absolute inset-[7%] rounded-full border-2 border-dotted border-forest" aria-hidden="true" />
@@ -277,11 +277,11 @@ export function Switchboard({ boards, initialBoard, embedded = false }: { boards
       </div>
 
       {/* Phones: the same journeys as a vertical list. */}
-      <div className="dot-canvas grid gap-2 rounded-[17px] border border-[#d9d9ca] p-2.5 min-[900px]:hidden" data-testid="switchboard-list">
+      <div className="dot-canvas grid gap-2 rounded-[17px] border border-[#dbe6f1] p-2.5 min-[900px]:hidden" data-testid="switchboard-list">
         {board.companies.map((c) => {
           const sel = selected?.kind === 'company' && selected.id === c.key
           return (
-            <button key={c.key} onClick={() => choose('company', c.key, true)} aria-pressed={sel} aria-label={`${c.name}: ${c.stateLabel}`} className={cn('flex items-center gap-3 rounded-full border px-3 py-2.5 text-left', sel ? 'border-2 border-forest bg-[#e6fe9e] shadow-[0_3px_0_#153e35]' : 'border-[#bcbfb3] bg-surface-warm')}>
+            <button key={c.key} onClick={() => choose('company', c.key, true)} aria-pressed={sel} aria-label={`${c.name}: ${c.stateLabel}`} className={cn('flex items-center gap-3 rounded-full border px-3 py-2.5 text-left', sel ? 'border-2 border-forest bg-[#eff8ff] shadow-[0_3px_0_#06142f]' : 'border-[#c9d8e8] bg-surface-warm')}>
               <Avatar c={c} size={30} />
               <span className="font-bold text-ink">{c.name}</span>
               <span className={cn('ml-auto text-[13px] font-semibold', TONE[c.outcome].text)}>{c.stateLabel}</span>

@@ -32,6 +32,8 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
         mode: mode.mode,
         modeReason: mode.reason,
         balance: { value: last.after, asOf: '12 Dec' },
+        signals: snapshot.modeA.listed,
+        initials: (process.env.SWITCHSIGNAL_WORKSPACE_INITIALS || 'RB').slice(0, 2).toUpperCase(),
         engineCommit: snapshot.builtFrom.engineCommit,
         research: {
           mode: mode.mode,

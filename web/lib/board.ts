@@ -89,7 +89,7 @@ export interface Board {
   readyKey: string | null
 }
 
-const AVATAR = ['#6149d5', '#20594e', '#ec8641', '#202127', '#287ab7', '#a3416b', '#3f6c2a', '#7a5a12']
+const AVATAR = ['#155aa6', '#326783', '#147993', '#142845', '#336596', '#3d5f86', '#189bff', '#7a5a12']
 const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve']
 const word = (n: number) => WORDS[n] ?? n.toLocaleString('en-US')
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)

@@ -80,7 +80,7 @@ export function ProofDocument({ page, rows, sourcePages, downloads, runKey }: { 
               <h2 id="demo-h" className="mt-1 font-display text-[28px] font-bold tracking-[-0.03em] text-ink sm:text-[34px]">Can this voice agent answer a customer&rsquo;s question?</h2>
               <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted">Pick a question a caller might ask. Answers are quoted from the website with their source. When the website does not say, the agent declines instead of guessing. These are saved text examples: no call, no audio, no live chatbot.</p>
             </div>
-            <div className="overflow-hidden rounded-2xl border border-line bg-surface-warm shadow-[0_1px_0_#deded2]">
+            <div className="overflow-hidden rounded-2xl border border-line bg-surface-warm shadow-[0_1px_0_#dbe6f1]">
               <CallerTest answers={demo.answers} unsupported={demo.unsupported} run={runKey} notice={null} allowCustom={false} />
             </div>
           </section>
@@ -189,7 +189,7 @@ export function ProofDocument({ page, rows, sourcePages, downloads, runKey }: { 
             <h2 className="font-display text-[26px] font-bold tracking-[-0.03em]">Turn any website into data your product can use.</h2>
             <p className="mt-1.5 text-[15px] text-white/75">Olostep reads public web pages at scale and returns clean, structured content.</p>
           </div>
-          <a href={c.cta.url} target="_blank" rel="noreferrer noopener" className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-lime px-5 text-[15px] font-semibold text-forest-dark hover:bg-[#cdf05a]">
+          <a href={c.cta.url} target="_blank" rel="noreferrer noopener" className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-lime px-5 text-[15px] font-semibold text-forest-dark hover:bg-[#e3f5ff]">
             {c.cta.label} <ArrowUpRight className="size-4" />
           </a>
         </section>

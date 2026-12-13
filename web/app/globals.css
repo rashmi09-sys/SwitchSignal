@@ -3,44 +3,48 @@
 /* SwitchSignal design tokens. Warm neutral canvas, near-black ink, one indigo accent, and three
    restrained status colours that always mean the same thing: verified, incomplete, failed. */
 @theme {
+  --color-electric: #189bff;
+  --color-navy: #06142f;
+  --color-navy-2: #0c264e;
+  --color-ice: #c7edff;
   --font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Space Grotesk Variable', 'DM Sans Variable', ui-sans-serif, sans-serif;
   --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* SwitchSignal · Switchboard palette: warm ivory canvas, deep forest, electric lime. */
-  --color-canvas: #f8f7ee;
+  /* SwitchSignal · Ice Edition: white workspace, midnight navy, ice blue, electric blue. Legacy token names (forest, lime) now carry Ice values. */
+  --color-canvas: #ffffff;
   --color-surface: #ffffff;
-  --color-surface-warm: #fffef9;
-  --color-subtle: #f1f0e4;
-  --color-sunken: #e9e8da;
-  --color-line: #deded2;
-  --color-line-strong: #c4c7b8;
+  --color-surface-warm: #f7faff;
+  --color-subtle: #f1f7fc;
+  --color-sunken: #e6eef7;
+  --color-line: #dbe6f1;
+  --color-line-strong: #b9cde2;
 
-  --color-ink: #172f2b;
-  --color-ink-2: #2b4540;
-  --color-muted: #536960;
-  --color-faint: #7d8b84;
+  --color-ink: #0a1c38;
+  --color-ink-2: #20375a;
+  --color-muted: #536986;
+  --color-faint: #7d8ea6;
 
-  --color-forest: #163f36;
-  --color-forest-dark: #102e28;
-  --color-lime: #dcfa76;
-  --color-lime-soft: #eaf9be;
+  --color-forest: #06142f;
+  --color-forest-dark: #0c264e;
+  --color-lime: #c7edff;
+  --color-lime-soft: #eff8ff;
 
-  /* "accent" is the forest green; existing components inherit the new identity through it. */
-  --color-accent: #163f36;
-  --color-accent-hover: #102e28;
-  --color-accent-soft: #eaf9be;
-  --color-accent-line: #c8e57f;
+  /* "forest" = midnight navy, "lime" = ice blue, kept as names so every component inherits Ice. */
+  --color-accent: #0c528d;
+  --color-accent-hover: #06142f;
+  --color-accent-soft: #eff8ff;
+  --color-accent-line: #b8dcf7;
 
-  --color-ok: #16835d;
-  --color-ok-soft: #e2f4e8;
-  --color-ok-line: #b2dcc2;
-  --color-warn: #a8620f;
-  --color-warn-soft: #fff1ce;
-  --color-warn-line: #efcf8e;
-  --color-partial: #d98a26;
-  --color-skip: #90928f;
-  --color-skip-soft: #eeeee8;
+  --color-ok: #075798;
+  --color-ok-soft: #ddf4ff;
+  --color-ok-line: #b5dcf5;
+  --color-warn: #8a5a0a;
+  --color-warn-soft: #fff6e0;
+  --color-warn-line: #f1dba6;
+  --color-partial: #d39a3a;
+  --color-skip: #8a9bb3;
+  --color-skip-soft: #eff2f7;
   --color-bad: #b74838;
   --color-bad-soft: #f9e7e3;
   --color-bad-line: #ebc1b8;
@@ -96,7 +100,7 @@
     background: var(--color-lime);
   }
   :focus-visible {
-    outline: 3px solid #6c8f2a;
+    outline: 3px solid #189bff;
     outline-offset: 2px;
     border-radius: var(--radius-sm);
   }
@@ -128,7 +132,7 @@
 /* Switchboard canvas: soft dotted grid. */
 .dot-canvas {
   background-color: var(--color-surface-warm);
-  background-image: radial-gradient(#c8cbbd 0.85px, transparent 1px);
+  background-image: radial-gradient(#c9d9ea 0.85px, transparent 1px);
   background-size: 17px 17px;
 }
 
@@ -159,4 +163,15 @@
     opacity: 1;
     transform: none;
   }
+}
+
+/* Ice Edition: calm ambient drift for the decorative waveform. Off for reduced motion. */
+@keyframes signal-drift {
+  0%, 100% { transform: translateX(0) scaleY(1); }
+  50% { transform: translateX(-10px) scaleY(1.035); }
+}
+.signal-art { animation: signal-drift 14s ease-in-out infinite; transform-origin: 70% 50%; }
+@media (prefers-reduced-motion: reduce) {
+  .signal-art { animation: none; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
 }

@@ -9,7 +9,7 @@ const base =
   'inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full font-medium transition-[background-color,border-color,color,box-shadow] duration-150 disabled:pointer-events-none disabled:opacity-45 select-none'
 const variants: Record<Variant, string> = {
   primary: 'bg-forest text-white hover:bg-forest-dark',
-  lime: 'border border-forest-dark bg-lime text-forest font-semibold shadow-[0_2px_0_#102e28] hover:-translate-y-px',
+  lime: 'border border-forest-dark bg-lime text-forest font-semibold shadow-[0_2px_0_#0c264e] hover:-translate-y-px',
   secondary: 'border border-line-strong bg-surface-warm text-ink hover:bg-subtle',
   ghost: 'text-ink-2 hover:bg-subtle hover:text-ink',
   danger: 'border border-bad-line bg-surface text-bad hover:bg-bad-soft',

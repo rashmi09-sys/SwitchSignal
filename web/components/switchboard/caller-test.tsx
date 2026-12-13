@@ -74,7 +74,7 @@ export function CallerTest({ answers, unsupported, run, notice, allowCustom = tr
                   setIsCustom(false)
                   setShowQuote(false)
                 }}
-                className={cn('rounded-full border px-3.5 py-2 text-[14px] transition-colors', on ? 'border-forest bg-forest text-white' : 'border-[#d6d8cc] bg-surface-warm text-ink-2 hover:border-forest/50')}
+                className={cn('rounded-full border px-3.5 py-2 text-[14px] transition-colors', on ? 'border-forest bg-forest text-white' : 'border-[#dbe6f1] bg-surface-warm text-ink-2 hover:border-forest/50')}
               >
                 {chipLabel(q.question)}
               </button>
@@ -87,7 +87,7 @@ export function CallerTest({ answers, unsupported, run, notice, allowCustom = tr
               Ask your own question
             </label>
             <div className="mt-1.5 flex gap-2">
-              <input id={`own-${run}`} value={custom} onChange={(e) => setCustom(e.target.value)} maxLength={200} placeholder="Do you do home staging?" className="h-10 min-w-0 flex-1 rounded-full border border-[#d6d8cc] bg-surface px-4 text-[14.5px] outline-none focus:border-forest" />
+              <input id={`own-${run}`} value={custom} onChange={(e) => setCustom(e.target.value)} maxLength={200} placeholder="Do you do home staging?" className="h-10 min-w-0 flex-1 rounded-full border border-[#dbe6f1] bg-surface px-4 text-[14.5px] outline-none focus:border-forest" />
               <button type="submit" disabled={custom.trim().length < 3 || busy} className="inline-flex h-10 items-center rounded-full bg-forest px-4 text-[14px] font-medium text-white disabled:opacity-40">
                 {busy ? <Loader2 className="size-4 animate-spin" /> : 'Ask'}
               </button>
@@ -115,7 +115,7 @@ export function CallerTest({ answers, unsupported, run, notice, allowCustom = tr
                 </button>
               </div>
             ) : (
-              <p className="mt-4 inline-flex rounded-full bg-[#eeeee8] px-3 py-1 text-[14px] font-semibold text-[#4f524e]" data-testid="declined">
+              <p className="mt-4 inline-flex rounded-full bg-[#eff2f7] px-3 py-1 text-[14px] font-semibold text-[#536986]" data-testid="declined">
                 Declined · no verified answer
               </p>
             )}

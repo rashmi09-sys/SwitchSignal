@@ -56,12 +56,12 @@ One orchestrated pipeline decides, per company, whether to continue, which proof
 ## Launch posts
 
 **X / short**
-Cold emails all say "we can help." SwitchSignal does the work first.
+Cold outreach all says "we can help." SwitchSignal does the work first.
 It found a voice-AI company, turned 5 public website pages into 49 verified knowledge sections with @Olostep, tested answers against them, and only then wrote the email.
 Prove it before you pitch it. https://switchsignal.vercel.app
 
 **LinkedIn**
-What if your first cold email already contained the solution?
+What if your first message already contained the solution?
 
 For the Olostep Agents at Work hackathon I built SwitchSignal. It discovers companies, builds a small sample of their real work with Olostep, verifies every row against its source, and drafts outreach only from what it verified.
 
